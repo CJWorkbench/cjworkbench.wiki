@@ -1,13 +1,13 @@
 Welcome to the cjworkbench wiki!
 
-## Running docker image, debug mode
+## Running docker image, debug/development
 First pull down the image. You'll need to repeat this whenever it needs an update.
 
-`docker pull jonathanstray/cjworkbench`
+    docker pull jonathanstray/cjworkbench
 
 Then start the container. You can do this interactively (container goes away with ^C)
 
-`docker run -it --rm -p 8000:8000 cjworkbench`
+    docker run -it --rm -p 8000:8000 cjworkbench
 
 Remove the `--rm` flag if you want the container and its contents to persist -- e.g. all users and created workflows. Or you can run as a background process:
 
