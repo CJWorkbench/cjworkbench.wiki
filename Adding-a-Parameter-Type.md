@@ -4,7 +4,8 @@ Server side:
 - Add a field to store the default value in `ParameterSpec`, if there isn't already a field of a type that will work (currently we have int, float, text, boolean)
 - Add a field to store the current value in `ParameterVal`, if there isn't already a field of a type that will work 
 - Add mapping to a human readable string in `ParameterVal.__str__`
-- Map the new parameter type to the field name, in views/parameters.py `parameterval_detail`
+- Make it readable: edit the `ParameterVal` serializer in serializers.py
+- Make it writeable: map the new parameter type to the field name, in views/parameters.py `parameterval_detail`
 - Python tests for all the above
 
 Client side:
