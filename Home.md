@@ -28,7 +28,7 @@ The first time you run, you will need to manually create an admin user. After th
 
 You can also run arbitrary Python code from within the context of the server process by doing something like 
 
-    python manage.py shell -c "from django.contrib.auth.models import User; User.objects.get(email='jonathanstray@gmail.com').delete()"
+    docker exec -i -t cjw-web python manage.py shell -c "from django.contrib.auth.models import User; User.objects.get(email='jonathanstray@gmail.com').delete()"
 
 
 ## Shell into running container
