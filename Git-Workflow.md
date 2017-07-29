@@ -11,7 +11,8 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
         git diff
 
-   If you discover you've edited some file that you don't want to commit, you can undo all of your edits with
+   If you discover you've edited some file and you want to undo all your changes (*warning will destroy all your edits*), you can do 
+ can undo all of your edits with
 
         git checkout [filename]
 
