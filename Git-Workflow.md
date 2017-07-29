@@ -1,8 +1,7 @@
 We have a small enough team that, for now, we do all work on the `master` branch. You do not need to create a feature branch for each feature, but you do need to avoid pushing breaking changes.
 
 ## When you are ready to commit your changes:
-
-1) Make sure tests pass. This is a great moment to write your tests if you haven't already. All code, front and back end, needs unit tests.
+ Make sure tests pass. This is a great moment to write your tests if you haven't already. All code, front and back end, needs unit tests.
 
     python manage.py test
     npm test
