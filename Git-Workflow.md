@@ -21,7 +21,7 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
 5. At this point you may discover that other people have pushed before you. The default git approach is to do one big merge commit. But this ends up in a very messy large commit where like [this one](https://github.com/jstray/cjworkbench/commit/2b727aac25eb94a31358780fbd77832d4dbe1683) where it's impossible to see the actual changes. Instead, we use rebasing, which replays the new commits locally and appends your work on top of it. So if others have commits on master ahead of you, do
 
-    git pull --rebase
+     git pull --rebase
 
 6. There may be conflicts. If so, edit each file with conflicts, then do
 
