@@ -8,7 +8,7 @@ For rapid iteration, the build is split into two images: [cjworkbench-reqs](http
 The second image is the main [cjworkbench](https://hub.docker.com/r/jonathanstray/cjworkbench/) which clones the repo, installs npm modules, and creates a default admin user. ([Dockerfile](https://github.com/jstray/cjworkbench/blob/master/docker/main/Dockerfile)) It's set up to rebuild on dockerhub whenever anything is committed to the main [repo](https://github.com/jstray/cjworkbench).
 
 ## Deploying to server
-We use Docker Compose to tie together the `cjworkbench` container with a postgres container and configure a few things. The `[cjworkbench-docker](https://github.com/CJWorkbench/cjworkbench-docker)` repository gets cloned to the server, and contains the `docker-compose.yml` file that specifies how everything is stitched together. It also defines the Docker volumes that save the files from two place: the database and the `importedmodules` directory. All other file are erased when the docker image is updated.
+We use Docker Compose to tie together the `cjworkbench` container with a postgres container and configure a few things. The [cjworkbench-docker](https://github.com/CJWorkbench/cjworkbench-docker) repository gets cloned to the server, and contains the `docker-compose.yml` file that specifies how everything is stitched together. It also defines the Docker volumes that save the files from two place: the database and the `importedmodules` directory. All other file are erased when the docker image is updated.
 
 To set up a server, first install Docker Compose. Then clone `cjworkbench-docker`:
 
