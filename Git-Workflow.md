@@ -9,27 +9,27 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
 2. Check what you've changed. Use the GUI in your editor (VS Studio, PyCharm) or do
 
-    git diff
+        git diff
 
 3. If it all looks good, commit. Again you can use your GUI, or to commit all changed files do
 
-    git commit -am "My changes"
+        git commit -am "My changes"
 
 4. Push to the server
 
-    git push
+        git push
 
 5. At this point you may discover that other people have pushed before you. The default git approach is to do one big merge commit. But this ends up in a very messy large commit where like [this one](https://github.com/jstray/cjworkbench/commit/2b727aac25eb94a31358780fbd77832d4dbe1683) where it's impossible to see the actual changes. Instead, we use rebasing, which replays the new commits locally and appends your work on top of it. So if others have commits on master ahead of you, do
 
-     git pull --rebase
+        git pull --rebase
 
 6. There may be conflicts. If so, edit each file with conflicts, then do
 
-    git add <conflicted file>
+        git add <conflicted file>
 
 to tell git you are done fixing that file. When done fixing and adding all merge conflicts:
 
-    git rebase --continue
+        git rebase --continue
 
 And finally:
 
