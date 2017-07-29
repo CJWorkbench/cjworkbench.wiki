@@ -11,6 +11,10 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
         git diff
 
+   If you discover you've edited some file that you don't want to commit, you can undo all of your edits with
+
+        git checkout [filename]
+
 3. If it all looks good, commit. Again you can use your GUI, or to commit all changed files do
 
         git commit -am "My changes"
@@ -25,7 +29,7 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
 6. There may be conflicts. If so, edit each file with conflicts, then do
 
-        git add <conflicted file>
+        git add [conflicted file]
 
     to tell git you are done fixing that file. When done fixing and adding all merge conflicts:
 
