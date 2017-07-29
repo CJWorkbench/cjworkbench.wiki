@@ -2,11 +2,11 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
 ## When you are ready to commit your changes:
 
-1. Make sure tests pass. This is a great moment to write your tests if you haven't already. All code, front and back end, needs unit tests.
-`
+1) Make sure tests pass. This is a great moment to write your tests if you haven't already. All code, front and back end, needs unit tests.
+
     python manage.py test
     npm test
-`
+
 2. Check what you've changed. Use the GUI in your editor (VS Studio, PyCharm) or do
 
     git diff
