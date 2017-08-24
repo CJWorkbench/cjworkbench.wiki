@@ -42,7 +42,7 @@ We have a small enough team that, for now, we do all work on the `master` branch
 
 ## Dealing with the Chartbuilider submodule
 
-Running `git status` shows that `chartbuilder needs to be committed whenever the head version inside the `chartbuilder` directory — which is actually its own checked out repo — differs from the version that the main `cjworkbench` repo says should be used.
+Running `git status` shows that `chartbuilder` needs to be committed whenever the head version inside the `chartbuilder` directory — which is actually its own checked out repo — differs from the version that the main `cjworkbench` repo says should be used.
 
 So suppose I update `chartbuilder`. I have to check in *inside* the CB dir to push those changes up to the CB repo. Then I have to check in *outside* the repo to push the fact that we want to use that new rub to the `cjworkbench` repo
 
