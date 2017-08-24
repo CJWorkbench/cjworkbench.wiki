@@ -6,6 +6,7 @@ To set up a development environment:
 - `pip install -r requirements.txt` to install Python packages
 - `pip install -r requirements-dev.txt` to install packages required for development
 - `npm install` to install JavaScript packages
+- `npm install-g` to install JavaScript packages globally
 - `python manage.py migrate sites` to initialize the database
 - `python manage.py migrate` to initialize more of the database
 - `python manage.py createsuperuser` or you won't be able to login
