@@ -39,3 +39,14 @@ We have a small enough team that, for now, we do all work on the `master` branch
     And finally:
 
         git push
+
+## Dealing with the Chartbuilider submodule
+
+Running `git status` shows that `chartbuilder needs to be committed whenever the head version inside the `chartbuilder` directory — which is actually its own checked out repo — differs from the version that the main `cjworkbench` repo says should be used.
+
+So suppose I update `chartbuilder`. I have to check in *inside* the CB dir to push those changes up to the CB repo. Then I have to check in *outside* the repo to push the fact that we want to use that new rub to the `cjworkbench` repo
+
+
+Then someone else pulls `cjworkbench` changes. Now `cjworkbench` no longer matches what is inside `/chartbuilder`, because the files inside have been updated. So they see it as changed on `git status`. If they commit `/chartbuilder` at this point, they are telling git to use the version *inside their local copy*, which is out of date. So they effectively roll back the changes.
+
+The solution, when you see that `chartbuilder` needs to be committed even though you didn't make any changes, is to do `git submodule update --remote` which does a pull inside `/chartbuilder`, and that will make the versions correspond again.
