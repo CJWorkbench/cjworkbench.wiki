@@ -8,7 +8,7 @@ For rapid iteration, the build is split into two images: [cjworkbench-reqs](http
 The second image is the main [cjworkbench](https://hub.docker.com/r/jonathanstray/cjworkbench/) which clones the repo, installs npm modules, and creates a default admin user. ([Dockerfile](https://github.com/jstray/cjworkbench/blob/master/docker/main/Dockerfile)) It's set up to rebuild on dockerhub whenever anything is committed to the main [repo](https://github.com/jstray/cjworkbench).
 
 ## Deploying to server
-We use Docker Compose to tie together the `cjworkbench` container with a postgres container and configure a few things. The [cjworkbench-docker](https://github.com/CJWorkbench/cjworkbench-docker) repository gets cloned to the server, and contains the `docker-compose.yml` file that specifies how everything is stitched together. It also defines the Docker volumes that save the files from two place: the database and the `importedmodules` directory. All other file are erased when the docker image is updated.
+We use Docker Compose to tie together the `cjworkbench` container with a postgres container and configure a few things. The [cjworkbench-docker](https://github.com/CJWorkbench/cjworkbench-docker) repository gets cloned to the server, and contains the `docker-compose.yml` file that specifies how everything is stitched together. It also defines the Docker volumes that save the files from three places: the database, the `media` directory where uploaded files and saved data versions are stored, and the `importedmodules` directory where module files copied from Github are stored. All other file are erased when the docker image is updated.
 
 To set up a server, first install Docker Compose. Then clone `cjworkbench-docker`:
 
@@ -48,7 +48,9 @@ You can also run arbitrary Python code from within the context of the server pro
     docker exec -i -t cjw-web python manage.py shell -c "from django.contrib.auth.models import User; User.objects.get(email='jonathanstray@gmail.com').delete()"
 
 ### Shelling into the server process
-You can get a shell on the server container by the `servershell` script in the `cjworkbench-docker` directory.
+You can get a shell on the server container by the `servershell` script in the `cjworkbench-docker` directory. 
+
+This is the easiest way to debug on the server. From here you can edit source files, restart the Django server, etc. Note that the container does not come with an editor by default. You can install one by doing `sudo apt-get install nano`. Any changes you make to files inside this container -- like installing that editor, or editing Python files to fix a bug -- will disappear when you `update` the server. So you may want to `git commit` any changes you need permanent. 
 
 ### Viewing server logs
 You can view the server logs continuously with the `taillogs` script in the `cjworkbench-docker` directory.. 
