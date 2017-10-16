@@ -38,7 +38,7 @@ and production like this
 
 ## Managing the server Docker container
 
-# Django manage 
+### Django manage 
 You can run Django manage commands inside the container. The first time you run, you will need to manually create an admin user. 
 
     docker exec -i -t cjw-web python manage.py createsuperuser
@@ -47,10 +47,10 @@ You can also run arbitrary Python code from within the context of the server pro
 
     docker exec -i -t cjw-web python manage.py shell -c "from django.contrib.auth.models import User; User.objects.get(email='jonathanstray@gmail.com').delete()"
 
-# Shelling into the server process
+### Shelling into the server process
 You can get a shell on the server container by the `servershell` script in the `cjworkbench-docker` directory.
 
-# Viewing server logs
+### Viewing server logs
 You can view the server logs continuously with the `taillogs` script in the `cjworkbench-docker` directory.. 
 
 
