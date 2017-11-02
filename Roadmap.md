@@ -14,7 +14,7 @@ A module is two files:
 Right now we particularly need *import modules.* If the user can't import the data they want, nothing else matters. Our hit list right now includes:
 
 - Facebook API
-- Postgres
+- SQL (Postgres etc. probably via [SQLAlchemy](https://www.sqlalchemy.org/))
 - [CKAN](https://ckan.org/) data portal
 - Google Trends
 
@@ -34,5 +34,9 @@ These are core platform features. This requires more familiarity with Django and
 - Integrated data library. This will operate through "data repository connectors." Rather than loading a specific data set, this feature will lists data all sets available in a repo, e.g. Google Drive, CKAN.
 
 - Workflow revision control. We have an undo/revision stack, but it's invisible to the user at the moment. (Data files are already revision controlled.)
+
+- Process and user isolation. External modules need to run inside a VM, probably a docker container, for security and stability reasons.
+
+- Custom JavaScript in external modules. This would allow users to write custom UI and visualizations. The problem of hosting custom JavaScript code is complex, but probably involves an iframe (this is how [Overview plugins](https://github.com/overview/overview-server/wiki/Overview-API-Overview) work.) 
 
 - Big data backend engineering. Right now we can handle tens of thousands of rows. We'd like that to be millions. 
