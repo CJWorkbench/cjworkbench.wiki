@@ -22,7 +22,6 @@ Processing modules needed:
 
 - Histogram style data cleaning (ala [Open Refine facets](http://datadrivenjournalism.net/resources/Getting_to_Know_your_Dataset_with_the_OpenRefine_Facets))
 - Date parsing/cleanup
-- 
 
 We've got box and line charts under control. But other visualization work is needed:
 - Customization and annotation
