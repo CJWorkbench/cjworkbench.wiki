@@ -31,7 +31,7 @@ We've got box and line charts under control. But other visualization work is nee
 # Core
 These are core platform features. This requires more familiarity with Django and React, and more coordination with the development team.
 
-- Integrated data library. This will operate through "data repository connectors." Rather than loading a specific data set, this lists data all sets in a repo, e.g. Google Drive, CKAN.
+- Integrated data library. This will operate through "data repository connectors." Rather than loading a specific data set, this feature will lists data all sets available in a repo, e.g. Google Drive, CKAN.
 
 - Workflow revision control. We have an undo/revision stack, but it's invisible to the user at the moment. (Data files are already revision controlled.)
 
