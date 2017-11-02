@@ -3,9 +3,15 @@ So you want to contribute to the Workbench? Excellent. Here's where we are going
 *Contact us at hello@cjworkbench.org to to join our Slack!*
 
 ## Modules
-Modules are the "language" through which the user expresses their task. We need lots, and we need some experimentation to figure out the best abstractions and UI.
+Modules are the "language" through which the user expresses their task. We need lots, and we need some experimentation to figure out the best abstractions and UI. 
 
-In particular we need *import modules.* If the user can't import the data they want, nothing else matters. Our hit list right now includes:
+Modules come in two flavors: internal and external. Internal modules are in the [main repo](https://github.com/CJWorkbench/cjworkbench/tree/master/server/modules) and can access anything in the backend. External modules are in their own repos (like [this one](https://github.com/CJWorkbench/groupby)) and can access a more limited, safe subset. The external module API is evolving, and will gradually expand in capability. 
+
+A module is two files: 
+  - A Python file that takes a [Pandas](http://pandas.pydata.org/) table and some parameters, and return a Pandas table. [Example](https://github.com/CJWorkbench/sortbynumericcolumn/blob/master/sortbynumericcolumn.py).
+  - A JSON file that describes the module name, description, and parameters -- each of which becomes a UI element. [Example](https://github.com/CJWorkbench/sortbynumericcolumn/blob/master/sortbynumericcolumn.json).
+
+Right now we particularly need *import modules.* If the user can't import the data they want, nothing else matters. Our hit list right now includes:
 
 - Facebook API
 - Postgres
