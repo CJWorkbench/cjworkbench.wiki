@@ -4,6 +4,10 @@
 
 Workbench is not publicly available yet, but just for Coda.br here is the secret login you can use to create an account: [https://app.cjorkbench.org/xyzzy/signup](https://app.cjorkbench.org/xyzzy/signup)
 
+### Feedback
+
+Workbench is a work in progress! We would love to know if you're having problems, what you think it needs next, or if we can help you get your story done. Email [hello@cjworkbench.org](mailto:hello@cjworkbench.org)
+
 ### Demo Workflows
 
 You can view or duplicate any of these examples.
