@@ -2,7 +2,7 @@
 
 [What is Workbench?](https://medium.com/@Workbench/data-journalism-made-easier-faster-and-more-collaborative-e33081bf0080)
 
-Workbench is not publicly available yet, but just for Coda.br here is the secret login you can use to create an account: [https://app.cjorkbench.org/xyzzy/signup](https://app.cjorkbench.org/xyzzy/signup)
+Workbench is not publicly available yet, but just for Coda.br here is the secret login you can use to create an account: [https://app.cjworkbench.org/xyzzy/signup](https://app.cwjorkbench.org/xyzzy/signup)
 
 ### Feedback
 
