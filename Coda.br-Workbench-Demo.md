@@ -1,0 +1,19 @@
+## Welcome!
+
+[What is Workbench?](https://medium.com/@Workbench/data-journalism-made-easier-faster-and-more-collaborative-e33081bf0080)
+
+Workbench is not publicly available yet, but just for Coda.br here is the secret login you can use to create an account: [https://app.cjorkbench.org/xyzzy/signup](https://app.cjorkbench.org/xyzzy/signup)
+
+### Demo Workflows
+
+You can view or duplicate any of these examples.
+
+- [ Volume of tweets mentioning 'Brazil Economia'](https://app.cjworkbench.org/workflows/212/)
+- [10 largest contributors to governor Cuomo campaign in New York state](https://app.cjworkbench.org/workflows/147/)
+- [Crime in San Francisco Districts](https://app.cjworkbench.org/workflows/148/)
+
+### Creating Your Own Modules
+
+Here is [documentation](http://cjworkbench.org/build-a-module/) describing the small amount of Python you need to write to create a module that can be added to the library.
+
+Here is an [example module](https://github.com/CJWorkbench/sortbynumericcolumn), that sorts by a selected values in a column.
