@@ -17,7 +17,7 @@ npm test
 
 4. Push your branch to remote: `git push origin name-of-feature`
 
-5. Open a (Pull Request)[https://help.github.com/articles/about-pull-requests/] on Github and request a code review from another team member in the Workbench Slack channel.
+5. Open a [Pull Request](https://help.github.com/articles/about-pull-requests/) on Github and request a code review from another team member in the Workbench Slack channel.
 
 6. Your reviewer will either request additional changes (go back to step 2 and repeat!) or merge your changes and delete your topic branch from remote.
 
