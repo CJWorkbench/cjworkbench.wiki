@@ -3,9 +3,9 @@ To deploy to cjworkbench.org, you will need to get comfortable with the wonderfu
 ## Creating Docker images
 We build our images on Docker Hub, triggered by commits to the main repo. The Dockerfiles which define the images are [here](https://github.com/jstray/cjworkbench/tree/master/docker).
 
-For rapid iteration, the build is split into two images: [cjworkbench-reqs](https://hub.docker.com/r/jonathanstray/cjworkbench-reqs/) starts with a base python image and installs all of the modules in requirements.txt. ([Dockerfile](https://github.com/jstray/cjworkbench/blob/master/docker/requirements/Dockerfile)) This can take quite a long time, maybe 30 minutes, as some of the modules (like pandas) require compilation For this reason this image does not build automatically; you must [trigger](https://hub.docker.com/r/jonathanstray/cjworkbench-reqs/~/settings/automated-builds/) it whenever you change requirements.txt or requirements-dev.txt.
+For rapid iteration, the build is split into two images: [cjworkbench-reqs](https://hub.docker.com/r/cjworkbench/cjworkbench-requirements/) starts with a base python image and installs all of the modules in requirements.txt. ([Dockerfile](https://github.com/jstray/cjworkbench/blob/master/docker/requirements/Dockerfile)) This can take quite a long time, maybe 30 minutes, as some of the modules (like pandas) require compilation For this reason this image does not build automatically; you must [trigger](https://hub.docker.com/r/jonathanstray/cjworkbench-reqs/~/settings/automated-builds/) it whenever you change requirements.txt or requirements-dev.txt.
 
-The second image is the main [cjworkbench](https://hub.docker.com/r/jonathanstray/cjworkbench/) which clones the repo, installs npm modules, and creates a default admin user. ([Dockerfile](https://github.com/jstray/cjworkbench/blob/master/docker/main/Dockerfile)) It's set up to rebuild on dockerhub whenever anything is committed to the main [repo](https://github.com/jstray/cjworkbench).
+The second image is the main [cjworkbench](https://hub.docker.com/r/cjworkbench/cjworkbench-main/) which clones the repo, installs npm modules, and creates a default admin user. ([Dockerfile](https://github.com/jstray/cjworkbench/blob/master/docker/main/Dockerfile)) It's set up to rebuild on dockerhub whenever anything is committed to the main [repo](https://github.com/jstray/cjworkbench).
 
 ## Deploying to server
 We use Docker Compose to tie together the `cjworkbench` container with a postgres container and configure a few things. The [cjworkbench-docker](https://github.com/CJWorkbench/cjworkbench-docker) repository gets cloned to the server, and contains the `docker-compose.yml` file that specifies how everything is stitched together. It also defines the Docker volumes that save the files from three places: the database, the `media` directory where uploaded files and saved data versions are stored, and the `importedmodules` directory where module files copied from Github are stored. All other file are erased when the docker image is updated.
@@ -20,7 +20,7 @@ To bring up the server, first you will need an `.env` file in your home director
 
 This pulls all necessary containers (including the database) and starts the server processes. This same command van be used to update to the latest container versions. In that case, it will stop the server and restart it after downloading new images (takes 30 seconds or so).
 
-You can see the running containers with `docker ps`. The server is started inside the `cjw-web` container, via the `start-prod.sh` [script](https://github.com/jstray/cjworkbench/blob/master/start-prod.sh) and runs on port 8000 by default.
+You can see the running containers with `docker ps`. The server is started inside the `cjw-web` container, via the `start-prod.sh` [script](https://github.com/cjworkbench/cjworkbench/blob/master/start-prod.sh) and runs on port 8000 by default.
 
 ## Logging into staging and production servers
 
