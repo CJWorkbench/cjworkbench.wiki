@@ -11,7 +11,6 @@ git pull --rebase origin master
 1. To start working on a new feature (ideally one that's captured as a user story in Pivotal), create a new branch:
 
 `git checkout -b name-of-feature`
-(or the equivalent in your IDE)
 
 3. Try to break the feature into relatively stand-alone chunks. These chunks may not all deliver any user-visible functionality, but they should be testable. Before each commit, run tests like this
 
