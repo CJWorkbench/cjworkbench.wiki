@@ -1,19 +1,29 @@
 ## Working on new features
 
+This documents our command-line git workflow. Many of these actions have equivalents in your IDE. Feel free to use them, but for best results you should understand the underlying commands that the IDE is executing.
+
+1. Checkout out the master branch on your local machine and pull in the latest changes:
+```
+git checkout master
+git pull --rebase origin master
+```
+
 1. To start working on a new feature (ideally one that's captured as a user story in Pivotal), create a new branch:
 
 `git checkout -b name-of-feature`
 (or the equivalent in your IDE)
 
-2. Make changes and commit as you go. It's a good idea to group commits into logical chunks, especially if your change touches multiple areas of the code. If you wait until your work is finished to commit your work, break it up into smaller commits so it's easier to see what you did in the commit history.
+3. Try to break the feature into relatively stand-alone chunks. These chunks may not all deliver any user-visible functionality, but they should be testable. Before each commit, run tests like this
 
-One good way to do this is to use the interactive commit menu: `git commit -i`, or the version control feature of your IDE.
-
-3. Run tests
 ```
 ./manage.py test
 npm test
+./manage.py test integrationtests
 ```
+
+Of course this also means you need to write tests for the code you've just written. When the tests pass, you're ready to commit:
+
+`git commit -am "My changes"`
 
 4. Push your branch to remote: `git push origin name-of-feature`
 
@@ -21,10 +31,11 @@ npm test
 
 6. Your reviewer will either request additional changes (go back to step 2 and repeat!) or merge your changes and delete your topic branch from remote.
 
-7. Delete your topic branch from your local copy: `git branch -D name-of-feature`
+7. Delete your topic branch from your local copy: `git branch -D name-of-feature` 
 
 
-## If you just need to make a small change
+## Working directly on master
+For anything that will require more than one commit, use a branch as above. Otherwise:
 
 1. Checkout out the master branch on your local machine and pull in the latest changes:
 ```
@@ -36,6 +47,7 @@ git pull --rebase origin master
 ```
 python manage.py test
 npm test
+./manage.py test integrationtests
 ```
 
 3. Check what you've changed. Use the GUI in your editor (VS Studio, PyCharm) or do
