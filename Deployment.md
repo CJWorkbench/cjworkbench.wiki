@@ -28,7 +28,7 @@ If you are on the Workbench team, you will need the `cjworkbench` private ssh ke
 
     ssh -i ~/.ssh/cjworkbench cjworkbench@staging.cjworkbench.org
     cd cjworkbench-docker
-    ./update
+    ./update-staging
 
 and production like this 
 
