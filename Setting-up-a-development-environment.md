@@ -15,7 +15,16 @@ To set up a development environment:
 To run:
 - `python manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
 - The first time you run, or when modules have changed, browse to `127.0.0.1:8000/api/initmodules` to load module definitions (needed on first run, or when modules changed)
-
+- If you want to test logging in with third-party applications, you'll need to either manually set up social applications in the Django admin interface, or get or create a file called `socialaccounts_secrets.json` in the project root. The file contains a list of objects defining a social account, like so:
+```
+{
+    'name':'Display Name',
+    'provider':'social_acccount_provider', // a full list is here: https://django-allauth.readthedocs.io/en/latest/providers.html
+    'client_id':'12345', // Your chosen provider's app id/client id -- everyone calls this something different
+    'secret':'12345' // Same as above but for client_secret
+}
+```
+Once you've created this file run `python manage.py load_socialaccounts`
 Go to `127.0.0.1:8000` to list available workflows.
 
 To develop:
