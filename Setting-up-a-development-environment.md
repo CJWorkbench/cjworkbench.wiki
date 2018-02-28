@@ -25,7 +25,7 @@ To run:
 }
 ```
 Once you've created this file run `python manage.py load_socialaccounts`
-Go to `127.0.0.1:8000` to list available workflows.
+- Go to `127.0.0.1:8000` to list available workflows.
 
 To develop:
 - `./watchjs` to compile JS and CSS whenever changed
