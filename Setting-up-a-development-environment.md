@@ -10,6 +10,7 @@ To set up a development environment:
 - `python manage.py migrate sites` to initialize the database
 - `python manage.py migrate` to initialize more of the database
 - `python manage.py createsuperuser` or you won't be able to login
+- `mkdir media` to initialize the uploaded files / cached data directory
 
 
 To run:
