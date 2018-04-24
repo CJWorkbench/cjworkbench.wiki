@@ -21,7 +21,9 @@ Before running the first time:
 
 - `python manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
 - `./watchjs` to compile JS and CSS whenever changed.
+- Go to `127.0.0.1:8000` to list available workflows.
 
+If you test features that send email (such as confirmation email for new accounts) the email will appear in the `mail` folder in your `cjworkbench` directory.
 
 ## Running tests
 
@@ -48,6 +50,5 @@ If you want to test logging in with Facebook and Google, you'll need to either m
 }
 ```
 Once you've created this file run `python manage.py load_socialaccounts`
-- Go to `127.0.0.1:8000` to list available workflows.
 
 
