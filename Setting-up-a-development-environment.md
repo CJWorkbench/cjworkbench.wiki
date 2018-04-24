@@ -13,14 +13,14 @@ Requires Python 3.5 or greater. We recommend [Anaconda](https://www.continuum.io
 Before running the first time: 
 
 - `./watchjs` to compile JS and CSS whenever changed. Let it finish then quit.
-- `python manage.py runserver` to start the Django serve
+- `python manage.py runserver` to start the Django server.
 - browse to `127.0.0.1:8000/api/initmodules` to load module definitions (needed on first run, or when modules changed)
 
 
 ## Running the server
 
--`python manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
-- `./watchjs` to compile JS and CSS whenever changed
+- `python manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
+- `./watchjs` to compile JS and CSS whenever changed.
 
 
 ## Running tests
