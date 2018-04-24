@@ -6,7 +6,8 @@ Requires Python 3.5 or greater. We recommend [Anaconda](https://www.continuum.io
 - `pip install -r requirements.txt` to install Python packages
 - `pip install -r requirements-dev.txt` to install packages required for development
 - `npm install` to install JavaScript packages
-- `python manage.py migrate sites server` to initialize the database
+- `python manage.py migrate sites` to initialize the database
+- `python manage.py migrate` for yet more initialization
 - `python manage.py createsuperuser` or you won't be able to login
 - `mkdir media` to initialize the uploaded files / cached data directory
 
