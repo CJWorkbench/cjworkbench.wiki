@@ -2,7 +2,7 @@
 Requires Python 3.5 or greater. We recommend [Anaconda](https://www.continuum.io/downloads).
 
 - Install [npm](https://www.npmjs.com/)
-- git clone this repo `git clone https://github.com/jstray/cjworkbench.git`
+- git clone this repo `git clone https://github.com/CJWorkbench/cjworkbench.git`
 - `pip install -r requirements.txt` to install Python packages
 - `pip install -r requirements-dev.txt` to install packages required for development
 - `npm install` to install JavaScript packages
