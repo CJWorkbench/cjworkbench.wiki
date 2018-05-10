@@ -1,19 +1,18 @@
 ## Initial setup
-Requires Python 3.5 or greater. We recommend [Anaconda](https://www.continuum.io/downloads).
+Requires Python 3.6. We recommend [Anaconda](https://www.continuum.io/downloads).
 
 - Install [npm](https://www.npmjs.com/)
-- git clone this repo `git clone https://github.com/CJWorkbench/cjworkbench.git`
-- `pip install -r requirements.txt` to install Python packages
-- `pip install -r requirements-dev.txt` to install packages required for development
+- `git clone https://github.com/CJWorkbench/cjworkbench.git` to clone this repo
+- `pip install pipenv` for [pipenv](https://docs.pipenv.org/) with 
+- `pipenv install --dev --deploy` to install Python packages
 - `npm install` to install JavaScript packages
 - `python manage.py migrate sites` to initialize the database
 - `python manage.py migrate` for yet more initialization
 - `python manage.py createsuperuser` or you won't be able to login
-- `mkdir media` to initialize the uploaded files / cached data directory
 
-Before running the first time: 
+Running the first time: 
 
-- `./watchjs` to compile JS and CSS whenever changed. Let it finish then quit.
+- `./watchjs` to compile JS and CSS
 - `python manage.py runserver` to start the Django server.
 - browse to `127.0.0.1:8000/api/initmodules` to load module definitions (needed on first run, or when modules changed)
 
@@ -28,9 +27,9 @@ If you test features that send email (such as confirmation email for new account
 
 ## Running tests
 
-- `python manage.py test` for back end tests
+- `pipenv run ./manage.py test` for back end tests
 - `npm test` for front end tests
-- `python manage.py test integrationtests` for integration tests. You will first need to install Firefox and [geckodriver](https://github.com/mozilla/geckodriver/releases)
+- `pipenv run ./manage.py test integrationtests` for integration tests. You will first need to install Firefox and [geckodriver](https://github.com/mozilla/geckodriver/releases)
 
 Geckodriver isn't obvious to install. On a Mac, do
 ```
@@ -50,6 +49,6 @@ If you want to test logging in with Facebook and Google, you'll need to either m
     'secret':'12345' // Same as above but for client_secret
 }
 ```
-Once you've created this file run `python manage.py load_socialaccounts`
+Once you've created this file run `pipenv run ./manage.py load_socialaccounts`
 
 
