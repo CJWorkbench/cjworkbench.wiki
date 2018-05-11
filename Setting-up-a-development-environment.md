@@ -6,20 +6,20 @@ Requires Python 3.6. We recommend [Anaconda](https://www.continuum.io/downloads)
 - `pip install pipenv` for [pipenv](https://docs.pipenv.org/) 
 - `pipenv install --dev --deploy` to install Python packages
 - `npm install` to install JavaScript packages
-- `python manage.py migrate sites` to initialize the database
-- `python manage.py migrate` for yet more initialization
-- `python manage.py createsuperuser` or you won't be able to login
+- `pipenv run ./manage.py migrate sites` to initialize the database
+- `pipenv run ./manage.py migrate` for yet more initialization
+- `pipenv run ./manage.py  createsuperuser` or you won't be able to login
 
 Running the first time: 
 
 - `./watchjs` to compile JS and CSS
-- `pipenv run manage.py runserver` to start the Django server.
+- `pipenv run ./manage.py runserver` to start the Django server.
 - browse to `127.0.0.1:8000/api/initmodules` to load module definitions (needed on first run, or when modules changed)
 
 
 ## Running the server
 
-- `pipenv run manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
+- `pipenv run ./manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
 - `./watchjs` to compile JS and CSS whenever changed.
 - Go to `127.0.0.1:8000` to list available workflows.
 
