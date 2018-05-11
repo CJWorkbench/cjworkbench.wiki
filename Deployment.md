@@ -27,13 +27,13 @@ You can see the running containers with `docker ps`. The server is started insid
 If you are on the Workbench team, you will need the `cjworkbench` private ssh key. Once this is copied to your `~/.ssh` directory, you can log into staging and update to the latest version like this
 
     ssh -i ~/.ssh/cjworkbench cjworkbench@staging.cjworkbench.org
-    cd cjworkbench-docker
+    cd workbench-docker
     ./update-staging
 
 and production like this 
 
     ssh -i ~/.ssh/cjworkbench cjworkbench@app.cjworkbench.org
-    cd cjworkbench-docker
+    cd workbench-docker
     ./update-production
 
 ## Managing the server Docker container
