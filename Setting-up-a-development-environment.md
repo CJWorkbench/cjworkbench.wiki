@@ -4,7 +4,7 @@ Requires Python 3.6. We recommend [Anaconda](https://www.continuum.io/downloads)
 - Install [npm](https://www.npmjs.com/)
 - `git clone https://github.com/CJWorkbench/cjworkbench.git` to clone this repo
 - `pip install pipenv` for [pipenv](https://docs.pipenv.org/) 
-- `pipenv install --dev --deploy` to install Python packages
+- `pipenv sync --dev` to install Python packages
 - `npm install` to install JavaScript packages
 - `pipenv run ./manage.py migrate sites` to initialize the database
 - `pipenv run ./manage.py migrate` for yet more initialization
