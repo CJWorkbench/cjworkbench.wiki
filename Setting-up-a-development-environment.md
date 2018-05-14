@@ -6,24 +6,16 @@ Requires Python 3.6. We recommend [Anaconda](https://www.continuum.io/downloads)
 - `pip install pipenv` for [pipenv](https://docs.pipenv.org/) 
 - `pipenv sync --dev` to install Python packages
 - `npm install` to install JavaScript packages
-- `pipenv run ./manage.py migrate sites` to initialize the database
-- `pipenv run ./manage.py migrate` for yet more initialization
-- `pipenv run ./manage.py  createsuperuser` or you won't be able to login
-
-Running the first time: 
-
-- `./watchjs` to compile JS and CSS
-- `pipenv run ./manage.py runserver` to start the Django server.
-- browse to `127.0.0.1:8000/api/initmodules` to load module definitions (needed on first run, or when modules changed)
-
+- `bin/dev` to run database migrations, create the superuser (email `admin@localhost` password `admin123`), start compiling JavaScript/CSS files, and run Django
+- Browse to http://localhost:8000 and log in as `admin@localhost` / `admin123`
+- You will be prompted to confirm your email. In a separate terminal, `cat local_mail/*.log` and visit the confirmation URL therein.
 
 ## Running the server
 
-- `pipenv run ./manage.py runserver` to start the Django server. It will automatically recompile any .py file you edit.
-- `./watchjs` to compile JS and CSS whenever changed.
-- Go to `127.0.0.1:8000` to list available workflows.
+- `bin/dev` to run pending migrations, start compiling JavaScript/CSS files, and run Django
+- Browse to http://localhost:8000
 
-If you test features that send email (such as confirmation email for new accounts) the email will appear in the `mail` folder in your `cjworkbench` directory.
+If you test features that send email (such as confirmation email for new accounts) the email will appear in the `local_mail` folder in your `cjworkbench` directory.
 
 ## Running tests
 
@@ -50,5 +42,3 @@ If you want to test logging in with Facebook and Google, you'll need to either m
 }
 ```
 Once you've created this file run `pipenv run ./manage.py load_socialaccounts`
-
-
