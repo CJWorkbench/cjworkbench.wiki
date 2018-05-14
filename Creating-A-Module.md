@@ -73,7 +73,6 @@ All imported modules are versioned, by typing the imported code to the Github re
 
 ## The JSON module description in detail
 
-### Module metadata
 All modules must define the following keys
 
 - `name` - The user-visible name of the module
