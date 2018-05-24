@@ -19,14 +19,14 @@ If you test features that send email (such as confirmation email for new account
 
 ## Running tests
 
-- `pipenv run ./manage.py test` for back end tests
-- `npm test` for front end tests
-- `pipenv run ./manage.py test integrationtests` for integration tests. You will first need to install Firefox and [geckodriver](https://github.com/mozilla/geckodriver/releases)
+- `pipenv run ./manage.py test` for backend tests
+- `npm test` for frontend tests
+- Install [Docker](https://docs.docker.com/install/) and [geckodriver](https://github.com/mozilla/geckodriver/releases) and then run `./bin/integration-test` for integration tests.
 
 Geckodriver isn't obvious to install. On a Mac, do
 ```
-wget https://github.com/mozilla/geckodriver/releases/download/v0.19.1/geckodriver-v0.19.1-macos.tar.gz
-tar -xzf geckodriver-v0.19.1-macos.tar.gz
+wget https://github.com/mozilla/geckodriver/releases/download/v0.20.1/geckodriver-v0.20.1-macos.tar.gz
+tar -xzf geckodriver-v0.20.1-macos.tar.gz
 chmod +x geckodriver
 sudo mv geckodriver /usr/local/bin
 ```
