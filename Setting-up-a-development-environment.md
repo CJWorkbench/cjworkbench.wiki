@@ -21,7 +21,7 @@ If you test features that send email (such as confirmation email for new account
 
 - `pipenv run ./manage.py test` for backend tests
 - `npm test` for frontend tests
-- Install [Docker](https://docs.docker.com/install/) and [geckodriver](https://github.com/mozilla/geckodriver/releases) and then run `./bin/integration-test` for integration tests.
+- For integration tests, install [Docker](https://docs.docker.com/install/) and [geckodriver](https://github.com/mozilla/geckodriver/releases) and then run `./bin/integration-test` for integration tests.
 
 Geckodriver isn't obvious to install. On a Mac, do
 ```
@@ -29,6 +29,14 @@ wget https://github.com/mozilla/geckodriver/releases/download/v0.20.1/geckodrive
 tar -xzf geckodriver-v0.20.1-macos.tar.gz
 chmod +x geckodriver
 sudo mv geckodriver /usr/local/bin
+```
+
+Then run `bin/integration-test`
+
+This builds (if necessary) and runs a production Docker container and uses it as the server for integration tests. If any of the tests fails, the Docker process keeps running (you can see it with `docker ps`) and you can re-run any specific test like this:
+
+```
+pipenv run python -m unittest -v integrationtests.lessons.test_load_public_data
 ```
 
 ## To test social account logins
