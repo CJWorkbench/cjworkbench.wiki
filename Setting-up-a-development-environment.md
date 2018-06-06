@@ -75,7 +75,7 @@ To download from Google Drive:
 2. Create a new organization, if wanted
 3. Create a new project within that organization: `Workbench Dev`
 4. Enable the `Google Drive` API
-5. Add credentials for `Google Drive API` for a `Web server` accessing `User data`: Name `GoogleConnect`, authorized origin `http://localhost:8000`, authorized redirect URI `http://localhost:8000/oauth/`, product name `Workbench Dev`.
+5. Add credentials for `Google Drive API` for a `Web server` accessing `User data`: Name `GoogleConnect`, authorized origin `http://localhost:8000`, authorized redirect URI `http://localhost:8000/oauth`, product name `Workbench Dev`.
 6. Download `client_id.json` or `client_secret_XXXXX.json` (they're the same)
 7. Move that file into your Workbench project directory, as `client_secret.json`. (It's in `.gitignore`: Google terms dictate it stay private.)
 8. Restart `bin/dev`
