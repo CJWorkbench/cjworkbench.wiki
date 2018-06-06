@@ -79,5 +79,16 @@ To download from Google Drive:
 6. Download `client_id.json` or `client_secret_XXXXX.json` (they're the same)
 7. Move that file into your Workbench project directory, as `client_secret.json`. (It's in `.gitignore`: Google terms dictate it stay private.)
 8. Restart `bin/dev`
-9. Create a new workflow and add a `Google Drive` module.
-10. Sign in.
+
+### GoogleFilePicker.js
+
+To use the Google File Picker API:
+
+1. Follow all steps for `GoogleConnect.js`
+2. In https://console.cloud.google.com, add the `Google Picker API`
+3. `Add Credentials` for `Google Picker API`
+4. `Restrict Key`: Name `Workbench Dev`, application restrictions `HTTP referrers` for requests from `http://localhost:8000`, API restrictions `Google Picker API`
+5. Copy/paste the API key into a new file in your Workbench project directory, as `google_picker_api_key.txt` (it's in `.gitignore`: Google terms dictate it stay private.)
+6. Restart `bin/dev`
+7. Create a new workflow and add a `Google Drive` module.
+8. Sign in.
