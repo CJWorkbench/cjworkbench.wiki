@@ -72,23 +72,15 @@ Once you've created this file run `pipenv run ./manage.py load_socialaccounts`
 To download from Google Drive:
 
 1. Browse to https://console.developers.google.com
-2. Create a new organization, if wanted
-3. Create a new project within that organization: `Workbench Dev`
-4. Enable the `Google Drive` API
-5. Add credentials for `Google Drive API` for a `Web server` accessing `User data`: Name `GoogleConnect`, authorized origin `http://localhost:8000`, authorized redirect URI `http://localhost:8000/oauth`, product name `Workbench Dev`.
-6. Download `client_id.json` or `client_secret_XXXXX.json` (they're the same)
-7. Move that file into your Workbench project directory, as `client_secret.json`. (It's in `.gitignore`: Google terms dictate it stay private.)
-8. Restart `bin/dev`
-
-### GoogleFilePicker.js
-
-To use the Google File Picker API:
-
-1. Follow all steps for `GoogleConnect.js`
-2. In https://console.cloud.google.com, add the `Google Picker API`
-3. `Add Credentials` for `Google Picker API`
-4. `Restrict Key`: Name `Workbench Dev`, application restrictions `HTTP referrers` for requests from `http://localhost:8000`, API restrictions `Google Picker API`
-5. Copy/paste the API key into a new file in your Workbench project directory, as `google_picker_api_key.txt` (it's in `.gitignore`: Google terms dictate it stay private.)
-6. Restart `bin/dev`
-7. Create a new workflow and add a `Google Drive` module.
-8. Sign in.
+1. Create a new organization, if wanted
+1. Create a new project within that organization: `Workbench Dev`
+1. Enable the `Google Drive` API
+1. Enable the `Google Picker` API
+1. Add credentials for `Google Drive API` for a `Web server` accessing `User data`: Name `GoogleConnect`, authorized origin `http://localhost:8000`, authorized redirect URI `http://localhost:8000/oauth`, product name `Workbench Dev`.
+1. Download `client_id.json` or `client_secret_XXXXX.json` (they're the same)
+1. Move that file into your Workbench project directory, as `client_secret.json`. (It's in `.gitignore`: Google terms dictate it stay private.)
+1. Restart `bin/dev`
+1. Create a new workflow and add a `Google Drive` module.
+1. Sign in.
+1. Pick a file.
+1. Click `Update`
