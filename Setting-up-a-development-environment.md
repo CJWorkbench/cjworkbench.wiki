@@ -65,7 +65,7 @@ If you want to test logging in with Facebook and Google, you'll need to either m
 ```
 Once you've created this file run `pipenv run ./manage.py load_socialaccounts`
 
-## To develop certain modules
+## To develop certain features
 
 ### GoogleConnect.js
 
@@ -83,4 +83,18 @@ To download from Google Drive:
 1. Create a new workflow and add a `Google Drive` module.
 1. Sign in.
 1. Pick a file.
+1. Click `Update`
+
+### TwitterConnect.js
+
+To let users authenticate with Twitter:
+
+1. Browse to https://apps.twitter.com
+1. Click `Create New App`. Call it `Workbench Dev [random numbers]`, description `Authenticator for CJWorkbench Twitter module, in dev mode only`, website `http://example.org`, callback URL `http://localhost:8000/oauth`. Read and agree to the developer agreement. Click `Create your Twitter application`.
+1. Browse to `Permissions`. Switch to `Read only` and click `Update Settings`.
+1. Browse to `Keys and Access Tokens`. Copy/paste these into a new file called `twitter_secret.json` in the root of the project (we `.gitignore` it, because Twitter asks us to keep it private) with contents `{"key":"....","secret":"....."}`.
+1. Restart `bin/dev`
+1. Create a new workflow and add a `Twitter` module.
+1. Sign in.
+1. Pick a search.
 1. Click `Update`
