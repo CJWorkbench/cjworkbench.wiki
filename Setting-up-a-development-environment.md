@@ -92,7 +92,7 @@ To let users authenticate with Twitter:
 1. Browse to https://apps.twitter.com
 1. Click `Create New App`. Call it `Workbench Dev [random numbers]`, description `Authenticator for CJWorkbench Twitter module, in dev mode only`, website `http://example.org`, callback URL `http://localhost:8000/oauth`. Read and agree to the developer agreement. Click `Create your Twitter application`.
 1. Browse to `Permissions`. Switch to `Read only` and click `Update Settings`.
-1. Browse to `Keys and Access Tokens`. Copy/paste these into a new file called `twitter_secret.json` in the root of the project (we `.gitignore` it, because Twitter asks us to keep it private) with contents `{"key":"....","secret":"....."}`.
+1. Browse to `Keys and Access Tokens`. Copy/paste these into a new file called `twitter_secret.json` in the root of the project (we `.gitignore` it, because Twitter asks us to keep it private) with contents `{"key":"....","secret":".....","redirect_url":"http://localhost:8000/oauth"}`.
 1. Restart `bin/dev`
 1. Create a new workflow and add a `Twitter` module.
 1. Sign in.
