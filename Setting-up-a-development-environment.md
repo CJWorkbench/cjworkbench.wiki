@@ -67,7 +67,7 @@ Once you've created this file run `pipenv run ./manage.py load_socialaccounts`
 
 ## To develop certain features
 
-### GoogleConnect.js
+### Google OAuth
 
 To download from Google Drive:
 
@@ -85,7 +85,7 @@ To download from Google Drive:
 1. Pick a file.
 1. Click `Update`
 
-### TwitterConnect.js
+### Twitter OAuth
 
 To let users authenticate with Twitter:
 
