@@ -34,6 +34,11 @@ and production like this
     cd workbench-docker
     ./update-production
 
+## Updating modules
+All internal modules are automatically updated when the server is updated. All external modules (imported from github) can be updated by running the following command in the `workbench-docker` directory:
+
+    ./reimport-all-modules
+
 ## Managing the server Docker container
 
 ### Django manage 
