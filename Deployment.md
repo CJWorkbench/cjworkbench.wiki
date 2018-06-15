@@ -39,6 +39,8 @@ All internal modules are automatically updated when the server is updated. All e
 
     ./reimport-all-modules
 
+you can add a `--force` flag to the end of the command in `reimport-all-modules` to force reload even if the version is the same.
+
 ## Managing the server Docker container
 
 ### Django manage 
