@@ -69,7 +69,7 @@ You can import Python libraries to use in your module, but you must put the impo
 ### Importing a module
 Simply click on “Import from GitHub” to add a module from GitHub. Workbench will ensure that your module is ready to load and let you know if it runs into any trouble. Once you fix the issue, and commit the changes to GitHub, you can attempt to import the module from GitHub once again.
 
-All imported modules are versioned, by typing the imported code to the Github revisions. *Currently applied modules are never updated to new module code versions.* This is so that existing workflows will never break when modules are updated. To update an applied module to the latest version, you must remove the module from the Workflow and re-add it.
+All imported modules are versioned, by typing the imported code to the Github revisions. Currently applied modules are automatically updated to new module code versions (which can involve adding, removing, and resetting parameters.)
 
 ## The JSON module description in detail
 
