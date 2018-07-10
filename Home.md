@@ -2,6 +2,7 @@ Welcome to the Workbench wiki!
 
 - [Setting up a development environment](Setting-up-a-development-environment)
 - [Running a server / deployment](Deployment)
+- [Administering with Kubernetes](Administering with Kubernetes)
 - [Creating a custom module](Creating-A-Module)
 - [Adding a parameter type](Adding-a-Parameter-Type)
 - [Git Workflow](Git-Workflow)
