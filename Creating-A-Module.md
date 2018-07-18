@@ -1,6 +1,7 @@
 Workbench comes with many modules for loading data, cleaning it, visualizing it, etc. But it's also a "package manager" for all those little pieces of code that are necessary to do data work. You can create your own modules with Python, and they can optionally JavaScript to produce embeddable visualizations or custom UI elements, and share them with others in the Module Library.
 
-## The Basics
+# The Basics
+
 Workbench loads custom modules from GitHub. There must be at least two files in your repo: a JSON configuration file which defines module metadata and parameters, and a Python script which does the actual data processing. You can also add a JavaScript file which produces output in the right pane, as Workbench's built-in charts do. 
 
 We recommend you also write tests for your new module.
@@ -12,7 +13,7 @@ Here are some examples of existing Workbench modules:
 - [Filter](https://github.com/CJWorkbench/filter)
 - [Line Chart](https://github.com/CJWorkbench/linechart)
 
-### The Module JSON file
+## The Module JSON file
 The JSON file is required for every module and defines metadata including the module name, an internal unique identifier, and most importantly all the parameters that are displayed in the module UI.
 
 For example, if you were to create a Twitter module that allowed users to search by user or a term, your module configuration could look something like this
@@ -46,32 +47,7 @@ For example, if you were to create a Twitter module that allowed users to search
 
 This module has three parameters: two strings and a column selector.
 
-### The Module Python file
-
-The Python file must contain a single function called `render` which takes two parameters: a [Pandas](https://pandas.pydata.org/) dataframe and a dictionary of parameter values, and returns a Pandas dataframe, like this:
-
-```
-def render(table, params):
-   s = params['search']
-   r = params['replace']
-   col = params['column']
-   
-if col is None:
-   return table.replace(s, r)
-else
-    return table[col].replace(s,r)
-```
-
-To help the user set parameters, *this function should return the input unchanged when the module is initially applied*. If the module produces no output return `None` or an empty Pandas dataframe. If the module encounters an error, return an error string instead of a Pandas table.
-
-You can import Python libraries to use in your module, but you must put the import statement *inside* your `render` function.
-
-### Importing a module
-Simply click on “Import from GitHub” to add a module from GitHub. Workbench will ensure that your module is ready to load and let you know if it runs into any trouble. Once you fix the issue, and commit the changes to GitHub, you can attempt to import the module from GitHub once again.
-
-All imported modules are versioned, by typing the imported code to the Github revisions. Currently applied modules are automatically updated to new module code versions (which can involve adding, removing, and resetting parameters.)
-
-## The JSON module description in detail
+### The JSON module description in detail
 
 All modules must define the following keys
 
@@ -118,5 +94,129 @@ Workbench currently supports the following parameter types:
 - `checkbox` - A simple boolean control.
 - `statictext` - Just shows the `name` as text, has no parameter value. Useful to explain to the user what to do.
 
+## The Module Python file
 
+The Python file must contain a single function called `render` which takes two parameters: a [Pandas](https://pandas.pydata.org/) dataframe and a dictionary of parameter values, and returns a Pandas dataframe, like this:
 
+```
+def render(table, params):
+    s = params['search']
+    r = params['replace']
+    col = params['column']
+   
+    if col is None:
+        return table.replace(s, r)
+    else
+        return table[col].replace(s,r)
+```
+
+To help the user set parameters, *this function should return the input unchanged when the module is initially applied*. If the module produces no output return `table` or the empty dataframe, `pd.DataFrame()`. If the module encounters an error, return an error string instead of a Pandas table.
+
+## The Module HTML file
+
+Set `"html_output": true` in your module JSON file to create an HTML output pane. Add a `[modulename].html` file to your module's directory, and it will appear in that output pane.
+
+Workbench will display your HTML page in an iframe whenever your module is selected in a workflow. The most common reason is to render a chart.
+
+Your HTML page can include inline JavaScript.
+
+### HTML: producing JSON data from Python
+
+Every Python module produces "embed data": JSON destined for the embedded iframe. By default, that data is `null`.
+
+To produce non-`null` embed data, make your Python `render` method return a triplet of data in this exact order: `(dataframe, error_str, json_dict)`. For instance:
+
+```
+def render(table, params):
+    return (table, 'Code not yet finished', {'foo': 'bar'})
+```
+
+Workbench will encode `json_dict` as JSON, so it must be a `dict` that is compatible with `json.dumps()`.
+
+### HTML: reading JSON data from your HTML page's inline JavaScript
+
+**On page load**: Workbench will inject a `<script>` tag with a global variable at the top of your HTML's `<head>`. You can access it by reading `window.workbench.embeddata`. For instance:
+
+```
+<!DOCTYPE html>
+<html>
+  <head><!-- You _must_ have a <head> element -->
+    <title>Embeddata is set</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      document.querySelector('main').textContent = JSON.stringify(window.workbench.embeddata)
+    </script>
+  </body>
+</html>
+```
+
+**After page load**: Workbench adds a `#revision=N` hash to your iframe's URL. That means the `hashchange` event will fire every time the JSON data will be recomputed. You can query the `embeddata` API endpoint to load the new data.
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Let's query embeddata from the server</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      function renderData (data) {
+        document.querySelector('main').textContent = JSON.stringify(data)
+      }
+
+      function reloadEmbedData () {
+        const url = String(window.location).replace(/\/output.*/, '/embeddata')
+        fetch(url, { credentials: 'same-origin' })
+          .then(function(response) {
+            if (!response.ok) {
+              throw new Error('Invalid response code: ' + response.status)
+            }
+            return response.json()
+          })
+          .then(renderData)
+          .catch(console.error)
+      }
+
+      // Reload data whenever it may have changed
+      window.addEventListener('hashchange', reloadEmbedData)
+
+      // Don't forget to render the data on page load, _before_ the first change
+      renderData(window.workbench.embeddata)
+      // (alternatively: `reloadEmbedData()`)
+    </script>
+  </body>
+</html>
+```
+
+# Importing a module
+
+Simply click on “Import from GitHub” to add a module from GitHub. Workbench will ensure that your module is ready to load and let you know if it runs into any trouble. Once you fix the issue, and commit the changes to GitHub, you can attempt to import the module from GitHub once again.
+
+All imported modules are versioned, by typing the imported code to the Github revisions. Currently applied modules are automatically updated to new module code versions (which can involve adding, removing, and resetting parameters.)
+
+# Developing a module
+
+First, [[Set up a development environment|Setting-up-a-development-environment]]
+
+Start it:
+
+* native: `bin/dev`
+* with Docker: `bin/dev-in-docker start`
+
+Next, create a new directory (_outside_ the `cjworkbench` directory) called `modulename`. Add these files:
+
+* `README.md` -- optional but highly recommended
+* `LICENSE` -- optional but highly recommended
+* `[modulename].py` -- Python code, including `def render(table, params)` function
+* `[modulename].json` -- JSON file
+* `[modulename].html` -- if outputting a custom iframe
+
+And decide upon a `URL` where you will publish your module. Official modules are at `https://github.com/CJWorkbench/modulename.git`.
+
+Now in a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module:
+
+* native: `pipenv run ./manage.py develop-module ../modulename https://github.com/CJWorkbench/modulename.git`
+* with Docker: `bin/dev-in-docker develop-module ../modulename https://github.com/CJWorkbench/modulename.git` (with Docker, this must be a relative path)
