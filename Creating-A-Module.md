@@ -220,3 +220,5 @@ Now in a shell in the `cjworkbench` directory, start a process that watches that
 
 * native: `pipenv run ./manage.py develop-module ../modulename https://github.com/CJWorkbench/modulename.git`
 * with Docker: `bin/dev-in-docker develop-module ../modulename https://github.com/CJWorkbench/modulename.git` (with Docker, this must be a relative path)
+
+Now, edit the module's code. Every time you save, the module will reload in Workbench and you can refresh the page to see the changes.
