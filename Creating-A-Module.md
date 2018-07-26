@@ -112,6 +112,8 @@ def render(table, params):
 
 To help the user set parameters, *this function should return the input unchanged when the module is initially applied*. If the module produces no output return `table` or the empty dataframe, `pd.DataFrame()`. If the module encounters an error, return an error string instead of a Pandas table.
 
+The module may change the input table parameter, such as operating in place and returning the modified input dataframe, or simply using it for scratch space.
+
 ## The Module HTML file
 
 Set `"html_output": true` in your module JSON file to create an HTML output pane. Add a `[modulename].html` file to your module's directory, and it will appear in that output pane.
