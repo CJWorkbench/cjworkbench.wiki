@@ -36,7 +36,7 @@ def render(table, params)
 The **input table** has these guarantees:
 
 * Each column has a different name.
-* Each data series is **text**, **number** or **datetime**.
+* Each column is a series with type **text**, **number** or **datetime**.
 
 Workbench will also post-process your **output table** to conform to these guarantees. Duplicate columns will be renamed, and it will convert invalid data types to text.
 
