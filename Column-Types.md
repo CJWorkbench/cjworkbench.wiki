@@ -38,7 +38,7 @@ The **input table** has these guarantees:
 * Each column has a different name.
 * Each column is a series with type **text**, **number** or **datetime**.
 
-Workbench will also post-process your **output table** to conform to these guarantees (for the benefit of the _next_ module). Duplicate columns will be renamed, and it will convert invalid data types to text.
+Workbench will also post-process your **output table** to conform to these guarantees (for the benefit of the _next_ module). Duplicate columns will be renamed, and unhandled data types will be converted to text.
 
 # Text
 
