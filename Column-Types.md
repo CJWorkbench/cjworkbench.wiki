@@ -20,14 +20,34 @@ a_series: pandas.Series = df['A']
 
 The rest of this page answers the questions: what Workbench data type is my series? And how do I work with that type?
 
+## From a module's perspective
+
+A module defines this method:
+
+```python
+import pandas as pd
+import numpy as np
+
+def render(table, params)
+    # ...
+    return table  # or another pd.DataFrame
+```
+
+The **input table** has these guarantees:
+
+* Each column has a different name.
+* Each data series is **text**, **number** or **datetime**.
+
+Workbench will also post-process your **output table** to conform to these guarantees. Duplicate columns will be renamed, and it will convert invalid data types to text.
+
 # Text
 
 We have two strategies for handling text:
 
 * an `object` array, filled with either `str` or `numpy.nan`. [Pandas docs](https://pandas.pydata.org/pandas-docs/stable/text.html)
-* a "Categorical" array: a packed array of integer indexes into an array of unique string values. [Pandas docs](https://pandas.pydata.org/pandas-docs/stable/categorical.html)
+* a "Categorical" array: a packed array of integer indexes into an array of unique string values. Workbench guarantees that the input categories are unordered and contain no unused values. [Pandas docs](https://pandas.pydata.org/pandas-docs/stable/categorical.html)
 
-Our current strategy is: choose whichever is easiest.
+When should you use `object` and when should you use categories? Our current strategy is: choose whichever is easiest.
 
 ## is series text?
 
