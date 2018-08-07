@@ -15,6 +15,15 @@ You'll need a command line. First, get the development server up and running
 1. Browse to http://localhost:8000 and log in as `admin@localhost` / `admin123`
 1. Press Ctrl+C in the console to kill everything
 
+## Handy commands
+
+1. `bin/dev python` -- open a Python console with Workbench's dependencies installed. This is useful for testing Pandas-related code (e.g., `import pandas` works).
+1. `bin/dev python ./manage.py shell` -- open a Python console with Django loaded. This is useful for testing Workbench models (e.g., `import server.models` works).
+1. `bin/dev sql` -- open a PostgreSQL shell to the development database.
+1. `bin/dev npm install PACKAGE` -- you may run `npm` commands that modify `package.json` and `package-lock.json`; modules are installed to a Docker volume, _not_ `./node_modules`.
+1. `bin/dev pipenv install PACKAGE` -- you may run `pipenv` commands that modify `Pipfile` and `Pipfile.lock`; packages are installed to a Docker volume.
+1. `bin/dev clean` -- delete all Python packages, Node modules, the database, and files on disk that the database references.
+
 ## Running tests
 
 - `bin/dev npm test` (~15s) runs JavaScript tests in `assets/js/`. `bin/dev npm test -- --watch` watches them for changes.
