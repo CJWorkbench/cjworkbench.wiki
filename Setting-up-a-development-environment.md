@@ -11,8 +11,9 @@
 You'll need a command line. First, get the development server up and running
 
 1. `git pull`
-1. `bin/dev start` to run database migrations, create the superuser (email `admin@localhost` password `admin123`), start compiling JavaScript/CSS files, and run Django
-1. Browse to http://localhost:8000 and log in as `admin@localhost` / `admin123`
+1. `bin/dev start` to run database migrations, start compiling JavaScript/CSS files, and run Django.
+1. Browse to http://localhost:8000 and register a user.
+1. Django will fake-email you a confirmation code. Check the `local_mail/` subdirectory for the email and follow the link within. Then log in.
 1. Press Ctrl+C in the console to kill everything
 
 ## Handy commands
