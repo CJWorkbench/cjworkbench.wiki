@@ -85,8 +85,9 @@ Number arrays are arrays of integers or floats of any size, or `numpy.nan`. Pand
 ## is series number?
 
 ```python
+from pandas.api.types import is_numeric_dtype
 def is_number(series):
-    return series.dtype == np.number
+    return is_numeric_dtype(series)
 ```
 
 ## generate test number series
