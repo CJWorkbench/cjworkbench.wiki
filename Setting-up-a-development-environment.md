@@ -33,6 +33,14 @@ You'll need a command line. First, get the development server up and running
 
 If you test features that send email (such as confirmation email for new accounts) the email will appear in the `local_mail` folder in your `cjworkbench` directory.
 
+## Using PyCharm
+To develop with the integrated tools in PyCharm (run, test, debug, etc.) setup a Python interpreter using the `docker-compose.yml` file, as described in [this documentation](https://www.jetbrains.com/help/pycharm/using-docker-compose-as-a-remote-interpreter.html).
+
+You will need to tell run the python interpreter inside the `frontend` container, and launch it with the `pipenv-run-python` script to make sure it uses the correct virtual environment. This is what your PyCharm Python interpreter settings should look like:
+
+![PyCharm docker setup](https://raw.githubusercontent.com/CJWorkbench/cjworkbench/master/pycharm-docker-setup.png)
+
+
 ## To test social account logins
 
 If you want to test logging in with Facebook and Google, you'll need to either manually set up social applications in the Django admin interface, or get or create a file called `socialaccounts_secrets.json` in the project root. The file contains a list of objects defining a social account, like so:
