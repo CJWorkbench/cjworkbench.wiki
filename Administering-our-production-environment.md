@@ -1,5 +1,5 @@
 
-## Deploy
+## Setting up Kubernetes, or deploying
 See [here](https://github.com/CJWorkbench/cjworkbench/wiki/Administering-with-Kubernetes)
 
 ## Reboot a server
