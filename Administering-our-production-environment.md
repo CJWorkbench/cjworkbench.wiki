@@ -13,4 +13,7 @@ Or to view at the console, `kubectl -n production logs -f [tab-complete]`
 ## Changing environment variables
 Environment variables are set per-pod in individual yaml files, e.g. [frontend-deployment.yaml](https://github.com/CJWorkbench/cjworkbench/blob/master/deploy/kubernetes/frontend-deployment.yaml)
 
+To view current values, you can do `kubectl -n production exec -it frontend-deployment-644866b6d4-fcmh7 env` for a particular pod.
+
 Many environment variables are secrets, which can be set through kubectl like this: `kubectl edit secret cjw-intercom-secret --namespace production` or [through Google Cloud console](https://console.cloud.google.com/kubernetes/secret/us-central1-b/workbench/production/cjw-intercom-secret?project=cj-workbench&tab=details)
+
