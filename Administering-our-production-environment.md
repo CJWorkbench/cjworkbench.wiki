@@ -11,7 +11,7 @@ To reboot a server, from the [Google Cloud project console](https://console.clou
 ## Viewing logs
 Go to the [deployment page on Google Cloud Console](https://console.cloud.google.com/kubernetes/deployment/us-central1-b/workbench/staging/frontend-deployment?project=cj-workbench&tab=overview&deployment_overview_active_revisions_tablesize=50&duration=PT1H&pod_summary_list_tablesize=20) and click "container logs"
 
-Or to view at the console, `kubectl -n production logs -f [tab-complete]`
+Or to view at the console, `kubectl -n production logs -f [pod id]`
 
 ## Changing environment variables
 Environment variables are set per-pod in individual yaml files, e.g. [frontend-deployment.yaml](https://github.com/CJWorkbench/cjworkbench/blob/master/deploy/kubernetes/frontend-deployment.yaml)
