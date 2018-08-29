@@ -217,4 +217,4 @@ And decide upon a `URL` where you will publish your module. Official modules are
 
 In a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module into the running Workbench: `bin/dev develop-module modulename`
 
-Now, edit the module's code. Every time you save, the module will reload in Workbench and you can refresh the page to see the changes.
+Now, edit the module's code. Every time you save, the module will reload in Workbench. To see changes to HTML and JSON, refresh the page. To see changes to Python, refresh the page _and_ trigger a `render()` by changing a parameter.
