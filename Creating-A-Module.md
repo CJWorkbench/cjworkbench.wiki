@@ -203,10 +203,7 @@ All imported modules are versioned, by typing the imported code to the Github re
 
 First, [[Set up a development environment|Setting-up-a-development-environment]]
 
-Start it:
-
-* native: `bin/dev`
-* with Docker: `bin/dev-in-docker start`
+Start it, but disable the part that saves compiled modules: `CACHE_MODULES=false bin/dev start`
 
 Next, create a new directory (_outside_ the `cjworkbench` directory) called `modulename`. Add these files:
 
@@ -218,9 +215,6 @@ Next, create a new directory (_outside_ the `cjworkbench` directory) called `mod
 
 And decide upon a `URL` where you will publish your module. Official modules are at `https://github.com/CJWorkbench/modulename.git`.
 
-Now in a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module:
-
-* native: `pipenv run ./manage.py develop-module ../modulename https://github.com/CJWorkbench/modulename.git`
-* with Docker: `bin/dev-in-docker develop-module ../modulename https://github.com/CJWorkbench/modulename.git` (with Docker, this must be a relative path)
+In a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module into the running Workbench: `bin/dev develop-module modulename`
 
 Now, edit the module's code. Every time you save, the module will reload in Workbench and you can refresh the page to see the changes.
