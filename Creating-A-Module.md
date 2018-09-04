@@ -205,15 +205,13 @@ First, [[Set up a development environment|Setting-up-a-development-environment]]
 
 Start it, but disable the part that saves compiled modules: `CACHE_MODULES=false bin/dev start`
 
-Next, create a new directory (_outside_ the `cjworkbench` directory) called `modulename`. Add these files:
+Next, create a new directory (at the same level as the `cjworkbench` directory, a sibling to it) called `modulename`. Add these files:
 
 * `README.md` -- optional but highly recommended
 * `LICENSE` -- optional but highly recommended
 * `[modulename].py` -- Python code, including `def render(table, params)` function
 * `[modulename].json` -- JSON file
 * `[modulename].html` -- if outputting a custom iframe
-
-And decide upon a `URL` where you will publish your module. Official modules are at `https://github.com/CJWorkbench/modulename.git`.
 
 In a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module into the running Workbench: `bin/dev develop-module modulename`
 
