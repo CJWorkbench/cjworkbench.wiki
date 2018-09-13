@@ -40,6 +40,7 @@ You will need to tell run the python interpreter inside the `frontend` container
 
 ![PyCharm docker setup](https://raw.githubusercontent.com/CJWorkbench/cjworkbench/master/pycharm-docker-setup.png)
 
+On Mac, you can get to this dialog through `PyCharm -> Preferences -> Project: cjworkbench -> Project Interpreter` then pick `Show All` at the bottom of the `Project Interpreter` drop-down.
 
 ## To test social account logins
 
