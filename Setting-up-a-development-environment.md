@@ -42,6 +42,8 @@ You will need to tell run the python interpreter inside the `frontend` container
 
 On Mac, you can get to this dialog through `PyCharm -> Preferences -> Project: cjworkbench -> Project Interpreter` then pick `Show All` at the bottom of the `Project Interpreter` drop-down.
 
+Then your run configuration (for the server, as opposed to tests) needs to use this interpreter, and run on host `0.0.0.0` (not `127.0.0.1`) and port `8080`. Then, the server will come up on the browser on  `127.0.0.1:8000` because of the port remapping in `docker-compose.yml`
+
 ## To test social account logins
 
 If you want to test logging in with Facebook and Google, you'll need to either manually set up social applications in the Django admin interface, or get or create a file called `socialaccounts_secrets.json` in the project root. The file contains a list of objects defining a social account, like so:
