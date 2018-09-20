@@ -8,4 +8,5 @@ Welcome to the Workbench wiki!
     - [Adding a parameter type](Adding-a-Parameter-Type)
     - [Git Workflow](Git-Workflow)
 - Architecture notes
+    - [Column types](Column-Types)
     - [Storing files](Storing-Files)
