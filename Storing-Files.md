@@ -29,7 +29,7 @@ Parts   │    ┃                  └╌┤ Worker │ ┃
 
 The workers and app servers read and write minio data using the S3 protocol. (They know its access key and secret key, so they can access all its files.)
 
-When the user requests to upload a file, the browser divides the file into chunks and asks the app to sign each chunk. Then it directly sends the signed chunk to the minio server. To suppor tthis, our minio server is publicly accessible (just like S3's servers).
+When the user requests to upload a file, the browser divides the file into chunks and asks the app to sign each chunk. Then it directly sends the signed chunk to the minio server. Our minio server is publicly accessible (just like S3's servers).
 
 In docker-compose, minio runs standalone and stores all its buckets in a single `minio_data` volume. On production, minio is a gateway that proxies Google Cloud Storage: we created GCS buckets and IAM roles during our initial setup, and the app's and worker's roles give them access to read and write the buckets.
 
