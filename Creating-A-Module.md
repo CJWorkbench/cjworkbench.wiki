@@ -1,8 +1,15 @@
 Workbench comes with many modules for loading data, cleaning it, visualizing it, etc. But it's also a "package manager" for all those little pieces of code that are necessary to do data work. You can create your own modules with Python, and they can optionally JavaScript to produce embeddable visualizations or custom UI elements, and share them with others in the Module Library.
 
+# Quickstart
+* Clone the [Hello Workbench](https://github.com/CJWorkbench/hello-workbench) module
+* Clone the main workbench repo into a sibling directory and set up a Workbench [development environment](https://github.com/CJWorkbench/cjworkbench/wiki/Setting-up-a-development-environment)
+* Fire up Workbench with `CACHE_MODULES=false bin/dev start`
+* Watch the module directory with `bin/dev develop-module hello-workbench`. This will re-import the module whenever you make any changes.
+* Browse to `128.0.0.0:8000` to use Workbench and try out your module
+
 # The Basics
 
-Workbench loads custom modules from GitHub. There must be at least two files in your repo: a JSON configuration file which defines module metadata and parameters, and a Python script which does the actual data processing. You can also add a JavaScript file which produces output in the right pane, as Workbench's built-in charts do. 
+Workbench loads custom modules from GitHub on production, or from a local copy of the repo when developing. There must be at least two files in your repo: a JSON configuration file which defines module metadata and parameters, and a Python script which does the actual data processing. You can also add a JavaScript file which produces output in the right pane, as Workbench's built-in charts do. 
 
 We recommend you also write tests for your new module.
 
@@ -87,7 +94,7 @@ Workbench currently supports the following parameter types:
 
 - `string` - Yup. Can have `multiline` set to true if you want an expandable text field.
 - `integer` - An integer value
-- `float` - A string value
+- `float` - A decimal value
 - `column` - Allows the user to select a column. The `placeholder` value appears when no column is selected.
 - `multicolumn` - Allows the user to select multiple columns.
 - `menu` - A fixed list of menu items, separated by the pipe character (|). Menu item indices are zero-based when setting the `default` and when passed to the `render` function.
