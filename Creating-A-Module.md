@@ -1,4 +1,4 @@
-Workbench comes with many modules for loading data, cleaning it, visualizing it, etc. But it's also a "package manager" for all those little pieces of code that are necessary to do data work. You can create your own modules with Python, and they can optionally JavaScript to produce embeddable visualizations or custom UI elements, and share them with others in the Module Library.
+Workbench comes with many modules for loading data, cleaning it, visualizing it, etc. But it's also a "package manager" for all those little pieces of code that are necessary to do data work. You can create your own modules with Python, and they can optionally include JavaScript to produce embeddable visualizations or custom UI elements.
 
 # Quickstart
 * Clone the [Hello Workbench](https://github.com/CJWorkbench/hello-workbench) module
