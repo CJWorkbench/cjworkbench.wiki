@@ -16,3 +16,7 @@ If you want to scrape you will definitely want to check out [Selector Gadget](ht
 
 ### Documentation
 For general instructions, see the [Workbench Knowledge Base](http://help.workbenchdata.com/).
+
+### What else Workbench can do
+
+Data cleaning: See several examples from Amanda Hickman's [data course at Berkeley](http://amandabee.github.io/workshops/2018/advanced_media_institute/charts.html).
