@@ -20,3 +20,12 @@ For general instructions, see the [Workbench Knowledge Base](http://help.workben
 ### What else Workbench can do
 
 Data cleaning: See several examples from Amanda Hickman's [data course at Berkeley](http://amandabee.github.io/workshops/2018/advanced_media_institute/charts.html).
+
+Setting up alert to know when a Twitter account uses a specific word, and visualizing when that word is used over time
+(https://app.workbenchdata.com/workflows/3333/)
+
+Monitoring public data on a governmental portal and creating a chart that updates when the source does
+(https://app.workbenchdata.com/workflows/1896/)  
+
+Scraping a website to receive email notifications when specific documents have been published online
+(https://app.workbenchdata.com/workflows/1831/)
