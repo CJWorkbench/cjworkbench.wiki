@@ -6,7 +6,7 @@ Example workflows we'll be building:
 
 * [Word cloud of most popular retweets](https://app.workbenchdata.com/workflows/7066/)
 
-* [Campaign finance cleaning](https://app.workbenchdata.com/workflows/7052/). This also demonstrates using spreadsheet formulas in Workbench. Start with the data [here](https://app.workbenchdata.com/workflows/7074/)
+* [Campaign finance cleaning](https://app.workbenchdata.com/workflows/7052/). This also demonstrates using spreadsheet formulas in Workbench. You can start with [this workflow](https://app.workbenchdata.com/workflows/7074/) with the data already uploaded, or get it raw [here](https://raw.githubusercontent.com/CJWorkbench/sample-data/master/cuomo_contributions.csv)
 
 * [Scrape earthquakes](https://app.workbenchdata.com/workflows/7078/) from a [page](http://scedc.caltech.edu/significant/chron-index.html) of historic events. If you like you can start with the scraper filled out [here](https://app.workbenchdata.com/workflows/7076/).
 
