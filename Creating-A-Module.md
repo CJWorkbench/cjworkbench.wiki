@@ -129,6 +129,32 @@ Tips:
 * The null table (`pd.DataFrame()`, or `None` or just returning a `str`) is special: Workbench won't render it and won't feed it to any other modules in the workflow. This is different from a zero-row table (e.g., an empty "filter" module result), which Workbench will treat as a normal table.
 * It is safe for your module to modify the input `table`.
 
+### fetch()
+
+Don't query remote APIs in your `render` method. Instead, do it in a `fetch`. The user controls when fetches happen; Workbench can email the user when fetch results change and it stores old versions so the user can revisit them.
+
+For instance:
+
+```
+import pandas as pd
+import datetime
+
+def fetch(params):
+    return pd.DataFrame({'time': [datetime.datetime.now()]}, dtype='datetime64[ns]')
+```
+
+Tips:
+
+* Fetch happens _when the user requests it_. The user may set up a timer to fetch periodically.
+* Workbench keeps previous fetch results, as long as they fit the user's storage quota.
+* You may return `None` to tell Workbench not to store any result.
+* Since fetch is usually waiting for input, Workbench lets you make it async: `async def fetch(params)`.
+* You may accept some keyword arguments: for instance, `async def fetch(params, *, workflow_id)`. The full listing:
+    * `workflow_id`: the workflow ID
+    * `get_input_dataframe`: async callback that returns the output of the previous module, or `None` if the previous module isn't rendered or if we're the first module. (Example usage: `input_dataframe = await get_input_dataframe()` in an `async def fetch(params, *, get_input_dataframe)`
+    * `get_stored_dataframe`: async callback that returns the previously-fetched DataFrame, or `None`. (Example usage: `stored_dataframe = await get_stored_dataframe()` in an `async def fetch(params, *, get_stored_dataframe)`)
+    * `get_workflow_owner`: async callback that reveals the owner of this module's workflow.
+
 ## The Module HTML file
 
 Set `"html_output": true` in your module JSON file to create an HTML output pane. Add a `[modulename].html` file to your module's directory, and it will appear in that output pane.
