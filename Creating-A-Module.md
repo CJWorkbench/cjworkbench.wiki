@@ -103,7 +103,11 @@ Workbench currently supports the following parameter types:
 
 ## The Module Python file
 
-The Python file must contain a single function called `render` which takes two parameters: a [Pandas](https://pandas.pydata.org/) dataframe and a dictionary of parameter values, and returns a Pandas dataframe, like this:
+The Python file may contain a single function called `render`.
+
+### render()
+
+Write a `render` function that accepts two parameters: a [Pandas](https://pandas.pydata.org/) `DataFrame` and a dictionary of parameter values. It should return a DataFrame. For instance:
 
 ```
 def render(table, params):
@@ -117,9 +121,13 @@ def render(table, params):
         return table[col].replace(s,r)
 ```
 
-To help the user set parameters, *this function should return the input unchanged when the module is initially applied*. If the module produces no output return `table` or the empty dataframe, `pd.DataFrame()`. If the module encounters an error, return an error string instead of a Pandas table.
+Tips:
 
-The module may change the input table parameter, such as operating in place and returning the modified input dataframe, or simply using it for scratch space.
+* Your module will be rendered as soon as the user adds it. It's a good idea to _return the input unchanged if no parameters are set and some parameters are needed_, so the user isn't greeted with an error message.
+* You may optionally use a third argument: `def render(table, params, *, fetch_result)`. `fetch_result` will be the value returned by your `fetch()` method. (Read below....)
+* You can produce an **error** message by returning a `str`. You can produce a **warning** by returning a tuple of `(pd.DataFrame(...), str)`.
+* The null table (`pd.DataFrame()`, or `None` or just returning a `str`) is special: Workbench won't render it and won't feed it to any other modules in the workflow. This is different from a zero-row table (e.g., an empty "filter" module result), which Workbench will treat as a normal table.
+* It is safe for your module to modify the input `table`.
 
 ## The Module HTML file
 
