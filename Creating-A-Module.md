@@ -96,7 +96,7 @@ Workbench currently supports the following parameter types:
 - `integer` - An integer value
 - `float` - A decimal value
 - `column` - Allows the user to select a column. The `placeholder` value appears when no column is selected.
-- `multicolumn` - Allows the user to select multiple columns.
+- `multicolumn` - Allows the user to select multiple columns. (Bug: `id_name` must be `colname` for this to work)
 - `menu` - A fixed list of menu items, which must be listed in the `menu_items` key separated by the pipe character (|). The zero-based index of the selected item is passed to the `render` function, and the `default` key is also zero-based.
 - `checkbox` - A simple boolean control.
 - `statictext` - Just shows the `name` as text, has no parameter value. Useful to explain to the user what to do.
