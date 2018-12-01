@@ -5,7 +5,7 @@ Workbench comes with many modules for loading data, cleaning it, visualizing it,
 * Clone the main workbench repo into a sibling directory and set up a Workbench [development environment](https://github.com/CJWorkbench/cjworkbench/wiki/Setting-up-a-development-environment)
 * Fire up Workbench with `CACHE_MODULES=false bin/dev start`
 * Watch the module directory with `bin/dev develop-module hello-workbench`. This will re-import the module whenever you make any changes.
-* Browse to `128.0.0.0:8000` to use Workbench and try out your module
+* Browse to `127.0.0.1:8000` to use Workbench and try out your module
 
 # The Basics
 
