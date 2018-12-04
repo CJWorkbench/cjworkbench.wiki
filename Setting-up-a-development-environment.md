@@ -27,7 +27,7 @@ You'll need a command line. First, get the development server up and running
 
 ## Running tests
 
-- `bin/dev npm test` (~15s) runs JavaScript tests in `assets/js/`. `bin/dev npm test -- --watch` watches them for changes.
+- `bin/dev npm test` (~15s) runs JavaScript tests in `assets/js/`. `bin/dev npm test -- --watch` watches them for changes. Use `bin/dev npm test WfModule` to test one module only.
 - `bin/dev unittest` (~90s) runs Django tests in `server/tests/`. `bin/dev unittest -k server.tests.modules.test_loadurl` (~30s first run, ~6s subsequent runs) specifies just one module to test.
 - `bin/integration-test` (~15min) builds images exactly as we do in production and runs automated integration tests on them. It fails as soon as a single test fails, to save you time. Write tests in `integrationtests/*.py`; if there's an error, `bin/integration-test` will fill your screen with helpful advice.
 
