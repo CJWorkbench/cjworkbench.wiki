@@ -10,6 +10,7 @@ All components will be rendered with:
 {
     name: PropTypes.string.isRequired,
     isReadOnly: PropTypes.bool.isRequired,
+    isZenMode: PropTypes.bool.isRequired,
     upstreamValue: PropTypes.string.isRequired,
     onChange: PropTypes.func.isRequired, // onChange(newValue) => undefined
     value: PropTypes.string.isRequired,
@@ -58,3 +59,7 @@ What does the user see when a components `value` is "empty"? That depends on the
 Should the component need to know input-dataframe columns, it can check `allColumns: PropTypes.arrayOf(PropTypes.shape({ name: PropTypes.string.isRequired, type: PropTypes.oneOf([ 'number', 'text', 'datetime' ]).isRequired }))`.
 
 During rendering, `allColumns` will be `null`.
+
+## `isZenMode`
+
+Usually `false`; some modules will allow it to be `true` and it may decide upon a different layout if that's the case.
