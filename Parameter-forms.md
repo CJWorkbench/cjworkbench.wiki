@@ -52,6 +52,8 @@ To help with testing and communication, every HTML5 form field should have a `na
 
 This text should appear _always_, whether `value` is empty or not.
 
+Prefer an HTML5 `<label>`. If the user clicks the label, the user will expect a form field to gain focus.
+
 ## `placeholder`
 
 What does the user see when a components `value` is "empty"? That depends on the component, of course; but in general, it should be:
