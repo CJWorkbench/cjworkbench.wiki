@@ -1,4 +1,4 @@
-Each Step has a `<form>` with a bunch of `Param`eters. The parameters can have different types (see [[Field types]]); each field type implies a React component.
+Each Step has a `<form>` with a bunch of `Param`eters. The parameters can have different types (see [Parameter types](Adding-a-parameter-type)); each field type implies a React component.
 
 Here are those React components' conventions:
 
