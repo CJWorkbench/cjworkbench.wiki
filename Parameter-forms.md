@@ -15,7 +15,7 @@ All components will be rendered with:
     upstreamValue: PropTypes.string.isRequired,
     onChange: PropTypes.func.isRequired, // onChange(newValue) => undefined
     value: PropTypes.string.isRequired,
-    allColumns: PropTypes.arrayOf(PropTypes.shape({
+    inputColumns: PropTypes.arrayOf(PropTypes.shape({
       name: PropTypes.string.isRequired
     }))
 }
@@ -61,11 +61,11 @@ What does the user see when a components `value` is "empty"? That depends on the
 1. The "effective" or "default" value, grayed out. For instance, a field for "output column name" should predict what the output column name will be.
 2. A "prompt", grayed out. For instance: `Select a column`
 
-## `allColumns`
+## `inputColumns`
 
-Should the component need to know input-dataframe columns, it can check `allColumns: PropTypes.arrayOf(PropTypes.shape({ name: PropTypes.string.isRequired, type: PropTypes.oneOf([ 'number', 'text', 'datetime' ]).isRequired }))`.
+Should the component need to know input-dataframe columns, it can check `inputColumns: PropTypes.arrayOf(PropTypes.shape({ name: PropTypes.string.isRequired, type: PropTypes.oneOf([ 'number', 'text', 'datetime' ]).isRequired }))`.
 
-During rendering, `allColumns` will be `null`.
+During rendering, `inputColumns` is `null`.
 
 ## `isZenMode`
 
