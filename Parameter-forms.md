@@ -9,6 +9,7 @@ All components will be rendered with:
 ```
 {
     name: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired, // maybe ''
     isReadOnly: PropTypes.bool.isRequired,
     isZenMode: PropTypes.bool.isRequired,
     upstreamValue: PropTypes.string.isRequired,
@@ -46,6 +47,10 @@ To help with testing and communication, every HTML5 form field should have a `na
 <input type='number' name={`${name}[subfield]`} .../>
 <input type='number' name={`${name}[otherfield]`} .../>
 ```
+
+## `label`
+
+This text should appear _always_, whether `value` is empty or not.
 
 ## `placeholder`
 
