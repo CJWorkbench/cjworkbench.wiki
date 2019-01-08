@@ -6,7 +6,7 @@ Welcome to the Workbench wiki!
 - Developer intros
     - [Creating a custom module](Creating-A-Module)
     - [Adding a parameter type](Adding-a-Parameter-Type)
-    - [Parameter forms]
+    - [[Parameter forms]]
     - [Git Workflow](Git-Workflow)
 - Architecture notes
     - [Column types](Column-Types)
