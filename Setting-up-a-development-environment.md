@@ -33,7 +33,6 @@ ea.verified=True
 ea.save()
 ```
 
-You will still need to go through the confirmation email business.
 
 ## Handy commands
 
