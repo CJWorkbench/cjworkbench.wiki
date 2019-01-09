@@ -18,7 +18,7 @@ You'll need a command line. First, get the development server up and running
 
 ## Creating an admin user
 
-To create a user who has access to the Django admin page, or simply avoid the confirmation email process, you can enter commands in a Django shell. First start the shell from the command line
+To create a user who has access to the Django admin page, first start the shell from the command line
 - `bin/dev python ./manage.py shell`
 
 Then execute the following commands:
@@ -28,6 +28,8 @@ user=User.objects.create_user('admin', email='admin@workbenchdata.com', password
 user.is_superuser=True
 user.save()
 ```
+
+You will still need to go through the confirmation email business.
 
 ## Handy commands
 
