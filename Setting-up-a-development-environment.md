@@ -16,6 +16,19 @@ You'll need a command line. First, get the development server up and running
 1. Django will fake-email you a confirmation code. Check the `local_mail/` subdirectory for the email and follow the link within. Then log in.
 1. Press Ctrl+C in the console to kill everything
 
+## Creating an admin user
+
+To create a user who has access to the Django admin page, or simply avoid the confirmation email process, you can enter commands in a Django shell. First start the shell from the command line
+- `bin/dev python ./manage.py shell`
+
+Then execute the following commands:
+```
+from django.contrib.auth.models import User
+user=User.objects.create_user('admin', email='admin@workbenchdata.com', password='workbench')
+user.is_superuser=True
+user.save()
+```
+
 ## Handy commands
 
 1. `bin/dev python` -- open a Python console with Workbench's dependencies installed. This is useful for testing Pandas-related code (e.g., `import pandas` works).
