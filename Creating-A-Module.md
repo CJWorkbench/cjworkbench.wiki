@@ -155,6 +155,50 @@ Tips:
     * `get_stored_dataframe`: async callback that returns the previously-fetched DataFrame, or `None`. (Example usage: `stored_dataframe = await get_stored_dataframe()` in an `async def fetch(params, *, get_stored_dataframe)`)
     * `get_workflow_owner`: async callback that reveals the owner of this module's workflow.
 
+
+### migrate_params()
+
+_(experimental)_
+
+Your plugin is popular -- very popular. Now you want to address a feature or a bug. The parameters you chose for version 1 of the plugin won't work any more. How do you deploy version 2 of your plugin, with version-2 parameters? You'll need a way to "migrate" the version-1 parameters that are out in the wild. Enter `migrate_params()`.
+
+The first thing to know about `migrate_params()` is that you may be able to skip it. Workbench's _default_ `migrate_params()` supports adding a parameter and changing a parameter's type. (If a version-1 module instance has missing or incompatible values, they'll be replaced with `default`s.)
+
+If the default conversion won't do, then write `migrate_params(params)`: it takes a `dict` argument and returns a `dict`. Think long-term: you'll probably want something like:
+
+```
+def migrate_params(params):
+    if _are_params_v1(params):
+        params = _migrate_params_v1_to_v2(params)
+    if _are_params_v2(params):
+        params = _migrate_params_v2_to_v3(params)
+    ...
+    return params
+
+# the helper functions might look like this:
+def _are_params_v1(params):
+    # In this example, we're nixing an old parameter and replacing it with
+    # something new.
+    try:
+        params['param_from_v1_but_not_v2']
+        return True
+    except KeyError:
+        return False
+
+def _migrate_params_v1_to_v2(params):
+    if params['param_from_v1_but_not_v2'] == 0:
+        v2_value = 'zero'
+    else:
+        v2_value = 'nonzero'
+    return {**params, 'v2_value': v2_value}
+```
+
+This param-migration code must last forever. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later.
+
+Better yet: choose ideal parameters in the first place.
+
+`migrate_params()` is run whenever the user views a module. If it raises an exception or returns a `dict` that doesn't match `parameters` in your JSON module description, the `render()` method will never be called; the user will see a Python-esque error message (`"ValueError: ..."`) and the user's parameters form will only contain default values.
+
 ## The Module HTML file
 
 Set `"html_output": true` in your module JSON file to create an HTML output pane. Add a `[modulename].html` file to your module's directory, and it will appear in that output pane.
@@ -233,49 +277,6 @@ Workbench will encode `json_dict` as JSON, so it must be a `dict` that is compat
   </body>
 </html>
 ```
-
-### migrate_params()
-
-_(experimental)_
-
-Your plugin is popular -- very popular. Now you want to address a feature or a bug. The parameters you chose for version 1 of the plugin won't work any more. How do you deploy version 2 of your plugin, with version-2 parameters? You'll need a way to "migrate" the version-1 parameters that are out in the wild. Enter `migrate_params()`.
-
-The first thing to know about `migrate_params()` is that you may be able to skip it. Workbench's _default_ `migrate_params()` supports adding a parameter and changing a parameter's type. (If a version-1 module instance has missing or incompatible values, they'll be replaced with `default`s.)
-
-If the default conversion won't do, then write `migrate_params(params)`: it takes a `dict` argument and returns a `dict`. Think long-term: you'll probably want something like:
-
-```
-def migrate_params(params):
-    if _are_params_v1(params):
-        params = _migrate_params_v1_to_v2(params)
-    if _are_params_v2(params):
-        params = _migrate_params_v2_to_v3(params)
-    ...
-    return params
-
-# the helper functions might look like this:
-def _are_params_v1(params):
-    # In this example, we're nixing an old parameter and replacing it with
-    # something new.
-    try:
-        params['param_from_v1_but_not_v2']
-        return True
-    except KeyError:
-        return False
-
-def _migrate_params_v1_to_v2(params):
-    if params['param_from_v1_but_not_v2'] == 0:
-        v2_value = 'zero'
-    else:
-        v2_value = 'nonzero'
-    return {**params, 'v2_value': v2_value}
-```
-
-This param-migration code must last forever. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later.
-
-Better yet: choose ideal parameters in the first place.
-
-`migrate_params()` is run whenever the user views a module. If it raises an exception or returns a `dict` that doesn't match `parameters` in your JSON module description, the `render()` method will never be called; the user will see a Python-esque error message (`"ValueError: ..."`) and the user's parameters form will only contain default values.
 
 # Importing a module
 
