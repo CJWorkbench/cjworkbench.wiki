@@ -193,7 +193,7 @@ def _migrate_params_v1_to_v2(params):
     return {**params, 'v2_value': v2_value}
 ```
 
-This param-migration code must last forever. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later.
+This param-migration code must last forever; and it must handle _all_ sets of parameters that may ever have been produced by users. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later.
 
 Better yet: choose ideal parameters in the first place.
 
