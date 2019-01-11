@@ -186,16 +186,18 @@ def _are_params_v1(params):
         return False
 
 def _migrate_params_v1_to_v2(params):
-    if params['param_from_v1_but_not_v2'] == 0:
-        v2_value = 'zero'
-    else:
-        v2_value = 'nonzero'
-    return {**params, 'v2_value': v2_value}
+    # v1 had a 'param_from_v1_but_not_v2' that was an int.
+    #
+    # v2 has 'v2_value' instead, which is boolean.
+    ret = dict(params)  # copy
+    del ret['param_from_v1_but_not_v2']  # delete param that isn't in v2
+    ret['v2_value'] = params['param_from_v1_but_not_v2'] != 0  # add v2 param
+    return ret
 ```
 
-This param-migration code must last forever; and it must handle _all_ sets of parameters that may ever have been produced by users. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later.
+This param-migration code must last forever; and it must handle _all_ sets of parameters that may ever have been produced by users. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later. And most of all, add _comments_ in each migration describing the old format and the new format.
 
-Better yet: choose ideal parameters in the first place.
+Better yet: choose ideal parameters in the first place to avoid needing migrations.
 
 `migrate_params()` is run whenever the user views a module. If it raises an exception or returns a `dict` that doesn't match `parameters` in your JSON module description, the `render()` method will never be called; the user will see a Python-esque error message (`"ValueError: ..."`) and the user's parameters form will only contain default values.
 
