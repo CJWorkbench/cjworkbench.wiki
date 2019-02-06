@@ -43,3 +43,18 @@ In case of disaster: `deploy/advanced-deploy production [SHA1]` to revert to a p
         1. Commit and deploy a migration and code that allow `NULL` in the column. The old code can ignore the migration; the new code won't write NULLs.
         1. Commit and deploy a migration that rewrites `NULL` in the column. The code from the previous step won't misbehave.
     1. Alternatively, test very carefully and plan for the downtime. (It may only last a few seconds.)
+
+# RabbitMQ stuck (seen 2019-01-25)
+
+RabbitMQ runs on a high-availability cluster, with three nodes. Soon after we deployed on staging (but not production), one of these nodes became "stuck" (deadlocked) on 2019-01-25.
+
+"Stuck" means:
+
+* One RabbitMQ node's heartbeat checks continued to succeed.
+* It accepted TCP connections, but it did not complete auth attempts.
+* It did not log any new messages. (As of 2019-02-06, the last log message was from 2019-01-25. It was a long week.)
+* `kubectl -n staging exec -it rabbitmq-1-rabbitmq-0 -- rabbitmq-diagnostics maybe_stuck` revealed _thousands_ of stuck processes.
+* Workbench did not try to reconnect, because the TCP connection never closed.
+* Deleting the pod (`kubectl -n staging delete pod rabbitmq-1-rabbitmq-0`) caused it to restart and solved the issue. (Workbench reconnected correctly.)
+
+Should this appear to happen again, diagnose it with the `maybe_stuck` command above on any of the three rabbitmq nodes: `rabbitmq-1-rabbitmq-0`, `rabbitmq-1-rabbitmq-1`, `rabbitmq-1-rabbitmq-2`, in the environment in question (`production` or `staging`); only after confirming the pods are indeed stuck should you delete the pod with the next `kubectl` command.
