@@ -19,15 +19,15 @@ All components will be rendered with:
     inputColumns: PropTypes.arrayOf(PropTypes.shape({
       name: PropTypes.string.isRequired,
       type: PropTypes.oneOf([ 'text', 'number', 'datetime' ]).isRequired
-    })).isRequired,
+    }).isRequired),
     tabs: PropTypes.arrayOf(PropTypes.shape({
       slug: PropTypes.string.isRequired,
       name: PropTypes.string.isRequired,
       outputColumns: PropTypes.arrayOf(PropTypes.shape({
         name: PropTypes.string.isRequired,
         type: PropTypes.oneOf([ 'text', 'number', 'datetime' ]).isRequired
-      }))
-    })).isRequired
+      }).isRequired)
+    }).isRequired).isRequired
 }
 ```
 
