@@ -17,13 +17,15 @@ All components will be rendered with:
     onChange: PropTypes.func.isRequired, // onChange(newValue) => undefined
     value: PropTypes.string.isRequired,
     inputColumns: PropTypes.arrayOf(PropTypes.shape({
-      name: PropTypes.string.isRequired
+      name: PropTypes.string.isRequired,
+      type: PropTypes.oneOf([ 'text', 'number', 'datetime' ]).isRequired
     })).isRequired,
     tabs: PropTypes.arrayOf(PropTypes.shape({
       slug: PropTypes.string.isRequired,
       name: PropTypes.string.isRequired,
       outputColumns: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string.isRequired
+        name: PropTypes.string.isRequired,
+        type: PropTypes.oneOf([ 'text', 'number', 'datetime' ]).isRequired
       }))
     })).isRequired
 }
