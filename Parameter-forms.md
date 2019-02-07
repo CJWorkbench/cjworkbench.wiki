@@ -18,7 +18,14 @@ All components will be rendered with:
     value: PropTypes.string.isRequired,
     inputColumns: PropTypes.arrayOf(PropTypes.shape({
       name: PropTypes.string.isRequired
-    }))
+    })).isRequired,
+    tabs: PropTypes.arrayOf(PropTypes.shape({
+      slug: PropTypes.string.isRequired,
+      name: PropTypes.string.isRequired,
+      outputColumns: PropTypes.arrayOf(PropTypes.shape({
+        name: PropTypes.string.isRequired
+      }))
+    })).isRequired
 }
 ```
 
@@ -69,6 +76,12 @@ What does the user see when a components `value` is "empty"? That depends on the
 Should the component need to know input-dataframe columns, it can check `inputColumns: PropTypes.arrayOf(PropTypes.shape({ name: PropTypes.string.isRequired, type: PropTypes.oneOf([ 'number', 'text', 'datetime' ]).isRequired }))`.
 
 During rendering, `inputColumns` is `null`.
+
+## `tabs`
+
+Should the component need to know about this workflow's tabs, it can check `tabs`. It's an ordered list of tabs.
+
+During rendering of a tab, `tabs[*].outputColumns` is `null`; otherwise it's a list of output columns.
 
 ## `isZenMode`
 
