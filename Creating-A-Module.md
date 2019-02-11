@@ -1,11 +1,13 @@
 Workbench comes with many modules for loading data, cleaning it, visualizing it, etc. But it's also a "package manager" for all those little pieces of code that are necessary to do data work. You can create your own modules with Python, and they can optionally include JavaScript to produce embeddable visualizations or custom UI elements.
 
 # Quickstart
+
 * Clone the [Hello Workbench](https://github.com/CJWorkbench/hello-workbench) module
 * Clone the main workbench repo into a sibling directory and set up a Workbench [development environment](https://github.com/CJWorkbench/cjworkbench/wiki/Setting-up-a-development-environment)
 * Fire up Workbench with `bin/dev start`
 * Watch the module directory with `bin/dev develop-module hello-workbench`. This will re-import the module whenever you make any changes.
-* Browse to `127.0.0.1:8000` to use Workbench and try out your module
+* Browse to `http://localhost:8000` to use Workbench and try out your module
+* To publish your module, email adam@adamhooper.com with a link to your GitHub repository.
 
 # The Basics
 
@@ -303,3 +305,19 @@ Next, create a new directory (at the same level as the `cjworkbench` directory, 
 In a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module into the running Workbench: `bin/dev develop-module modulename`
 
 Now, edit the module's code. Every time you save, the module will reload in Workbench. To see changes to HTML and JSON, refresh the page. To see changes to Python, refresh the page _and_ trigger a `render()` by changing a parameter.
+
+# Publishing your module
+
+At this point, you've tested your module on your local machine. Now to publish it!
+
+First, push all your code to a [GitHub](https://github.com) repository you control.
+
+Email an introduction to adam@adamhooper.com with a link to the repository.
+
+Workbench developers will fork your repository to a project within https://github.com/CJWorkbench/; then they'll review your code. They may submit pull requests to you to make the module fit Workbench's standards. Then they'll install the module on GitHub.
+
+As users begin to use your module, Workbench developers will send pull requests to address bugs that pop up with data on production. (_Any_ unhandled exception is an error. Workbench authors will deploy fixes first and notify you afterwards.)
+
+To maintain your module, merge Workbench-requested pull requests. Then add features and send pull requests of your own back to the Workbench-owned module.
+
+Your repository will have all the features you want; Workbench's repository will have all the bugfixes Workbench needs.
