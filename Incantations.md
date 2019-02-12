@@ -1,4 +1,4 @@
-### To delete all lesson data from your dev machine
+### To delete all lesson-derived workflow data from your dev machine
 
 ```
 $ bin/dev python ./manage.py shell  # to launch a shell
