@@ -8,6 +8,7 @@ Welcome to the Workbench wiki!
     - [Adding a parameter type](Adding-a-Parameter-Type)
     - [[Parameter forms]]
     - [Git Workflow](Git-Workflow)
+    - [Incantations](Incantations)
 - Architecture notes
     - [Column types](Column-Types)
     - [Storing files](Storing-Files)
