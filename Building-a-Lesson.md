@@ -22,4 +22,10 @@ Pivotal: mark as **Finished**.
 
 Someone else with Workbench runs through the entire lesson.
 
+Checklist:
+
+[ ] Is the slug correct?
+[ ] Can we complete the lesson? Are required Workbench features missing?
+[ ] Does step get finished too "early"?
+
 Pivotal: mark as **Delivered**. If there are errors, **Reject**.
