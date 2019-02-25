@@ -1,0 +1,25 @@
+# 1. Plan content
+
+**How do we know we're done?**
+
+# 2. Write copy
+
+Leave the `data-test` attributes all-empty.
+
+Verify with outside people: does this lesson make sense? Iterate on it. Incorporate their feedback. **When are we done?**
+
+**Get the slug right. We cannot edit it later.**
+
+Get one of us (not the author) to grammar-check. Check the slug. (Slugs for all lessons in a course must agree.) **When are we done?**
+
+3. Any dev: write the `data-test` attributes
+
+We know we are done when the dev can finish the lesson from scratch.
+
+Pivotal: mark as **Finished**.
+
+4. Test "as a user"
+
+Someone else with Workbench runs through the entire lesson.
+
+Pivotal: mark as **Delivered**.
