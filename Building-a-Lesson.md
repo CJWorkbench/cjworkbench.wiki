@@ -12,13 +12,13 @@ Verify with outside people: does this lesson make sense? Iterate on it. Incorpor
 
 Get one of us (not the author) to grammar-check. Check the slug. (Slugs for all lessons in a course must agree.) **When are we done?**
 
-3. Any dev: write the `data-test` attributes
+# 3. Any dev: write the `data-test` attributes
 
 We know we are done when the dev can finish the lesson from scratch.
 
 Pivotal: mark as **Finished**.
 
-4. Test "as a user"
+# 4. Test "as a user"
 
 Someone else with Workbench runs through the entire lesson.
 
