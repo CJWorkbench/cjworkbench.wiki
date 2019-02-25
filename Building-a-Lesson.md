@@ -28,4 +28,4 @@ Checklist:
 * [ ] Can we complete the lesson? Are required Workbench features missing?
 * [ ] Does step get finished too "early"?
 
-Pivotal: mark as **Delivered**. If there are errors, **Reject**.
+Pivotal: **Accept**. If there are errors, **Reject**.
