@@ -22,4 +22,4 @@ Pivotal: mark as **Finished**.
 
 Someone else with Workbench runs through the entire lesson.
 
-Pivotal: mark as **Delivered**.
+Pivotal: mark as **Delivered**. If there are errors, **Reject**.
