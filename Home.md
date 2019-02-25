@@ -7,6 +7,7 @@ Welcome to the Workbench wiki!
     - [Creating a custom module](Creating-A-Module)
     - [Adding a parameter type](Adding-a-Parameter-Type)
     - [[Parameter forms]]
+    - [[Building a Lesson]]
     - [Git Workflow](Git-Workflow)
     - [Incantations](Incantations)
 - Architecture notes
