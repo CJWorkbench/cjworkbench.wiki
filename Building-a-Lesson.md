@@ -1,8 +1,111 @@
-# 1. Plan content
+# Lesson format
+Lessons are written in a restricted HTML format. Each is a series of "sections" each of which can have a sequence of "steps." Each step can highlight some element on the page to indicate to the user what to do, and must provide a small JavaScript function that tests whether the user has completed the step.
 
-**How do we know we're done?**
+Lesson html files are stored in `/server/lessons.` The file `/server/lessons/my_lesson.html` is accessible as `/lessons/my_lesson` on the app. Anything in the `/server/lessons/hidden` folder is accessible (without `hidden` in the URL) but not displayed on the lesson index page. Each directory in `/server/courses/` defines a series of lessons grouped together into a "course" and these are available as e.g. `/courses/intro-to-data-journalism/charts-intro`
 
-# 2. Write copy
+When a user first navigates to `my_lesson` it will create a new workflow and set it to the initial state. When the user visits the same lesson URL thereafter they will see this workflow in whatever state it was left in. 
+
+## Lesson Structure
+ Minimally, each lesson must have a `<body>` and inside must be a `<header>`, which is the introduction page, and a `<footer>` which is the conclusion page. This is the simplest valid lesson html:
+
+```
+<html>
+  <body>
+
+    <header>
+      <h1>Your first lesson!</h1>
+      <p>Here's what you will learn</p>
+    </header>
+
+    <footer>
+      <h2>You're done!</h2>
+      <p>Thanks for playing.</p>
+    </footer>
+
+  </body>
+</html>
+```
+
+You will probably also want some pages in between which guide the user through specific steps. This is accomplished by adding one or more `<section>` elements between the `<header>` and `<footer>`. Each section must have an `<h2>` tag specifying the section title. Optionally, use `<ol class="steps">` to specify the individual steps that the user will perform within each section. There are various other classes available for formatting, such as `instructions` and `instruction-detail`.
+
+```
+<section>
+  <h2>Averages</h2>
+  <p>
+    One of the first things you can do with data is describe or summarize it. The average is one way of computing a "typical" value.
+  </p>
+
+  <h3 class="instructions">Do these things now:</h3>
+
+  <ol class="steps">
+    <li>
+      Click <kbd>Add Step</kbd> and type <kbd>Calculate</kbd> into the search box.
+    </li>
+    <li>
+      Set the operation to <kbd>Average</kbd>
+      <p class="instruction-detail">Click the orange "play" button to apply each edit.</p>
+    </li>
+    <li>
+      Select columns 2012 to 2016
+    </li>
+  </ol>
+</section>
+```
+### Highlights
+The optional `data-highlight` attribute on the step `<li>` element defines an element of the UI to highlight to show the user what to do.
+
+```
+  <li data-highlight='[{"type":"Module","index":1,"name":"Calculate"}]'>
+    Click <kbd>Add Step</kbd> and type <kbd>Calculate</kbd> into the search box.
+  </li>
+```
+
+`data-highlight` currently supports the following types of highlights:
+- `Module` highlights the Add Module button (either at the end of the stack or at the optional `index`) and also highlights the name of the module in the menu.
+- `WfModule` highlights a previously applied module, indexed by name or number
+- `WfModuleContextButton` allows highlighting of the notes or collapsed button.
+
+See [LessonHighlight.js](https://github.com/CJWorkbench/cjworkbench/blob/master/assets/js/util/LessonHighlight.js) for details/implementation.
+
+### Tests
+The `data-test` attribute on the step `<li>` element defines a small JavaScript function that determines whether the user has completed the step. It should test the state of the `workflow`. For example, the check whether the user has added a module,
+
+```
+  <li data-test="return workflow.tabs[0].wfModuleSlugs[1] === 'calculate'">
+    Click <kbd>Add Step</kbd> and type <kbd>Calculate</kbd> into the search box.
+  </li>
+```
+This checks if the second module on the first tab has a slug (`id_name`) of `calculate`. For the structure of the `workflow` object, see [DoneHelpers.js](https://github.com/CJWorkbench/cjworkbench/blob/master/assets/js/lessons/DoneHelpers.js)
+
+If `data-test` is omitted, the user will not be able to "complete" the section, meaning all step checkmarks appear and the next button highlights.
+
+## Initial Workflow
+It's often helpful to have a lesson start with some modules loaded. This is accomplished by adding a `script` element to the lesson HTML:
+
+```
+<script id="initialWorkflow" type="application/json">
+  {
+    "tabs": [
+      {
+        "name": "Lesson",
+        "wfModules": [
+          {
+            "module":"loadurl",
+            "params": {
+              "url":"http://server.com/data/file.csv"
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+```
+You can define any number of modules (specified by their slug/`id_name`) on any number of tabs, and their initial parameters. Any module which does a fetch will be automatically fetched when the lesson first opens.
+
+# Module development process
+
+## 1. Write lesson copy
 
 Leave the `data-test` attributes all-empty.
 
@@ -12,7 +115,7 @@ Verify with outside people: does this lesson make sense? Iterate on it. Incorpor
 
 Get one of us (not the author) to grammar-check. Check the slug. (Slugs for all lessons in a course must agree.) **When are we done?**
 
-# 3. Any dev: write the `data-test` attributes
+## 2. Write the `data-test` attributes
 
 We know we are done when:
 
@@ -24,7 +127,7 @@ We know we are done when:
 
 Pivotal: mark as **Finished**.
 
-# 4. Test "as a user"
+## 3. Test "as a user"
 
 Someone else with Workbench runs through the entire lesson.
 
