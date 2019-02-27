@@ -1,7 +1,7 @@
 # Lesson format
 Lessons are written in a restricted HTML format. Each is a series of "sections" each of which can have a sequence of "steps." Each step can highlight some element on the page to indicate to the user what to do, and must provide a small JavaScript function that tests whether the user has completed the step.
 
-Lesson html files are stored in `/server/lessons.` The file `/server/lessons/my_lesson.html` is accessible as `/lessons/my_lesson` on the app. Anything in the `/server/lessons/hidden` folder is accessible (without `hidden` in the URL) but not displayed on the lesson index page. Each directory in `/server/courses/` defines a series of lessons grouped together into a "course" and these are available as e.g. `/courses/intro-to-data-journalism/charts-intro`
+Lesson html files are stored in `/server/lessons` The file `/server/lessons/my_lesson.html` is accessible as `/lessons/my_lesson` on the app. Anything in the `/server/lessons/hidden` folder is accessible (without `hidden` in the URL) but not displayed on the lesson index page. Each directory in `/server/courses/` defines a series of lessons grouped together into a "course" and these are available as e.g. `/courses/intro-to-data-journalism/charts-intro`
 
 When a user first navigates to `my_lesson` it will create a new workflow and set it to the initial state. When the user visits the same lesson URL thereafter they will see this workflow in whatever state it was left in. 
 
@@ -68,14 +68,23 @@ The optional `data-highlight` attribute on the step `<li>` element defines an el
 See [LessonHighlight.js](https://github.com/CJWorkbench/cjworkbench/blob/master/assets/js/util/LessonHighlight.js) for details/implementation.
 
 ## Tests
-The `data-test` attribute on the step `<li>` element defines a small JavaScript function that determines whether the user has completed the step. It should test the state of the `workflow`. For example, the check whether the user has added a module,
+The `data-test` attribute on the step `<li>` element defines a small JavaScript function that determines whether the user has completed the step. It should test the state of the `workflow`. For example, to check whether the user has added a module,
 
 ```
   <li data-test="return workflow.tabs[0].wfModuleSlugs[1] === 'calculate'">
     Click <kbd>Add Step</kbd> and type <kbd>Calculate</kbd> into the search box.
   </li>
 ```
-This checks if the second module on the first tab has a slug (`id_name`) of `calculate`. For the structure of the `workflow` object, see [DoneHelpers.js](https://github.com/CJWorkbench/cjworkbench/blob/master/assets/js/lessons/DoneHelpers.js)
+
+This checks if the second module on the first tab has a slug (`id_name`) of `calculate`. To check whether a parameter has a particular value,
+
+```
+  <li  data-test="return workflow.tabs[0].wfModules[1].params.colnames==='Continent'">
+    Select the "Continent" column.
+  </li>
+```
+
+For the structure of the `workflow` object, see [DoneHelpers.js](https://github.com/CJWorkbench/cjworkbench/blob/master/assets/js/lessons/DoneHelpers.js)
 
 If `data-test` is omitted, the user will not be able to "complete" the section, meaning all step checkmarks appear and the next button highlights.
 
