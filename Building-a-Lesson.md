@@ -51,7 +51,7 @@ You will probably also want some pages in between which guide the user through s
   </ol>
 </section>
 ```
-### Highlights
+## Highlights
 The optional `data-highlight` attribute on the step `<li>` element defines an element of the UI to highlight to show the user what to do.
 
 ```
@@ -67,7 +67,7 @@ The optional `data-highlight` attribute on the step `<li>` element defines an el
 
 See [LessonHighlight.js](https://github.com/CJWorkbench/cjworkbench/blob/master/assets/js/util/LessonHighlight.js) for details/implementation.
 
-### Tests
+## Tests
 The `data-test` attribute on the step `<li>` element defines a small JavaScript function that determines whether the user has completed the step. It should test the state of the `workflow`. For example, the check whether the user has added a module,
 
 ```
