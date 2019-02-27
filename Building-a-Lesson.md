@@ -14,7 +14,11 @@ Get one of us (not the author) to grammar-check. Check the slug. (Slugs for all 
 
 # 3. Any dev: write the `data-test` attributes
 
-We know we are done when the dev can finish the lesson from scratch.
+We know we are done when:
+
+* [ ] The dev can finish the lesson from scratch.
+* [ ] After finishing the lesson from scratch, there are no errors in the Chrome console.
+* [ ] The dev is confident there is no way the `data-test` attributes will produce errors in the Chrome console.
 
 Pivotal: mark as **Finished**.
 
