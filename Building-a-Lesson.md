@@ -27,5 +27,6 @@ Checklist:
 * [ ] Is the slug correct?
 * [ ] Can we complete the lesson? Are required Workbench features missing?
 * [ ] Does step get finished too "early"?
+* [ ] Is the Console error-free in (Chrome/Firefox Developer Tools)?
 
 Pivotal: **Accept**. If there are errors, **Reject**.
