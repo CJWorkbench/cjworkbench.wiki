@@ -9,21 +9,15 @@ When a user first navigates to `my_lesson` it will create a new workflow and set
  Minimally, each lesson must have a `<body>` and inside must be a `<header>`, which is the introduction page, and a `<footer>` which is the conclusion page. This is the simplest valid lesson html:
 
 ```
-<html>
-  <body>
+<header>
+  <h1>Your first lesson!</h1>
+  <p>Here's what you will learn</p>
+</header>
 
-    <header>
-      <h1>Your first lesson!</h1>
-      <p>Here's what you will learn</p>
-    </header>
-
-    <footer>
-      <h2>You're done!</h2>
-      <p>Thanks for playing.</p>
-    </footer>
-
-  </body>
-</html>
+<footer>
+  <h2>You're done!</h2>
+  <p>Thanks for playing.</p>
+</footer>
 ```
 
 You will probably also want some pages in between which guide the user through specific steps. This is accomplished by adding one or more `<section>` elements between the `<header>` and `<footer>`. Each section must have an `<h2>` tag specifying the section title. Optionally, use `<ol class="steps">` to specify the individual steps that the user will perform within each section. There are various other classes available for formatting, such as `instructions` and `instruction-detail`.
