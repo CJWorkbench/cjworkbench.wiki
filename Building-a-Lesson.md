@@ -83,7 +83,7 @@ For the structure of the `workflow` object, see [DoneHelpers.js](https://github.
 If `data-test` is omitted, the user will not be able to "complete" the section, meaning all step checkmarks appear and the next button highlights.
 
 ## Initial Workflow
-It's often helpful to have a lesson start with some modules loaded. This is accomplished by adding a `script` element to the lesson HTML:
+It's often helpful to have a lesson start with some modules loaded. This is accomplished by adding a `script` element to the lesson HTML with a [JSON](https://www.json.org/)- or [YAML](https://yaml.org/)-formatted workflow description:
 
 ```
 <script id="initialWorkflow">
