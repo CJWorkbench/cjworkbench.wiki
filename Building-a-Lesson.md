@@ -129,6 +129,7 @@ Get one of us (not the author) to grammar-check. Check the slug. (Slugs for all 
 We know we are done when:
 
 * [ ] The dev can finish the lesson from scratch.
+* [ ] Data files are in directories named after the lesson slug. (e.g., `courses/my-course/my-lesson/data.csv`)
 * [ ] After finishing the lesson from scratch, there are no errors in the Chrome console.
 * [ ] The dev is confident there is no way the `data-test` attributes will produce errors in the Chrome console.
 * [ ] _Zero_ `data-test` attributes include `JSON.parse()`. (If they do, fix the module with `migrate_params()`: https://www.pivotaltracker.com/story/show/163134383)
