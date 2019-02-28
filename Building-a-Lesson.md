@@ -6,7 +6,7 @@ Lesson html files are stored in `/server/lessons` The file `/server/lessons/my_l
 When a user first navigates to `my_lesson` it will create a new workflow and set it to the initial state. When the user visits the same lesson URL thereafter they will see this workflow in whatever state it was left in. 
 
 ## Lesson Structure
- Minimally, each lesson must have a `<body>` and inside must be a `<header>`, which is the introduction page, and a `<footer>` which is the conclusion page. This is the simplest valid lesson html:
+ Minimally, each lesson must have a `<header>`, which is the introduction page, and a `<footer>` which is the conclusion page. This is the simplest valid lesson html:
 
 ```
 <header>
