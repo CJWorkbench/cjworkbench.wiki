@@ -86,22 +86,13 @@ If `data-test` is omitted, the user will not be able to "complete" the section, 
 It's often helpful to have a lesson start with some modules loaded. This is accomplished by adding a `script` element to the lesson HTML:
 
 ```
-<script id="initialWorkflow" type="application/json">
-  {
-    "tabs": [
-      {
-        "name": "Lesson",
-        "wfModules": [
-          {
-            "module":"loadurl",
-            "params": {
-              "url":"http://server.com/data/file.csv"
-            }
-          }
-        ]
-      }
-    ]
-  }
+<script id="initialWorkflow">
+tabs:
+- name: Lesson
+  wfModules:
+  - module: loadurl
+    params:
+      url: './file.csv'
 </script>
 ```
 You can define any number of modules (specified by their slug/`id_name`) on any number of tabs, and their initial parameters. Any module which does a fetch will be automatically fetched when the lesson first opens.
