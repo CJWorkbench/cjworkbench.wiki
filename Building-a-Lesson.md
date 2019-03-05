@@ -119,6 +119,7 @@ We know we are done when:
 * [ ] The dev is confident there is no way the `data-test` attributes will produce errors in the Chrome console.
 * [ ] _Zero_ `data-test` attributes include `JSON.parse()`. (If they do, fix the module with `migrate_params()`: https://www.pivotaltracker.com/story/show/163134383)
 * [ ] _Zero_ `data-test` attributes test for menu/radio params with integer values. (If they do, fix the module with a `migrate_params()`:  https://www.pivotaltracker.com/story/show/164280455)
+* [ ] _Zero_ `data-test` attributes assign global variables. If there's an `x = ...`, it _must_ start with `const x = ...`.
 
 Pivotal: mark as **Finished**.
 
