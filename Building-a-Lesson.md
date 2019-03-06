@@ -130,6 +130,8 @@ Someone else with Workbench runs through the entire lesson.
 Checklist:
 
 * [ ] Is the slug correct?
+* [ ] Are the link to data sources correct?
+* [ ] Are data sets in any tabs (there may be more than one) loading?
 * [ ] Can we complete the lesson? Are required Workbench features missing?
 * [ ] Does step get finished too "early"?
 * [ ] Is the Console error-free in (Chrome/Firefox Developer Tools)?
