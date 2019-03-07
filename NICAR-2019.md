@@ -10,7 +10,7 @@
 
 ## 2nd Story -
 * Multiple housing owners in San Jose
-* Data - [https://app.workbenchdata.com/workflows/1896/](https://app.workbenchdata.com/workflows/1896/)
+* Data - [https://sjpermits.org/permits/mhfolder/readroster.asp](https://sjpermits.org/permits/mhfolder/readroster.asp)
 * Finished story: [https://app.workbenchdata.com/workflows/11019/](https://app.workbenchdata.com/workflows/11019/)
 
 # ---> Data journalism course ＼(＾O＾)／ 
