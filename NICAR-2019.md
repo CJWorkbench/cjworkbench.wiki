@@ -13,7 +13,7 @@
 * Data - [https://app.workbenchdata.com/workflows/1896/](https://app.workbenchdata.com/workflows/1896/)
 * Finished story: [https://app.workbenchdata.com/workflows/11019/](https://app.workbenchdata.com/workflows/11019/)
 
----> Data journalism course <--- 
+# ---> Data journalism course ＼(＾O＾)／ 
 [https://app.workbenchdata.com/workflows/11019/](https://app.workbenchdata.com/workflows/11019/)
 
  
