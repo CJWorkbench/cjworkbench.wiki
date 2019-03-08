@@ -14,6 +14,6 @@ https://app.workbenchdata.com/workflows/11151
 * Finished story: [https://app.workbenchdata.com/workflows/11019/](https://app.workbenchdata.com/workflows/11019/)
 
 # ---> Data journalism course ＼(＾O＾)／ 
-## [https://app.workbenchdata.com/workflows/11019/](https://app.workbenchdata.com/workflows/11019/)
+## https://app.workbenchdata.com/courses/intro-to-data-journalism
 
  
