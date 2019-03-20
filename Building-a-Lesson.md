@@ -93,9 +93,11 @@ tabs:
   - module: loadurl
     params:
       url: './file.csv'
+    collapse: true
+    note: 'This step is the best one'
 </script>
 ```
-You can define any number of modules (specified by their slug/`id_name`) on any number of tabs, and their initial parameters. Any module which does a fetch will be automatically fetched when the lesson first opens.
+You can define any number of modules (specified by their slug/`id_name`) on any number of tabs, and their initial parameters. The `collapse` and `note` fields are optional, but can really help clarify the workflow for users. Any module which does a fetch will be automatically fetched when the lesson first opens.
 
 # Module development process
 
