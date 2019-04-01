@@ -14,5 +14,5 @@ Server side:
 Client side:
 
 - Create a new React component in a new file that renders the UI for the component
-- Add a case to the lookup on component type in `WfParameter.js`
+- Add a case to the lookup on component type in `Params.js`
 - Jest tests for the above
