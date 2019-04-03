@@ -26,6 +26,7 @@ Then execute the following commands:
 from django.contrib.auth.models import User
 user=User.objects.create_user('admin', email='admin@workbenchdata.com', password='workbench')
 user.is_superuser=True
+user.is_staff = True
 user.save()
 from allauth.account.models import EmailAddress
 ea=EmailAddress.objects.first()
