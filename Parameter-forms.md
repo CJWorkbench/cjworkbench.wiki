@@ -51,7 +51,7 @@ The component may also offer a "reset" feature that calls `onChange(upstreamValu
 
 ## `name`
 
-To help with testing and communication, every HTML5 form field should have a `name`. The component needs `name: PropTypes.string.isRequired`. If the compoment has multiple HTML5 form fields, their names should use square brackets. For instance:
+To help with testing and communication, every HTML5 form field should have a `name`. This will bet set to parameter's `id_name` from the [module definition JSON](https://github.com/CJWorkbench/cjworkbench/wiki/Creating-A-Module#the-module-json-file). The component needs `name: PropTypes.string.isRequired`. If the compoment has multiple HTML5 form fields, their names should use square brackets. For instance:
 
 ```
 <input type='number' name={`${name}[subfield]`} .../>
