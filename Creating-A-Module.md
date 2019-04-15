@@ -131,6 +131,28 @@ Tips:
 * The null table (`pd.DataFrame()`, or `None` or just returning a `str`) is special: Workbench won't render it and won't feed it to any other modules in the workflow. This is different from a zero-row table (e.g., an empty "filter" module result), which Workbench will treat as a normal table.
 * It is safe for your module to modify the input `table`.
 
+#### Optional render() keyword arguments
+
+Workbench will supply more data when calling `render()` if you ask for it. For instance:
+
+```
+def render(table, params, *, input_columns):
+    # now, `input_columns` is a Dict mapping name to RenderColumn.
+```
+
+These are the valid arguments:
+
+*input_columns*
+
+Dictionary, keyed by table column name. Each column has these properties:
+
+* `.name`: the key
+* `.type`: one of `"number"`, `"text"` or `"datetime"`
+* `.format`: (for "number" type only) A subset of the [Python format specification](https://docs.python.org/3/library/string.html#format-specification-mini-language). For instance: `${:,d}M` means "dollar-sign prefix" (`$`), "thousands separator" (`,`), "cast as integer" (`d`) and "M suffix" (`M`).
+    * The default format is `{:,}` -- which usually renders as decimal of arbitrary precision
+    * Whole numbers -- even floating-point numbers -- are cast to `int` before being passed to Python's `format()` function, because format strings are supported in JavaScript and JavaScript has only one Number type.
+    * Common, useful formats: `{:,.1%}` (percentage), `{:,.2f}` (fixed point notation).
+
 ### fetch()
 
 Don't query remote APIs in your `render` method. Instead, do it in a `fetch`. The user controls when fetches happen; Workbench can email the user when fetch results change and it stores old versions so the user can revisit them.
