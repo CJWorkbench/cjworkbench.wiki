@@ -22,41 +22,36 @@ Here are some examples of existing Workbench modules:
 - [Filter](https://github.com/CJWorkbench/filter)
 - [Line Chart](https://github.com/CJWorkbench/linechart)
 
-## The Module JSON file
-The JSON file is required for every module and defines metadata including the module name, an internal unique identifier, and most importantly all the parameters that are displayed in the module UI.
+## The Module Specification JSON (or YAML) file
 
-For example, if you were to create a Twitter module that allowed users to search by user or a term, your module configuration could look something like this
+The module specification is required for every module. It defines metadata including the module name, an internal unique identifier, and all parameters that are displayed in the module UI and provided to the `fetch()` and/or `render()` functions.
+
+For example, if you were creating a "Search and Replace" module that modifies all values in a text column, you might write a `replace.yaml` file like this:
 
 ```
-{
- "name": "Search and Replace",
- "id_name": "S&R",
- "category" : "Clean",
- "description" : “Search for text and replace it with something else",
- ""help_url": "https://mymodules.com/docs/search-and-replace",
- "parameters": [
-        {
-         "name" : "Search for",
-         "id_name" : "search",
-         "type" : "string",
-        },
-        {
-         "name": "Replace with",
-         "id_name" : "replace",
-         "type": "string",
-        },
-        {
-         "name": "Column (or None for all)",
-         "id_name": "column",
-         "type": column
-        }
-    ]
-}
+id_name: replace
+name: Search and Replace
+category: Clean
+description: Search for text and replace it with something else.
+help_url: "https://mymodules.com/docs/search-and-replace"
+parameters:
+- id_name: column
+  type: column  # show the user a Column selector
+  name: Search in Column  # The <label> text
+  column_types: [ text ]
+- id_name: search
+  type: string  # show the user a text box
+  name: Search for
+- id_name: replace
+  type: string
+  name: Replace with
 ```
 
-This module has three parameters: two strings and a column selector.
+This module has three parameters: a column and two strings.
 
-### The JSON module description in detail
+You could also write this file as JSON, in `replace.json`. [YAML](https://yaml.org/) and [JSON](https://www.json.org/) represent the same data in different ways. JSON is simpler; YAML is more terse and allows comments.
+
+### The module specification in detail
 
 All modules must define the following keys
 
@@ -74,13 +69,13 @@ The following keys are optional but recommended:
 
 Each parameter must define the following keys:
 
-- `name` - User visible
+- `name` - User visible `<label>` text
 - `id_name` - Internal unique identifier. Must not change, or Workbench will think it's a brand new parameter. However, different modules can use the same `id_name`.
 
 They can have several optional keys:
 
 - `default` - The initial value of the parameter. 
-- `placeholder` - The text that appears when the parameter field is empty, or column is selected.
+- `placeholder` - The text that appears when the parameter field is empty, or no column is selected.
 - `visible_if` - Hides or shows this parameter based on the value of a menu or checkbox parameter.
 
 The `visible_if` key is JSON object (content is inside braces) which itself has the following keys:
@@ -92,15 +87,16 @@ The `visible_if` key is JSON object (content is inside braces) which itself has 
 Some parameter types also support custom flags; see below.
 
 ### Parameter types
+
 Workbench currently supports the following parameter types:
 
-- `string` - Yup. Can have `multiline` set to true if you want an expandable text field.
-- `integer` - An integer value
-- `float` - A decimal value
-- `column` - Allows the user to select a column. The `placeholder` value appears when no column is selected.
-- `multicolumn` - Allows the user to select multiple columns. (Bug: `id_name` must be `colname` for this to work)
-- `menu` - A fixed list of menu items, which must be listed in the `menu_items` key separated by the pipe character (|). The zero-based index of the selected item is passed to the `render` function, and the `default` key is also zero-based.
-- `checkbox` - A simple boolean control.
+- `string` - A text value. Can have `multiline` set to true to allow newlines.
+- `integer` - An integer value.
+- `float` - A decimal value.
+- `column` - Allows the user to select a column. Can have `column_types` (Array of `"text"`, `"datetime"` and/or `"number"`) to help the user select correctly-typed columns; only columns of those types will be passed to `render()` and `fetch()`.
+- `multicolumn` - Allows the user to select multiple columns. Can also have `column_types`.
+- `menu` and `radio` - Enumerated values. You must supply `options`, an Array of Objects with `value` and `label` keys; the user will see `label`s and select a `value` to pass to `render()`.
+- `checkbox` - A boolean.
 - `statictext` - Just shows the `name` as text, has no parameter value. Useful to explain to the user what to do.
 
 ## The Module Python file
