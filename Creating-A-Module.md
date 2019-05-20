@@ -229,13 +229,8 @@ def migrate_params(params):
 
 # the helper functions might look like this:
 def _are_params_v1(params):
-    # In this example, we're nixing an old parameter and replacing it with
-    # something new.
-    try:
-        params['param_from_v1_but_not_v2']
-        return True
-    except KeyError:
-        return False
+    # In this example, we're nixing an old parameter and replacing it 
+    return 'param_from_v1_but_not_v2' in params
 
 def _migrate_params_v1_to_v2(params):
     # v1 had a 'param_from_v1_but_not_v2' that was an int.
