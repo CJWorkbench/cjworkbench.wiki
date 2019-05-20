@@ -9,18 +9,36 @@ Workbench comes with many modules for loading data, cleaning it, visualizing it,
 * Browse to `http://localhost:8000` to use Workbench and try out your module
 * To publish your module, email adam@adamhooper.com with a link to your GitHub repository.
 
-# The Basics
+# Module Development Workflow
 
-Workbench loads custom modules from GitHub on production, or from a local copy of the repo when developing. There must be at least two files in your repo: a JSON configuration file which defines module metadata and parameters, and a Python script which does the actual data processing. You can also add a JavaScript file which produces output in the right pane, as Workbench's built-in charts do. 
+First, [[Set up a development environment|Setting-up-a-development-environment]]
+
+Start your local Workbench server: `bin/dev start`
+
+Next, create a new directory (at the same level as the `cjworkbench` directory, a sibling to it) called `modulename`. Add these files:
+
+* `README.md` -- optional but highly recommended
+* `LICENSE` -- optional but recommended
+* `[modulename].py` -- Python code, including `def render(table, params)` function
+* `[modulename].json` -- JSON file. Can also be YAML instead.
+* `[modulename].html` -- optional, needed if producing a visualization
+
+There must be at least two files in your repo: a JSON configuration file which defines module metadata and parameters, and a Python script which does the actual data processing. You can also add a JavaScript file which produces output in the right pane, as Workbench's built-in charts do. 
 
 We recommend you also write tests for your new module.
 
-Once you've checked your module into Github, you can add it with the Import Module from Github command in Workbench.
+In a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module into the running Workbench: `bin/dev develop-module modulename`
+
+Now, edit the module's code. Every time you save, the module will reload in Workbench. To see changes to HTML and JSON, refresh the page. To see changes to Python, refresh the page _and_ trigger a `render()` by changing a parameter.
+
+When developing a module, we recommend running `bin/dev develop-module` as described above. You can also import directly from a github repo into your local Workbench instance with the "Import Module" command in the upper right ("three dots") menu. This only appears for admin users, which means you can't do this on our production server. See [below](#publishing-your-module) for how to submit your module for inclusion on workbenchdata.com.
 
 Here are some examples of existing Workbench modules:
 - [Drop Empty Rows](https://github.com/CJWorkbench/dropna)
 - [Filter](https://github.com/CJWorkbench/filter)
 - [Line Chart](https://github.com/CJWorkbench/linechart)
+
+# Module API Reference
 
 ## The Module Specification JSON (or YAML) file
 
@@ -122,23 +140,21 @@ def render(table, params):
 Tips:
 
 * Your module will be rendered as soon as the user adds it. It's a good idea to _return the input unchanged if no parameters are set and some parameters are needed_, so the user isn't greeted with an error message.
-* You may optionally use a third argument: `def render(table, params, *, fetch_result)`. `fetch_result` will be the value returned by your `fetch()` method. (Read below....)
 * You can produce an **error** message by returning a `str`. You can produce a **warning** by returning a tuple of `(pd.DataFrame(...), str)`.
 * The null table (`pd.DataFrame()`, or `None` or just returning a `str`) is special: Workbench won't render it and won't feed it to any other modules in the workflow. This is different from a zero-row table (e.g., an empty "filter" module result), which Workbench will treat as a normal table.
 * It is safe for your module to modify the input `table`.
 
 #### Optional render() keyword arguments
 
-Workbench will supply more data when calling `render()` if you ask for it. For instance:
+Workbench will supply more data when calling `render()` if you ask for it. At the moment you can get two additional pieces of data: the types and formats of all input columns, and result of your previous `fetch`.
+
+
+*input_columns*
 
 ```
 def render(table, params, *, input_columns):
     # now, `input_columns` is a Dict mapping name to RenderColumn.
 ```
-
-These are the valid arguments:
-
-*input_columns*
 
 Dictionary, keyed by table column name. Each column has these properties:
 
@@ -149,7 +165,17 @@ Dictionary, keyed by table column name. Each column has these properties:
     * Whole numbers -- even floating-point numbers -- are cast to `int` before being passed to Python's `format()` function, because format strings are supported in JavaScript and JavaScript has only one Number type.
     * Common, useful formats: `{:,.1%}` (percentage), `{:,.2f}` (fixed point notation).
 
-### fetch()
+
+*fetch_result*
+
+```
+def render(table, params, *, fetch_result):
+    # fetch_result will be whatever your fetch() previously returned
+```
+This is useful if you want to do some parameter-dependent parsing on fetch results, e.g. letting the user specify what part of the retrieved data they want.
+
+
+### Writing a module that imports data
 
 Don't query remote APIs in your `render` method. Instead, do it in a `fetch`. The user controls when fetches happen; Workbench can email the user when fetch results change and it stores old versions so the user can revisit them.
 
@@ -178,9 +204,7 @@ Tips:
 
 ### migrate_params()
 
-_(experimental)_
-
-Your plugin is popular -- very popular. Now you want to address a feature or a bug. The parameters you chose for version 1 of the plugin won't work any more. How do you deploy version 2 of your plugin, with version-2 parameters? You'll need a way to "migrate" the version-1 parameters that are out in the wild. Enter `migrate_params()`.
+Congratulations, people are using your module! Now you want to add a feature or fix a bug. The parameters you chose for version 1 of the plugin won't work any more. How do you deploy version 2 of your plugin, with version-2 parameters? You'll need a way to "migrate" the version-1 parameters that are out in the wild. Enter `migrate_params()`.
 
 The first thing to know about `migrate_params()` is that you may be able to skip it. Workbench's _default_ `migrate_params()` supports adding a parameter and changing a parameter's type. (If a version-1 module instance has missing or incompatible values, they'll be replaced with `default`s.)
 
@@ -223,17 +247,17 @@ Better yet: choose ideal parameters in the first place to avoid needing migratio
 
 ## The Module HTML file
 
-Set `"html_output": true` in your module JSON file to create an HTML output pane. Add a `[modulename].html` file to your module's directory, and it will appear in that output pane.
+Your module can optionally produce a visualization or other HTML UI. Set `"html_output": true` in your module JSON file to create an HTML output pane. Add a `[modulename].html` file to your module's directory, and it will appear in that output pane.
 
 Workbench will display your HTML page in an iframe whenever your module is selected in a workflow. The most common reason is to render a chart.
 
-Your HTML page can include inline JavaScript.
+Your HTML page can include inline JavaScript. This is useful when passing JSON data into your html -- see below. 
 
-### HTML: producing JSON data from Python
+### Passing data to your HTML code
 
 Every Python module produces "embed data": JSON destined for the embedded iframe. By default, that data is `null`.
 
-To produce non-`null` embed data, make your Python `render` method return a triplet of data in this exact order: `(dataframe, error_str, json_dict)`. For instance:
+To return embed data, make your Python `render` method return a triplet of data in this exact order: `(dataframe, error_str, json_dict)`. For instance:
 
 ```
 def render(table, params):
@@ -242,9 +266,7 @@ def render(table, params):
 
 Workbench will encode `json_dict` as JSON, so it must be a `dict` that is compatible with `json.dumps()`.
 
-### HTML: reading JSON data from your HTML page's inline JavaScript
-
-**On page load**: Workbench will inject a `<script>` tag with a global variable at the top of your HTML's `<head>`. You can access it by reading `window.workbench.embeddata`. For instance:
+Then you need to read this data inside the JavaScript in your HTML file. On page load, Workbench will inject a `<script>` tag with a global variable at the top of your HTML's `<head>`. You can access it by reading `window.workbench.embeddata`. For instance:
 
 ```
 <!DOCTYPE html>
@@ -261,7 +283,7 @@ Workbench will encode `json_dict` as JSON, so it must be a `dict` that is compat
 </html>
 ```
 
-**After page load**: Workbench adds a `#revision=N` hash to your iframe's URL. That means the `hashchange` event will fire every time the JSON data will be recomputed. You can query the `embeddata` API endpoint to load the new data.
+After page load, Workbench adds a `#revision=N` hash to your iframe's URL. That means the `hashchange` event will fire every time the JSON data will be recomputed. You can query the `embeddata` API endpoint to load the new data.
 
 ```
 <!DOCTYPE html>
@@ -302,27 +324,10 @@ Workbench will encode `json_dict` as JSON, so it must be a `dict` that is compat
 
 # Importing a module
 
-Simply click on “Import from GitHub” to add a module from GitHub. Workbench will ensure that your module is ready to load and let you know if it runs into any trouble. Once you fix the issue, and commit the changes to GitHub, you can attempt to import the module from GitHub once again.
+If you are an admin user, you can select  “Import from GitHub” to add a module from GitHub. Workbench will ensure that your module is ready to load and let you know if it runs into any trouble. Once you fix the issue, and commit the changes to GitHub, you can attempt to import the module from GitHub once again.
 
 All imported modules are versioned, by typing the imported code to the Github revisions. Currently applied modules are automatically updated to new module code versions (which can involve adding, removing, and resetting parameters.)
 
-# Developing a module
-
-First, [[Set up a development environment|Setting-up-a-development-environment]]
-
-Start it: `bin/dev start`
-
-Next, create a new directory (at the same level as the `cjworkbench` directory, a sibling to it) called `modulename`. Add these files:
-
-* `README.md` -- optional but highly recommended
-* `LICENSE` -- optional but highly recommended
-* `[modulename].py` -- Python code, including `def render(table, params)` function
-* `[modulename].json` -- JSON file
-* `[modulename].html` -- if outputting a custom iframe
-
-In a shell in the `cjworkbench` directory, start a process that watches that directory for changes and auto-imports the module into the running Workbench: `bin/dev develop-module modulename`
-
-Now, edit the module's code. Every time you save, the module will reload in Workbench. To see changes to HTML and JSON, refresh the page. To see changes to Python, refresh the page _and_ trigger a `render()` by changing a parameter.
 
 # Publishing your module
 
@@ -334,7 +339,7 @@ Email an introduction to adam@adamhooper.com with a link to the repository.
 
 Workbench developers will fork your repository to a project within https://github.com/CJWorkbench/; then they'll review your code. They may submit pull requests to you to make the module fit Workbench's standards. Then they'll install the module on GitHub.
 
-As users begin to use your module, Workbench developers will send pull requests to address bugs that pop up with data on production. (_Any_ unhandled exception is an error. Workbench authors will deploy fixes first and notify you afterwards.)
+As users begin to use your module, Workbench developers will send pull requests to address bugs that pop up with data on production. (_Any_ unhandled exception is an error. The Workbench team may need to deploy fixes first and notify you afterwards.)
 
 To maintain your module, merge Workbench-requested pull requests. Then add features and send pull requests of your own back to the Workbench-owned module.
 
