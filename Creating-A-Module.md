@@ -189,6 +189,14 @@ def fetch(params):
     return pd.DataFrame({'time': [datetime.datetime.now()]}, dtype='datetime64[ns]')
 ```
 
+You will also need to add a version selection parameter to your JSON/YAML file, like this:
+
+```
+- id_name: version_select
+  type: custom
+  name: Update  # or whatever you want the button to say
+``
+
 Tips:
 
 * Fetch happens _when the user requests it_. The user may set up a timer to fetch periodically.
