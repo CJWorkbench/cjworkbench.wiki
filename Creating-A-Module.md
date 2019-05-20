@@ -195,7 +195,7 @@ You will also need to add a version selection parameter to your JSON/YAML file, 
 - id_name: version_select
   type: custom
   name: Update  # or whatever you want the button to say
-``
+```
 
 Tips:
 
