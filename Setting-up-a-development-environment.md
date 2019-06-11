@@ -20,7 +20,12 @@ You'll need a command line. First, get the development server up and running
 
 To create a user who has access to the Django admin page:
 
-`bin/dev python ./manage.py createsuperuser`
+```sh
+bin/dev python ./manage.py createsuperuser
+# ... fill in the prompts.
+# Now you can only log in after confirming the email address:
+bin/dev sql -c 'UPDATE account_emailaddress SET verified = TRUE'
+```
 
 ## Handy commands
 
