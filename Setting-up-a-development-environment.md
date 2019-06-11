@@ -89,6 +89,22 @@ To download from Google Drive:
 1. Pick a file.
 1. Click `Update`
 
+### Intercom OAuth
+
+To download from Intercom:
+
+1. Browse to https://developers.intercom.com and sign in
+1. Click "Your Apps"
+1. Click "New app"
+1. Enter an App Name (e.g., "Workbench Intercom Module"), choose your Workspace, and select "Internal integration". Click "Create app".
+1. Under "Authentication", click "Edit". Enable OAuth with "Redirect URL" of `http://localhost:8000/oauth`. Uncheck all permissions except "Read and list users and companies" and "Read tags". Click "Save".
+1. In the left navbar, click "Basic information".
+1. Copy/paste the "Client ID" and "Client secret" values into a new file called `intercom_secret.json` in the root of the project (we `.gitignore` it, because it exposes private data) with contents `{"client_id":"...","client_secret":"...","redirect_url":"http://localhost:8000/oauth"}`.
+1. Restart `bin/dev start`
+1. Create a new workflow and add an `Intercom` module.
+1. Sign in.
+1. Click `Load`
+
 ### Twitter OAuth
 
 To let users authenticate with Twitter:
