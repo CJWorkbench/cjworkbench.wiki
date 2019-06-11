@@ -22,7 +22,7 @@ To create a user who has access to the Django admin page:
 
 ```sh
 bin/dev python ./manage.py createsuperuser
-# ... fill in the prompts.
+# ... respond to the prompts.
 # Now you can only log in after confirming the email address:
 bin/dev sql -c 'UPDATE account_emailaddress SET verified = TRUE'
 ```
