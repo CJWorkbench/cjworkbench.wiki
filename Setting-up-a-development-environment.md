@@ -18,22 +18,9 @@ You'll need a command line. First, get the development server up and running
 
 ## Creating an admin user
 
-To create a user who has access to the Django admin page, and also do the email verification step, first start the shell from the command line
-- `bin/dev python ./manage.py shell`
+To create a user who has access to the Django admin page:
 
-Then execute the following commands:
-```
-from django.contrib.auth.models import User
-user=User.objects.create_user('admin', email='admin@workbenchdata.com', password='workbench')
-user.is_superuser=True
-user.is_staff = True
-user.save()
-from allauth.account.models import EmailAddress
-ea=EmailAddress.objects.first()
-ea.verified=True
-ea.save()
-```
-
+`bin/dev python ./manage.py createsuperuser`
 
 ## Handy commands
 
