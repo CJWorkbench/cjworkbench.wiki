@@ -23,7 +23,13 @@ In case of disaster: `deploy/advanced-deploy production [SHA1]` to revert to a p
 `kubectl -n production get pods` or `kubectl -n staging get pods`
 
 ## Reboot a server
-To reboot a server, from the [Google Cloud project console](https://console.cloud.google.com/kubernetes/workload?project=cj-workbench&workload_list_tablesize=50), navigate to the _pod_ (not _deployment_) that is having problems, and delete the _pod_ (not the _deployment_)
+Use the provided script:
+
+`deploy/restart-because-you-know-what-you-are-doing ENV SERVICE`
+
+where `ENV` is `staging` or `production` and `service` is `cron`,`fetcher`,`frontend` or `renderer`
+
+To do this manually, from the [Google Cloud project console](https://console.cloud.google.com/kubernetes/workload?project=cj-workbench&workload_list_tablesize=50), navigate to the _pod_ (not _deployment_) that is having problems, and delete the _pod_ (not the _deployment_)
 
 To reboot the Wordpress database, `gcloud compute ssh [wordpress]; systemctl restart apache2; systemctl restart mysql`
 
