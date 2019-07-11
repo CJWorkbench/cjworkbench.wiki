@@ -29,3 +29,7 @@ Here's how to change Workbench cope:
 ### Black
 
 Workbench's Python code follows [Black](https://black.readthedocs.io/en/stable/) conventions. Workbench won't build images (and so `bin/dev integration-test` will fail) if your code isn't byte-perfect. [Integrate Black with your text editor](https://black.readthedocs.io/en/stable/editor_integration.html) to avoid silly mistakes: for instance, you can configure your editor to run `black` on a file automatically when saving.
+
+### StandardJS
+
+Workbench's JavaScript code follows [StandardJS](https://standardjs.com/) conventions. Workbench won't build images (and so `bin/dev integration-test` will fail) if your code isn't byte-perfect. [Integrate StandardJS with your text editor](https://standardjs.com/#are-there-text-editor-plugins) to avoid silly mistakes: for instance, you can configure your editor to run `standard --fix` on a file automatically while saving.
