@@ -24,7 +24,7 @@ Here's how to change Workbench cope:
     1. Browse to https://github.com/CJWorkbench/cjworkbench and submit a pull request for your branch
 1. Iterate! We'll review your code; we may ask questions or propose changes. We may ask you to add commits to your pull request; we may also ask you to merge or rebase from our master.
 
-## Tooling that can help you
+## Tools that can help you
 
 ### Black
 
