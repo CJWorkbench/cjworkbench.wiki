@@ -1,6 +1,7 @@
 Welcome to the Workbench wiki!
 
 - [Setting up a development environment](Setting-up-a-development-environment)
+- [[Contributing]]
 - [Administering our production environment](Administering-our-production-environment)
 - Developer intros
     - [Creating a custom module](Creating-A-Module)
