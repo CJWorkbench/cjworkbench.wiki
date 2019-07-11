@@ -1,0 +1,25 @@
+Here's how to change Workbench cope:
+
+1. Talk with us! File an issue on GitHub or join us on [Gitter](https://gitter.im/workbenchdata/Lobby) and let's get excited about what you want to do.
+1. Fork this repo, as per [GitHub's forking documentation](https://guides.github.com/activities/forking/):
+    1. Click "Fork"
+    1. Clone your fork
+    1. [[Set up your development environment|Setting up a development environment]]
+    1. `git remote add upstream https://github.com/CJWorkbench/cjworkbench` (so you can track our master branch later)
+1. Create your change:
+    1. Make sure your `master` is the same as `upstream/master`:
+        1. `git fetch upstream`
+        1. `git checkout master`
+        1. `git pull`
+        1. `git merge --ff-only upstream/master` (or `git reset --hard upstream/master` if you wrote changes to `master` accidentally and wish to delete them)
+    1. `git checkout master`
+    1. Create a new branch: `git branch my-great-feature`
+    1. Write a test that fails (`bin/dev unittest`, `bin/dev npm test`, `bin/integration-test`)
+    1. Write code until the test passes
+    1. `bin/dev reformat-code` to conform to our coding style
+    1. `bin/integration-test` to ensure you haven't broken something critical
+    1. Commit with a commit message referencing the GitHub issue
+1. Submit a pull request:
+    1. `git push origin my-great-feature`
+    1. Browse to https://github.com/CJWorkbench/cjworkbench and submit a pull request for your branch
+1. Iterate! We'll review your code; we may ask questions or propose changes. We may ask you to add commits to your pull request; we may also ask you to merge or rebase from our master.
