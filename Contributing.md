@@ -83,4 +83,4 @@ if getcwd() =~ s:cjworkbench_dir.'/'
 endif
 ```
 
-In nvim, run `:PlugInstall` to install the plugins. Then whenever you start `nvim` from within `~/src/cjworkbench/`, the CJWorkbench rules will apply.
+In nvim, run `:PlugInstall` to install the plugins. Then whenever you start `nvim` from within `~/src/cjworkbench/`, the CJWorkbench rules will apply. On your first load of a Python file and your first load of a JavaScript file, `docker build` will run; that will take a few minutes and download a few hundred MB.
