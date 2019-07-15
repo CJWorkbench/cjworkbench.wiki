@@ -207,8 +207,6 @@ Tips:
     * `workflow_id`: the workflow ID
     * `get_input_dataframe`: async callback that returns the output of the previous module, or `None` if the previous module isn't rendered or if we're the first module. (Example usage: `input_dataframe = await get_input_dataframe()` in an `async def fetch(params, *, get_input_dataframe)`
     * `get_stored_dataframe`: async callback that returns the previously-fetched DataFrame, or `None`. (Example usage: `stored_dataframe = await get_stored_dataframe()` in an `async def fetch(params, *, get_stored_dataframe)`)
-    * `get_workflow_owner`: async callback that reveals the owner of this module's workflow.
-
 
 ### migrate_params()
 
