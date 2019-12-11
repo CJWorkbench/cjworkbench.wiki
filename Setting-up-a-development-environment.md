@@ -57,17 +57,14 @@ Then your run configuration (for the server, as opposed to tests) needs to use t
 
 ## To test social account logins
 
-If you want to test logging in with Facebook and Google, you'll need to either manually set up social applications in the Django admin interface, or get or create a file called `socialaccounts_secrets.json` in the project root. The file contains a list of objects defining a social account, like so:
-```
-{
-    'name':'Display Name',
-    'provider':'social_acccount_provider', // a full list is here: https://django-allauth.readthedocs.io/en/latest/providers.html
-    'client_id':'12345', // Your chosen provider's app id/client id -- everyone calls this something different
-    'secret':'12345' // Same as above but for client_secret
-}
-```
+The "Google Login" and "Facebook Login" buttons are always present (for now -- we're tracking [an issue](https://github.com/pennersr/django-allauth/issues/2343) that will hide them). But in your dev instance, if you click one of those buttons, you'll get a 500-error page about `DoesNotExist`.
 
-Once you've created this file, kill and restart `bin/dev start`.
+To log in on your dev machine with Facebook and Google:
+
+1. Build an app on Facebook or Google's website. (See the "Google OAuth" section below for instructions. But use a totally different app! Call this app "Workbench Dev Login".)
+1. Browse to [http://localhost:8000/admin/socialaccount/socialapp/add/](http://localhost:8000/admin/socialaccount/socialapp/add/) and add the Social App. Be sure to _choose all Sites_.
+1. Log out.
+1. Click the "Use Facebook Account" or "Use Google Account" button.
 
 ## To develop certain features
 
