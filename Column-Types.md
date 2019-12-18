@@ -164,7 +164,7 @@ text_series = text_series.as_type('category')  # optionally
 
 ## Number type
 
-Number arrays are arrays of signed integers or floats of any size (or `null`).
+Number arrays are arrays of signed integers or finite floats of any size (or `null`).
 
 The rules of precision: when operating with integer scalars and columns:
 
@@ -172,6 +172,10 @@ The rules of precision: when operating with integer scalars and columns:
 * If the input values are all integers that can be represented as (signed) int64, the output column must be an integer type; output values must be accurate as per int64 math.
 * Otherwise, the output column must be a float type; output values must be accurate as per float64 math.
 * To optimize space and speed, integers and floats may optionally be represented as int32, int16, int8 or float32 only if converting to the smaller type does not lose any data.
+
+Floats must be finite. `NaN`, `Infinity` and `-Infinity` must all be stored as `null`.
+
+Module documentation should explain to the user how `null` is handled in that module. Usually, modules should mimic SQL `NULL` handling: when `null` is an input to simple math, return `null`; when `null` is a value being aggregated, ignore it.
 
 ### Numbers in Arrow
 
