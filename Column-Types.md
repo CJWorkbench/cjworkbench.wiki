@@ -12,10 +12,12 @@ In Arrow, a column is a `ChunkedArray` ([C++ docs](https://arrow.apache.org/docs
 
 ```python
 import pyarrow as pa
-data = pa.chunked_array([["a", "b", "c"]])
+data = pa.chunked_array([["a", "b", "c", None]])
 ```
 
 (Currently, Workbench only supports zero or one Array in the ChunkedArray.)
+
+_All_ columns support null values.
 
 A table is a `Table` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_table.html), [Python docs](https://arrow.apache.org/docs/python/data.html#tables)). For example:
 
