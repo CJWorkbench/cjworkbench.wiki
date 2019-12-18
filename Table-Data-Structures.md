@@ -40,11 +40,11 @@ Fetch results are stored _forever_.When you deploy a `fetch()` function, its out
 
 *Who stores it*: Workbench (as input to `render()`) and each module (as output from `render()`).
 
-*What it looks like*: see `cjwkernel.types`. The bulk of data is in [Apache Arrow](https://arrow.apache.org/) format -- specifically, [Arrow IPC File Format](https://arrow.apache.org/docs/format/Columnar.html#ipc-file-format). Alongside that, a `cjwkernel.types.TableMetadata` dataclass stores `n_rows` and `columns`, a list of column names and their expected types. (See [Column Types](Column-Types) for supported columns.) The Arrow file and `TableMetadata` must always agree: anything else is a bug.
+*What it looks like*: see `cjwkernel.types`. The bulk of data is in [Apache Arrow](https://arrow.apache.org/) format -- specifically, [Arrow IPC File Format](https://arrow.apache.org/docs/format/Columnar.html#ipc-file-format). Alongside that, some [Thrift](https://thrift.apache.org/) metadata describes a `cjwkernel.types.TableMetadata` dataclass with `n_rows` and `columns`, a list of column names and their expected types. The Arrow file and Thrift metadata must always agree: anything else is a bug.
 
-*When it's stored*: Workbench creates an Arrow function to kick off a sequence of `render()`s. Then, each Step's `render()` writes an Arrow file that will be fed as input to the next Step in the sequence.
+*When it's stored*: Workbench creates an Arrow table to kick off a sequence of `render()`s. Then, each Step's `render()` writes an Arrow file that will be fed as input to the next Step in the sequence.
 
-*When it's read*: Workbench reads every Step's output Arrow file and validates it with its `TableMetadata`. It caches each value in Parquet format (see *4. Parquet files*)
+*When it's read*: Workbench reads every Step's output Arrow file and validates it with its Thrift metadata. It caches each value in Parquet format (see *4. Parquet files*)
 
 *Where we store it*: in memory, and in temporary files. After a Workflow has been rendered, all Arrow files disappear.
 
@@ -54,9 +54,13 @@ Think of this format as "in-memory table data."
 
 Arrow files are a way of sharing table data between processes. Workbench and modules can read Arrow files using [mmap()](http://man7.org/linux/man-pages/man2/mmap.2.html), and the Linux kernel will swap tabular data in and out of RAM as needed. The upshot: in most cases, the process that writes an Arrow file and the process that reads it access the _exact same RAM_ -- it's zero-copy.
 
-The downside of sharing RAM: Arrow files can't be modified. Each Arrow table is immutable. Each Step must write a new Arrow file. (In fringe cases, a Step may _copy_ its input Arrow file to its output Arrow file path. For instance, `formatnumbers` changes `TableMetadata` but doesn't change Arrow data.)
+The downside of sharing RAM: Arrow files can't be modified. Each Arrow table is immutable. Each Step must write a new Arrow file. (In fringe cases, a Step may _copy_ its input Arrow file to its output Arrow file path. For instance, `formatnumbers` changes the Thrift metadata but doesn't change any Arrow data.)
 
-See [Column types](Column-Types) for supported types and their storage formats. Also, see `cjwkernel.settings` for a list of other restrictions we impose on modules' output.
+See [Column types](Column-Types) for supported types and their storage formats.
+
+See `cjwkernel.settings` for a list of other restrictions we impose on modules' output.
+
+See `cjwkernel/thrift.thrift` for a description of module input/output metadata.
 
 ## 4. Parquet files ("render cache")
 
@@ -75,3 +79,21 @@ See [Column types](Column-Types) for supported types and their storage formats. 
 See [Column types](Column-Types) for supported types and their storage formats.
 
 The render cache is derived data. Historically, we have cleared all cached data a few times per year. The only user-visible effect: the first time we render a Step after clearing the render cache, we can't consider whether to email a notification that the Step's output has changed.
+
+## 5. Pandas tables
+
+*Who stores it*: modules that opt to use Pandas tables. (Workbench itself does _not_ use Pandas, and modules don't need to use Pandas tables either.)
+
+*What it looks like*: a [Pandas](https://pandas.pydata.org/) table and accompanying metadata. See `cjwkernel.pandas.types.ProcessResult` for a pervasive pattern in Pandas module input/output.
+
+*When it's stored*: Workbench's provided module loader creates a Pandas table by default when calling `render()`.
+
+*When it's read*: Workbench's provided module loader parses a `cjwkernel.pandas.types.ProcessResult` from `render()`'s return value and converts it to Arrow format.
+
+*Where we store it*: Pandas tables only exist in RAM. (Since the Workbench module loader reads Pandas tables from input Arrow files, not-null integer/float column data may be mmapped from disk.)
+
+*Why store it*: Many module authors are Pandas experts.
+
+See [Column types](Column-Types) for supported types and their storage formats.
+
+With text data, Pandas can use an astonishing amount of RAM. Pandas will run out of memory before reaching the limits described in `cjwkernel/settings.py`. (End users will see this `exit code -9` error.) If you need your module to scale, make it read and write Arrow-format files directly.
