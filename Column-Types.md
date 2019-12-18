@@ -200,6 +200,11 @@ Floats must be finite. `NaN`, `Infinity` and `-Infinity` must all be stored as `
 
 Module documentation should explain to the user how `null` is handled in that module. Usually, modules should mimic SQL `NULL` handling: when `null` is an input to simple math, return `null`; when `null` is a value being aggregated, ignore it.
 
+Any Number column has a "format" that dictates how to convert them to String. This is stored in metadata as a string adhering to a subset of the Python format specification. For instance: `${:,d}M` means "dollar-sign prefix" (`$`), "thousands separator" (`,`), "cast as integer" (`d`) and "M suffix" (`M`).
+The default format is `{:,}` -- which usually renders as decimal of arbitrary precision
+Whole numbers -- even floating-point numbers -- are cast to int before being passed to Python's format() function, because format strings are supported in JavaScript and JavaScript has only one Number type.
+Common, useful formats: `{:,.1%}` (percentage), `{:,.2f}` (fixed point notation).
+
 ### Numbers in Arrow
 
 The Arrow format for numbers is `NumericArray` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_numeric_array.html), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.NumericArray.html#pyarrow.NumericArray)).
