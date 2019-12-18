@@ -2,6 +2,8 @@
 
 Workbench manipulates tabular data in [Apache Arrow](https://arrow.apache.org), [Apache Parquet 2.0](https://parquet.apache.org) and [Pandas DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/frame.html) formats. (See [Table Data Structures](https://github.com/CJWorkbench/cjworkbench/wiki/Table-Data-Structures) to understand how each format is used.)
 
+*Arrow is the canonical data format.*
+
 Here are the valid column types and how to use them.
 
 ## What is a column?
