@@ -11,5 +11,6 @@ Welcome to the Workbench wiki!
     - [Git Workflow](Git-Workflow)
     - [Incantations](Incantations)
 - Architecture notes
+    - [Table Data Structures](Table-Data-Structures)
     - [Column types](Column-Types)
     - [Storing files](Storing-Files)
