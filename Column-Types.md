@@ -77,7 +77,7 @@ def render(table: pd.DataFrame, params: Dict[str, Any])
 
 # Column types
 
-## Text
+## Text type
 
 ### A valid Text value
 
@@ -150,7 +150,7 @@ def is_text(series):
 
 Pandas is inefficient with text. It is *RAM-heavy*: Each value costs 50 bytes of overhead, plus a pointer, all in physical RAM. (In comparison, an Arrow value costs only a pointer in overhead, mmapped so text does not need to consume physical RAM.) And it is *fragmented*: text is scattered across physical RAM, making for many cache misses. (In comparison, Arrow pointers and text data are contiguous.) If your text-manipulation module is too slow, rewrite it as pure Arrow before you even begin optimizing.
 
-## convert number => text
+#### convert number => text
 
 Beware `series.astype(str)` because it will try to convert `np.nan` to str, which will not give the result you expect. To convert properly, use this two-step process:
 
@@ -160,9 +160,25 @@ text_series[number_series.isna()] = np.nan  # "NaN" from previous line => np.nan
 text_series = text_series.as_type('category')  # optionally
 ```
 
-# Number
+## Number type
 
-Number arrays are arrays of integers or floats of any size, or `numpy.nan`. Pandas operations will upcast if need be. The most-compatible dtype is `numpy.float64`. (`numpy.int64` is great in some cases, but it doesn't support `numpy.nan`. `numpy.float64` does.)
+Number arrays are arrays of signed integers or floats of any size (or `null`).
+
+The rules of precision: when operating with integer scalars and columns:
+
+* Treat float values that can be losslessly converted to integer as integer.
+* If the input values are all integers that can be represented as (signed) int64, the output column must be an integer type; output values must be accurate as per int64 math.
+* Otherwise, the output column must be a float type; output values must be accurate as per float64 math.
+* To optimize space and speed, integers and floats may optionally be represented as int32, int16, int8 or float32 only if converting to the smaller type does not lose any data.
+
+### Numbers in Arrow
+
+The Arrow format for numbers is `NumericArray` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_numeric_array.html), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.NumericArray.html#pyarrow.NumericArray)).
+
+The concrete types each module must support are `Int8Array`, `Int16Array`, `Int32Array`, `Int64Array`, `FloatArray` and `DoubleArray`. As a first step, a module can convert anything to `DoubleArray` or `Int64Array`.
+
+
+Pandas operations will upcast if need be. The most-compatible dtype is `numpy.float64`. (`numpy.int64` is great in some cases, but it doesn't support `numpy.nan`. `numpy.float64` does.)
 
 ## is series number?
 
