@@ -175,12 +175,23 @@ The rules of precision: when operating with integer scalars and columns:
 
 The Arrow format for numbers is `NumericArray` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_numeric_array.html), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.NumericArray.html#pyarrow.NumericArray)).
 
-The concrete types each module must support are `Int8Array`, `Int16Array`, `Int32Array`, `Int64Array`, `FloatArray` and `DoubleArray`. As a first step, a module can convert anything to `DoubleArray` or `Int64Array`.
+The concrete types each module must support are `Int8Array`, `Int16Array`, `Int32Array`, `Int64Array`, `FloatArray` and `DoubleArray`. The canonical logic is `Int64Array` and `DoubleArray` operations.
 
+Nulls can be stored in any type.
 
-Pandas operations will upcast if need be. The most-compatible dtype is `numpy.float64`. (`numpy.int64` is great in some cases, but it doesn't support `numpy.nan`. `numpy.float64` does.)
+### Numbers in Parquet
 
-## is series number?
+The Parquet format for numbers is `INT32`, `INT64`, `FLOAT32` or `FLOAT64` -- whatever fits the data, using a sensible encoding. Integers' Logical Types must be [signed-integer](https://github.com/apache/parquet-format/blob/master/LogicalTypes.md#signed-integers).
+
+Nulls can be stored in any type.
+
+### Numbers in Pandas
+
+Pandas numbers are backed by [numpy](https://numpy.org/) `np.array` arrays.
+
+**BUG**: numpy does not allow nulls in an `int64`-typed array. When the module-loading code converts an Arrow table to Pandas, it will automatically convert a null-containing `int64` array to `float64`. This is lossy, and it makes the module produce bugs according to the "rules of precision" above. If your users complain, rewrite your algorithm as Arrow to correct the problem.
+
+#### is series number?
 
 ```python
 from pandas.api.types import is_numeric_dtype
@@ -188,46 +199,81 @@ def is_number(series):
     return is_numeric_dtype(series)
 ```
 
-## generate test number series
+#### generate test number series
 
 ```python
 series1 = pandas.Series([1, 2, 3, numpy.nan])  # automatic dtype -- float64 in this case
 series2 = pandas.Series([1, 2.1, 3], dtype=numpy.float32)  # manual dtype
 ```
 
-## manipulate number data
+#### manipulate number data
 
-A slew of pandas operations operate on an array at a time, instead of a value at a time. For instance:
+A slew of numpy/pandas operations operate on an array at a time, instead of a value at a time. For instance:
 
 ```python
 series2 = series * 2  # series2 has same length as series, doubled values
 series3 = series2 - series1  # arraywise subtraction -- here, series3 will equal to series1
 ```
 
-## convert text => number
+#### convert text => number
 
 ```
 number_series = pandas.to_numeric(text_series)  # throws ValueError
 number_series = pandas.to_numeric(text_series, errors='coerce')  # np.nan for each parse error
 ```
 
-# Datetime
+## Datetime type
 
-## is series datetime?
+This "timestamp" type is a 64-bit number (or `null`) representing nanoseconds since the UNIX Epoch (`1970-01-01T00:00:00.000Z`). It does not store timezone. All times are UTC.
+
+Leap seconds are ignored: a leap second has the value of the second before it.
+
+The minimum timestamp is `1677-09-21 00:12:43.145225Z`; the maximum timestamp is `2262-04-11 23:47:16.854775807Z`.
+
+### Datetime in Arrow
+
+In Arrow, we use a TimestampArray ([C++ docs](https://arrow.apache.org/docs/cpp/namespacearrow.html#a8da84bd82ad0d204965fe95d134a6c08), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.TimestampArray.html#pyarrow.TimestampArray)). The `type` must always be in `ns`.
+
+The following are equivalent:
+
+```python
+import datetime
+import dateutil.parser
+import pyarrow as pa
+by_int64 = pa.array([1234678901234567000, None], pa.timestamp("ns"))
+by_pyobject = pa.array([datetime.datetime(2009, 2, 15, 6, 21, 41, 234567), None], pa.timestamp("ns"))
+by_parse = pa.array([dateutil.parser.parse("2009-02-15T06:21:41.234567Z"), None], pa.timestamp("ns"))
+```
+
+`pyarrow.array()` defaults to microsecond precision when parsing datetimes. _Microsecond precision is not allowed_. So this won't work:
+
+```python
+by_pyobject = pa.array([datetime.datetime(2009, 2, 15)])  # INVALID
+```
+
+### Datetime in Parquet
+
+In Parquet, we use the [TIMESTAMP](https://github.com/apache/parquet-format/blob/master/LogicalTypes.md#timestamp) logical type to store an `int64` (or `null`). `isAdjustedToUTC` is always true, and `precision` is always `NANOS`.
+
+### Datetime in Pandas
+
+In Pandas, we use the `datetime64[ns]` numpy type. See [Pandas timeseries docs](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html). `null` becomes `pd.NaT`.
+
+#### is series datetime?
 
 ```python
 def is_datetime(series):
     return hasattr(series, 'dt')
 ```
 
-## generate test datetime series
+#### generate test datetime series
 
 ```python
 # Dates are long to write
 series = pandas.Series(['2018-08-07T17:12:00.003-04:00'], dtype='datetime64[ns]')
 ```
 
-## convert text => datetime
+#### convert text => datetime
 
 If the input series is ISO8601-formatted, all is well. Otherwise, chaos.
 
@@ -238,7 +284,7 @@ datetime_series = pandas.to_datetime(text_series)  # throws ValueError
 datetime_series = pandas.to_datetime(text_series, errors='coerce')  # np.nan for each parse error
 ```
 
-## manipulate datetime data
+#### manipulate datetime data
 
 [Pandas docs](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
 
@@ -250,7 +296,7 @@ series2 - series1  # subtraction gives timedelta64 values (not Workbench-compati
 (series2 - series1) / np.timedelta64(1, 's')  # np.float64 -- Workbench-compatible
 ```
 
-## datetime to text
+#### datetime to text
 
 ```python
 iso8601_series = series.dt.strftime('%Y-%m-%dT%H:%M:%SZ')
