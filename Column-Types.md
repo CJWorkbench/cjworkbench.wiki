@@ -1,8 +1,37 @@
 # Introduction
 
-Workbench uses `pandas.DataFrame` objects. Here are the valid column types and how to use them.
+Workbench manipulates tabular data in [Apache Arrow](https://arrow.apache.org), [Apache Parquet 2.0](https://parquet.apache.org) and [Pandas DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/frame.html) formats. (See [Table Data Structures](https://github.com/CJWorkbench/cjworkbench/wiki/Table-Data-Structures) to understand how each format is used.)
 
-Every column can be represented as a `pandas.Series`:
+Here are the valid column types and how to use them.
+
+## What is a column?
+
+### A column in Arrow
+
+In Arrow, a column is a `ChunkedArray` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_chunked_array.html), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.ChunkedArray.html)). For example:
+
+```python
+import pyarrow as pa
+data = pa.chunked_array([["a", "b", "c"]])
+```
+
+(Currently, Workbench only supports zero or one Array in the ChunkedArray.)
+
+A table is a `Table` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_table.html), [Python docs](https://arrow.apache.org/docs/python/data.html#tables)). For example:
+
+```python
+table = pa.table({"A": data})
+```
+
+A table must not have any metadata. The schema can always be derived exclusively from the table's ChunkedArrays' data types.
+
+### A column in Parquet
+
+The Parquet format is used as a render cache: all Parquet data has a one-to-one mapping to Arrow data. Parquet tables have no metadata.
+
+### A column in Pandas
+
+Every Pandas column can be represented as a `pandas.Series`:
 
 ```python
 import pandas as pd
@@ -18,38 +47,94 @@ table: pandas.DataFrame = pd.DataFrame({
 a_series: pandas.Series = df['A']
 ```
 
-The rest of this page answers the questions: what Workbench data type is my series? And how do I work with that type?
+### Table rules
 
-## From a module's perspective
+Regardless of format, each table must follow these rules:
 
-A module defines this method:
+* Each column must have a different name.
+* Column names cannot include ASCII control characters such as `\n`. (The full disallowed range is `\x00-\x1f`.)
+* Column names cannot exceed 120 bytes when UTF8-encoded. (All formats store column names as UTF-8.)
+* Column names must be valid Unicode.
+* Tables cannot exceed a million rows.
+* Tables cannot exceed 500 columns.
+* Values must be of the types listed below; and they must follow type-specific rules.
+
+If your module output does not follow these rules, Workbench will tell the user your module has a bug.
+
+### Calling convention
+
+A module's `render()` must input and output a `pd.DataFrame` or `ArrowTable`:
 
 ```python
+from typing import Any, Dict
 import pandas as pd
 import numpy as np
 
-def render(table, params)
+def render(table: pd.DataFrame, params: Dict[str, Any])
     # ...
     return table  # or another pd.DataFrame
 ```
 
-The **input table** has these guarantees:
+# Column types
 
-* Each column has a different name.
-* Each column is a series with type **text**, **number** or **datetime**.
+## Text
 
-Workbench will also post-process your **output table** to conform to these guarantees (for the benefit of the _next_ module). Duplicate columns will be renamed, and unhandled data types will be converted to text.
+### A valid Text value
 
-# Text
+Each valid Text value is made up of 0 to 32,767 bytes of valid UTF-8 (or `null`).
 
-We have two strategies for handling text:
+### Text in Arrow
 
-* an `object` array, filled with either `str` or `numpy.nan`. [Pandas docs](https://pandas.pydata.org/pandas-docs/stable/text.html)
-* a "Categorical" array: a packed array of integer indexes into an array of unique string values. Workbench guarantees that the input categories are unordered and contain no unused values. [Pandas docs](https://pandas.pydata.org/pandas-docs/stable/categorical.html)
+Arrow text is either a `StringArray` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_string_array.html), [Python docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_string_array.html)) or a `DictionaryArray` ([C++ docs](https://arrow.apache.org/docs/cpp/classarrow_1_1_dictionary_array.html), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.DictionaryArray.html#pyarrow.DictionaryArray)) with `StringArray` values.
 
-When should you use `object` and when should you use categories? Our current strategy is: choose whichever is easiest.
+DictionaryArray is an optimization, and all modules must read it. Only use dictionaries to store large amounts of repetitive data. A good guideline: don't store more than 100 unique values or values over 100 bytes each. (TODO create hard limits.)
 
-## is series text?
+A DictionaryArray must not contain unused dictionary values or duplicate dictionary values.
+
+While Step _code_ sees the difference between DictionaryArray and StringArray, _users_ do not see the difference. To them, text data is text data.
+
+```
+import pyarrow as pa
+
+# these all produce equivalent text columns
+string_array = pa.array(["a", "b", "c", None, "a"])
+dictionary_array = pa.DictionaryArray.from_arrays([0, 1, 2, None, 0], ["a", "b", "c"])
+dictionary_array = string_array.dictionary_encode()
+```
+
+### Text in Parquet
+
+Parquet mimics Arrow.
+
+A StringArray is encoded in [any valid Parquet encoding](https://github.com/apache/parquet-format/blob/master/Encodings.md#parquet-encoding-definitions), _except_ [a dictionary encoding](https://github.com/apache/parquet-format/blob/master/Encodings.md#dictionary-encoding-plain_dictionary--2-and-rle_dictionary--8).
+
+A DictionaryArray is encoded in [RLE_DICTIONARY encoding](https://github.com/apache/parquet-format/blob/master/Encodings.md#dictionary-encoding-plain_dictionary--2-and-rle_dictionary--8).
+
+### Text in Pandas
+
+A StringArray becomes a `pd.Series` of `object`s, in which each object is either a `str` or `None`.
+
+A DictionaryArray becomes a `pd.Series` of unordered [Categorical](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Categorical.html) without unused values. Nulls are stored as `numpy.nan` in this case.
+
+Beware: many Pandas algorithms behave differently when faced with String versus Categorical data. To be safe, you can always "un-optimize" and convert a categorical to objects.
+
+All these series are equivalent, as far as the user is concerned:
+
+```python
+import pandas as pd
+import pyarrow as pa
+
+str_series = pd.Series(["a", "b", "c", None, "a"])
+str_series_from_arrow = pa.array(["a", "b", "c", None, "a"]).to_pandas()
+cat_series = str_series.astype("category")
+cat_series_from_arrow = pa.array(["a", "b", "c", None, "a"]).dictionary_encode().to_pandas()
+
+# Converting from category to str takes two lines of code:
+str_series_from_dict = cat_series.astype(str)
+str_series_from_dict[cat_series.isnull()] = None
+```
+
+#### is series text?
 
 Workbench _only_ uses categorical arrays and object arrays to handle strings. So there's the test logic:
 
@@ -58,15 +143,12 @@ def is_text(series):
     return hasattr(series, 'cat') or series.dtype == object
 ```
 
-## generate test text series
-
-* An object array: `series = pd.Series(['a', 'b', np.nan])`
-* A category array: `series = pd.Series(['a', 'b', np.nan], dtype='category')`
-
-## manipulate text data
+#### manipulate text data in Pandas
 
 * Treat either as an object array using `str` functions: for instance, `series.str.lower()`
-* You can also use `if hasattr(series, 'cat')` and then deal with `series.cat.rename_categories()` and so forth. These functions can be very fast and memory-efficient. Category logic is tricky: for instance, you can't simply say `series = series.cat.rename_categories(series.cat.categories.str.upper())` because the `upper()` call may return duplicates, which would throw an error. If you know you want the output to be categories and you're not optimizing, the _simplest_ approach is to use `series.str.func().astype('category')`
+* You can also use `if hasattr(series, 'cat')` and then deal with `series.cat.rename_categories()` and so forth. These functions can be fast and memory-efficient. Category logic is tricky: for instance, you can't simply say `series = series.cat.rename_categories(series.cat.categories.str.upper())` because the `upper()` call may return duplicates, which would throw an error. If you know you want the output to be categories and you're not optimizing, the _simplest_ approach is to use `series.str.func().astype('category')`
+
+Pandas is inefficient with text. It is *RAM-heavy*: Each value costs 50 bytes of overhead, plus a pointer, all in physical RAM. (In comparison, an Arrow value costs only a pointer in overhead, mmapped so text does not need to consume physical RAM.) And it is *fragmented*: text is scattered across physical RAM, making for many cache misses. (In comparison, Arrow pointers and text data are contiguous.) If your text-manipulation module is too slow, rewrite it as pure Arrow before you even begin optimizing.
 
 ## convert number => text
 
