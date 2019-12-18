@@ -49,6 +49,27 @@ table: pandas.DataFrame = pd.DataFrame({
 a_series: pandas.Series = df['A']
 ```
 
+### A value
+
+Any value (in any column type) may be `null`.
+
+Workbench supports nulls because its _input data_ may include nulls. Workbench's core functionality does not ascribe any meaning to `null`. The nuance of `null` comes from our community of modules.
+
+Our guiding principle with `null` is: it should remind users of SQL's `NULL`. Here are the basics of NULL-handling in SQL:
+
+```sql
+SELECT NULL + 3; -- NULL: arithmetic returns null
+SELECT NULL || 'foo'; -- NULL: string operations produce null
+SELECT SUM(v)
+  FROM (SELECT UNNEST(ARRAY[1,2,NULL,4]) AS v) t
+; -- 7: aggregations ignore null values...
+SELECT SUM(v)
+  FROM (SELECT UNNEST(ARRAY[NULL,NULL]::BIGINT[]) AS v) t
+; -- NULL: ... or return null when all values are null
+```
+
+Each module can handle `null` in its own way. The module's documentation should clarify what `null` means.
+
 ### Table rules
 
 Regardless of format, each table must follow these rules:
