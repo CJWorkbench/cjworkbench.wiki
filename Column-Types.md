@@ -196,7 +196,7 @@ The rules of precision: when operating with integer scalars and columns:
 * Otherwise, the output column must be a float type; output values must be accurate as per float64 math.
 * To optimize space and speed, integers and floats may optionally be represented as int32, int16, int8 or float32 only if converting to the smaller type does not lose any data.
 
-Floats must be finite. `NaN`, `Infinity` and `-Infinity` must all be stored as `null`.
+Floats must be finite or `null`. Workbench does not support `NaN`, `Infinity` and `-Infinity`.
 
 Module documentation should explain to the user how `null` is handled in that module. Usually, modules should mimic SQL `NULL` handling: when `null` is an input to simple math, return `null`; when `null` is a value being aggregated, ignore it.
 
@@ -211,17 +211,19 @@ The Arrow format for numbers is `NumericArray` ([C++ docs](https://arrow.apache.
 
 The concrete types each module must support are `Int8Array`, `Int16Array`, `Int32Array`, `Int64Array`, `FloatArray` and `DoubleArray`. The canonical logic is `Int64Array` and `DoubleArray` operations.
 
-Nulls can be stored in any type.
+Nulls can be stored in any type. `NaN`, `Infinity` and `-Infinity` cannot be stored in any type.
 
 ### Numbers in Parquet
 
 The Parquet format for numbers is `INT32`, `INT64`, `FLOAT32` or `FLOAT64` -- whatever fits the data, using a sensible encoding. Integers' Logical Types must be [signed-integer](https://github.com/apache/parquet-format/blob/master/LogicalTypes.md#signed-integers).
 
-Nulls can be stored in any type.
+Nulls can be stored in any type. `NaN`, `Infinity` and `-Infinity` cannot be stored in any type.
 
 ### Numbers in Pandas
 
 Pandas numbers are backed by [numpy](https://numpy.org/) `np.array` arrays.
+
+Nulls are represented as `np.nan`. `NaN`, `Infinity` and `-Infinity` cannot be stored. This usually isn't a big concern: Pandas's handling of `np.nan` usually does what we want to do with Workbench `null`s.
 
 **BUG**: numpy does not allow nulls in an `int64`-typed array. When the module-loading code converts an Arrow table to Pandas, it will automatically convert a null-containing `int64` array to `float64`. This is lossy, and it makes the module produce bugs according to the "rules of precision" above. If your users complain, rewrite your algorithm as Arrow to correct the problem.
 
