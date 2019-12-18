@@ -49,11 +49,11 @@ table: pandas.DataFrame = pd.DataFrame({
 a_series: pandas.Series = df['A']
 ```
 
-### A value
+### Nulls
 
-Any value (in any column type) may be `null`.
+Workbench does not have a null column type; but any value (in any column) may be `null`.
 
-Workbench supports nulls because its _input data_ may include nulls. Workbench's core functionality does not ascribe any meaning to `null`. The nuance of `null` comes from our community of modules.
+Workbench supports nulls because its _input data_ may include nulls. Workbench itself has no meaning for `null`. The nuance of `null` comes from our community of modules.
 
 Our guiding principle with `null` is: it should remind users of SQL's `NULL`. Here are the basics of NULL-handling in SQL:
 
