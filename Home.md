@@ -4,7 +4,9 @@ Welcome to the Workbench wiki!
 - [[Contributing]]
 - [Administering our production environment](Administering-our-production-environment)
 - Developer intros
-    - [Creating a custom module](Creating-A-Module)
+    - Modules
+        - [Creating a custom module](Creating-A-Module)
+        - [Translating a module (i18n -- internationalization)](I18nize-A-Module)
     - [Adding a parameter type](Adding-a-Parameter-Type)
     - [[Parameter forms]]
     - [[Building a Lesson]]
