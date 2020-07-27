@@ -6,7 +6,7 @@ Welcome to the Workbench wiki!
 - Developer intros
     - Modules
         - [Creating a custom module](Creating-A-Module)
-        - [Translating a module (i18n -- internationalization)](I18nize-A-Module)
+        - [Translating a module (i18n -- internationalization)](Translating-a-Module-(i18n----internationalization))
     - [Adding a parameter type](Adding-a-Parameter-Type)
     - [[Parameter forms]]
     - [[Building a Lesson]]
