@@ -109,8 +109,6 @@ Verify with outside people: does this lesson make sense? Iterate on it. Incorpor
 
 **Get the slug right. We cannot edit it later.**
 
-Get one of us (not the author) to grammar-check. Check the slug. (Slugs for all lessons in a course must agree.) **When are we done?**
-
 ## 2. Write the `data-test` attributes
 
 We know we are done when:
@@ -125,17 +123,34 @@ We know we are done when:
 
 Pivotal: mark as **Finished**.
 
-## 3. Test "as a user"
+## 3. Edit for HTML, grammar and style
+
+Get one of us (not the author) to grammar-check. Best is to once-over, then pair with the original author to commit all changes together.
+
+* [ ] Check the slug agrees with other lessons' slugs (e.g., no "`the-`")
+* [ ] Check that all links are descriptive nouns. [Tips for good link text](https://web.dev/link-text/)
+* [ ] Check that sentences are concise. Use active voice, nix adjectives, nix redundancies, etc. [Tips for writing concisely](https://writingcenter.unc.edu/tips-and-tools/conciseness-handout/)
+* [ ] Check that HTML does not have spaces after opening tags or before closing tags (e.g., `&lt;a href="blah"&gt; NO &lt;/a&gt;`)
+* [ ] Check that HTML does not use any invalid class names
+* [ ] Check that HTML does not use any invalid attributes (e.g., `className`)
+* [ ] Check that HTML does not use any `&lt;br&gt;` tags
+* [ ] Check that every HTML `&lt;img&gt;` has an `alt=` attribute
+* [ ] Check that every HTML `&amp;` (in the JavaScript) is written, `&amp;amp;`
+* [ ] Check that every HTML image loads
+
+## 4. Test "as a user"
 
 Someone else with Workbench runs through the entire lesson.
 
 Checklist:
 
 * [ ] Is the slug correct?
-* [ ] Are the link to data sources correct?
+* [ ] Are the links to data sources correct in the instructions?
+* [ ] Are the links to data sources correct in the lesson pre-loaded data?
+* [ ] Can the user find instructions for how to generate the load-data URL? (e.g., link to API documentation)
 * [ ] Are data sets in any tabs (there may be more than one) loading?
 * [ ] Can we complete the lesson? Are required Workbench features missing?
-* [ ] Does step get finished too "early"?
+* [ ] Does any step get finished too "early"?
 * [ ] Is the Console error-free in (Chrome/Firefox Developer Tools)?
 
 Pivotal: **Accept**. If there are errors, **Reject**.
