@@ -130,12 +130,12 @@ Get one of us (not the author) to grammar-check. Best is to once-over, then pair
 * [ ] Check the slug agrees with other lessons' slugs (e.g., no "`the-`")
 * [ ] Check that all links are descriptive nouns. [Tips for good link text](https://web.dev/link-text/)
 * [ ] Check that sentences are concise. Use active voice, nix adjectives, nix redundancies, etc. [Tips for writing concisely](https://writingcenter.unc.edu/tips-and-tools/conciseness-handout/)
-* [ ] Check that HTML does not have spaces after opening tags or before closing tags (e.g., `&lt;a href="blah"&gt; NO &lt;/a&gt;`)
+* [ ] Check that HTML does not have spaces after opening tags or before closing tags (e.g., `<a href="blah"> NO </a>`)
 * [ ] Check that HTML does not use any invalid class names
 * [ ] Check that HTML does not use any invalid attributes (e.g., `className`)
-* [ ] Check that HTML does not use any `&lt;br&gt;` tags
-* [ ] Check that every HTML `&lt;img&gt;` has an `alt=` attribute
-* [ ] Check that every HTML `&amp;` (in the JavaScript) is written, `&amp;amp;`
+* [ ] Check that HTML does not use any `<br>` tags
+* [ ] Check that every HTML `<img>;` has an `alt=` attribute
+* [ ] Check that every HTML `&` (in the JavaScript) is written, `&amp;`
 * [ ] Check that every HTML image loads
 
 ## 4. Test "as a user"
