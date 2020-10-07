@@ -121,8 +121,8 @@ To let users authenticate with Twitter:
 To test Stripe payments:
 
 1. Log in to https://dashboard.stripe.com (and sign up, if needed)
-2. In the top-left of the Stripe dashboard, either rename your default account or create a new account: call it `workbench-dev@home`, `workbench-dev@laptop` or some other descriptive name. Each development environment you use should have its own Stripe account, because the Stripe account must align with the Workbench database.
-3. Be sure you're "Viewing test data" in Stripe. In the Stripe dashboard, go to "Products" -> "Add Product". Call it "Premium Plan".
+2. In the top-left of the Stripe dashboard, either rename your default account or create a new account: call it `workbench-dev@home`, `workbench-dev@laptop` or some other descriptive name. Each development environment you use should have its own Stripe account, because the Stripe account must align with the Workbench database. Be sure you're "Viewing test data" in Stripe.
+3. In the Stripe dashboard, go to "Products" -> "Add Product". Call it "Premium Plan".
 4. Create a Price in USD. (Keep "Recurring" and "Monthly".) At the top-right of the page, click "Save product".
 5. Click "Developers" -> "API keys" and click "Reveal test key token". Copy the two tokens "Publishable key" (`pk_test_123abc`) and the "Secret key" (`sk_test_123abc`).
 6. In a console, run `bin/dev stripe-setup pk_test_123abc sk_test_123abc`. (This writes `./stripe.env`, copies Stripe Products to our database, and restarts the web server to become aware of Stripe API keys.)
