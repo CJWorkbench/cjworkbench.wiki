@@ -118,7 +118,7 @@ To let users authenticate with Twitter:
 
 ### Stripe
 
-To accept Stripe payments:
+To test Stripe payments:
 
 1. Log in to https://dashboard.stripe.com (and sign up, if needed)
 2. In the top-left of the Stripe dashboard, either rename your default account or create a new account: call it `workbench-dev@home`, `workbench-dev@laptop` or some other descriptive name. Each development environment you use should have its own Stripe account, because the Stripe account must align with the Workbench database.
