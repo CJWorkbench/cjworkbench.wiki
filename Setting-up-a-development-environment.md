@@ -126,4 +126,5 @@ To test Stripe payments:
 4. Create a Price in USD. (Keep "Recurring" and "Monthly".) At the top-right of the page, click "Save product".
 5. Click "Developers" -> "API keys" and click "Reveal test key token". Copy the two tokens "Publishable key" (`pk_test_123abc`) and the "Secret key" (`sk_test_123abc`).
 6. In a console, run `bin/dev stripe-setup pk_test_123abc sk_test_123abc`. (This writes `./stripe.env`, copies Stripe Products to our database, and restarts the web server to become aware of Stripe API keys.)
+7. Enable the Customer Portal: browse to https://dashboard.stripe.com/test/settings/billing/portal. Allow customers to cancel subscriptions; Cancel immediately; Prorate cancelled subscriptions; set the links to our public URLs, https://workbenchdata.com/privacy and https://workbenchdata.com/terms-of-service
 7. Whenever you want to interact with Stripe in your dev environment, run `bin/dev stripe-setup` to re-fetch Products, then run `bin/dev stripe-listen` and keep it open.
