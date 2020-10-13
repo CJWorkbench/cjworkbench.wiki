@@ -2,28 +2,29 @@
 
 1. Install Kubernetes: https://kubernetes.io/docs/tasks/tools/install-kubectl/
 2. Install GCloud: https://cloud.google.com/sdk/docs/downloads-interactive
-3. Run `gcloud init` to authenticate with Google Cloud
-4. Run `gcloud container clusters get-credentials workbench --zone us-central1-b --project cj-workbench` to make `kubectl` work
-5. Install `jq` and make sure it's in your `$PATH`: https://stedolan.github.io/jq/
+3. Install `jq` and make sure it's in your `$PATH`: https://stedolan.github.io/jq/
+4. Run `gcloud init` to authenticate with Google Cloud
+5. Run `gcloud container clusters get-credentials workbench --zone us-central1-b --project workbenchdata-production` to make `kubectl` work
 
-To test that everything is well-wired: `kubectl -n production logs -lapp=frontend-app` should show you the latest log messages.
+To test that everything is well-wired: `kubectl logs -lapp=frontend-app` should show you the latest log messages.
 
 ## Deploy a new feature
 
 1. Code, test, integration-test, commit and push the feature to master.
-2. Wait for tests to pass -- https://github.com/CJWorkbench/cjworkbench/commits shows latest successes and failures with dots, checkmarks and Xs.
-3. Run `deploy/update-staging-to-latest-passing-master` to deploy the most recent passing commit to master.
-4. Test the feature on staging: https://staging.workbenchdata.com.
-5. Run `deploy/update-production-to-staging` to make production match staging.
+2. Wait for tests to pass and for auto-deploy to staging -- https://github.com/CJWorkbench/cjworkbench/commits shows latest successes and failures with dots, checkmarks and Xs.
+3. Test the feature on staging: https://app.workbenchdata-staging.com
+4. Run `deploy/update-production-to-staging` to make production match staging.
 
 ## Revert a deployment
 
 In case of disaster: `deploy/advanced-deploy production [SHA1]` to revert to a previous version. But **we don't revert database migrations**, so anticipate chaos if you revert to a SHA1 before a migration that breaks old code.
 
 ## List running pods
-`kubectl -n production get pods` or `kubectl -n staging get pods`
+
+`kubectl get pods` or `kubectl get pods`
 
 ## Reboot a server
+
 Use the provided script:
 
 `deploy/restart-because-you-know-what-you-are-doing ENV SERVICE`
@@ -42,11 +43,11 @@ This will force a re-execute on every workflow. That can get ... expensive. User
 
 ## View logs
 
-Go to the [deployment page on Google Cloud Console](https://console.cloud.google.com/kubernetes/deployment/us-central1-b/workbench/staging/frontend-deployment?project=cj-workbench&tab=overview&deployment_overview_active_revisions_tablesize=50&duration=PT1H&pod_summary_list_tablesize=20) and click "container logs"
+[Logs Explorer](https://console.cloud.google.com/logs/query?project=workbenchdata-production)
 
-Or to view at the console, `kubectl -n production logs -f [container id]`
+Or to view at the console, `kubectl logs -f [pod id] [container name]`
 
-To view many containers that run in the same pod, e.g. all web servers, `kubectl -n production logs -f -lapp=frontend-app`
+To view many containers that run in the same pod, e.g. all web servers, `kubectl logs -f -lapp=frontend-app frontend`
 
 ## Change environment variables
 
@@ -58,16 +59,14 @@ Many environment variables are secrets, which can be set through kubectl like th
 
 # Architecture Notes
 
-* We use three namespaces: `kube-system` (no choice on this one), `production` and `staging`. We do not use the `default` namespace.
-* Currently, CJWorkbench depends on a shared filesystem. With much pain, we have deployed NFS to each namespace. Patches welcome: we plan to move `importedmodules` to the database and `saveddata` (a.k.a. `media`) to [Minio](https://www.minio.io/) (an S3-compatible server that saves to object storage in production and filesystem in development).
-* Each namespace has these services: `frontend` (the website), `backend` (cron, essentially), `database` (Postgresql, for most data) and `redis` (which powers lets `backend` send messages to users via any `frontend`, over Websockets). We also run `migrate` each deploy.
-* Images are stored publicly at `gcr.io/cj-workbench/{frontend|backend|migrate}:{sha1}`.
-* We only publish images after they pass integration tests. We only deploy images that have been published.
+* Each namespace has these services: `frontend` (the website), `cron`, `fetcher`, `renderer`, `database` (Postgresql, for most data), `rabbitmq` (which powers Websockets and fetch+render queues), and `minio` (which stores all files -- on Google Cloud Storage).
+* Images are stored publicly at `gcr.io/workbenchdata-ci` and tagged by Git commit sha1.
+* We only publish images after they pass integration tests. We only deploy images that have been published. We auto-deploy to staging.
 * "deploy" means:
     1. Run `migrate`
-    1. Roll out new `backend` by killing old one and starting new one
-    1. Roll out new `frontend` by starting new one, connecting nginx to it, disconnecting nginx from the old one, and killing the old one.
-* There's a race: `migrate` runs while old versions of `frontend` and `backend` are reading and writing the database. Approaches for handling the race:
+    1. Rolling-deploy `frontend`, `fetcher` and `renderer`. Kill-deploy `cron` (because it's a singleton).
+    1. Wait for kubernetes rolling deploys to finish.
+* There's a race: `migrate` runs while old versions of `frontend`, `cron`, `renderer` and `fetcher` are reading and writing the database. Approaches for handling the race:
     1. When deleting columns/tables, try a two-phase deploy:
         1. Commit and deploy code without a migration that will work both _before_ and _after_ the migration is applied. For instance, if the migration deletes a table, deploy code that ignores the table.
         1. Commit and deploy the migration.
