@@ -100,5 +100,6 @@ Should this appear to happen again, diagnose it with the `maybe_stuck` command a
 6. Go to Settings -> Invoice Template. Adjust.
 7. Go to Settings -> Subscriptions and Emails. Send emails about expiring cards; Use Smart Retries; Send emails when card payment fails; Send a Stripe-hosted link for cardholders to authenticate when required; Send reminders after 3, 5, 7 days; _don't_ send invoices to customers; click lots of Save buttons
 8. Go to Settings -> Emails. Add "workbenchdata.com" and verify it.
-9. Configure secrets in Kubernetes deployments and redeploy
+9. Copy everything to production.
+9. Configure staging and production secrets in Kubernetes deployments and redeploy. (Staging secrets are Stripe's "test mode"; Production secrets are its non-test mode.)
 10. `kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe`
