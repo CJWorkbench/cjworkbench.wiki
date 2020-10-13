@@ -89,3 +89,14 @@ RabbitMQ runs on a high-availability cluster, with three nodes. Soon after we de
 * Deleting the pod (`kubectl -n staging delete pod rabbitmq-1-rabbitmq-0`) caused it to restart and solved the issue. (Workbench reconnected correctly.)
 
 Should this appear to happen again, diagnose it with the `maybe_stuck` command above on any of the three rabbitmq nodes: `rabbitmq-1-rabbitmq-0`, `rabbitmq-1-rabbitmq-1`, `rabbitmq-1-rabbitmq-2`, in the environment in question (`production` or `staging`); only after confirming the pods are indeed stuck should you delete the pod with the next `kubectl` command.
+
+# How we set up Billing (on Stripe)
+
+1. Sign in at https://dashboard.stripe.com
+2. Create an account, named after the company
+3. Create a Product (Premium Plan), and a monthly Price.
+4. Go to Settings -> Customer Portal. Allow customers to view their billing history; Allow customers to update their billing address; Allow customers to update their payment methods; Allow customers to cancel subscriptions -> Cancel Immediately -> Prorate canceled subscriptions; set Headline and set links to https://workbenchdata.com/terms-of-service and https://workbenchdata.com/privacy; set default redirect link to https://app.workbenchdata.com/settings/billing (well, https://app.workbenchdata-staging.com/settings/billing on staging)
+5. Go to Settings -> Branding. Adjust.
+6. Go to Settings -> Invoice Template. Adjust.
+7. Go to Settings -> Subscriptions and Emails. Send emails about expiring cards; Use Smart Retries; Send emails when card payment fails; Send a Stripe-hosted link for cardholders to authenticate when required; Send reminders after 3, 5, 7 days; _don't_ send invoices to customers; click lots of Save buttons
+8. Go to Settings -> Emails. Add "workbenchdata.com" and verify it.
