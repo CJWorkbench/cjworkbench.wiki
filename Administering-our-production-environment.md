@@ -101,4 +101,4 @@ Should this appear to happen again, diagnose it with the `maybe_stuck` command a
 7. Go to Settings -> Subscriptions and Emails. Send emails about expiring cards; Use Smart Retries; Send emails when card payment fails; Send a Stripe-hosted link for cardholders to authenticate when required; Send reminders after 3, 5, 7 days; _don't_ send invoices to customers; click lots of Save buttons
 8. Go to Settings -> Emails. Add "workbenchdata.com" and verify it.
 9. Configure secrets in Kubernetes deployments and redeploy
-10. kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe
+10. `kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe`
