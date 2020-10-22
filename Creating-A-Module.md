@@ -115,6 +115,7 @@ Workbench currently supports the following parameter types:
 - `multicolumn` - Allows the user to select multiple columns. Can also have `column_types`.
 - `menu` and `radio` - Enumerated values. You must supply `options`, an Array of Objects with `value` and `label` keys; the user will see `label`s and select a `value` to pass to `render()`.
 - `checkbox` - A boolean.
+- `timezone` - an [IANA timezone database](https://www.iana.org/time-zones) ID (String), such as `"UTC"` or `"America/New_York"`
 - `statictext` - Just shows the `name` as text, has no parameter value. Useful to explain to the user what to do.
 
 ## The Module Python file
