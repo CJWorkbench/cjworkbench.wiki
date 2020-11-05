@@ -16,3 +16,4 @@ Welcome to the Workbench wiki!
     - [Table Data Structures](Table-Data-Structures)
     - [Column types](Column-Types)
     - [Storing files](Storing-Files)
+    - [Optimistic updates](Uptimistic-Updates)
