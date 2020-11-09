@@ -17,3 +17,4 @@ Welcome to the Workbench wiki!
     - [Column types](Column-Types)
     - [Storing files](Storing-Files)
     - [Optimistic updates](Uptimistic-Updates)
+    - [Glossary](Glossary)
