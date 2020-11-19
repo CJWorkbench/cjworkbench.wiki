@@ -102,9 +102,9 @@ Should this appear to happen again, diagnose it with the `maybe_stuck` command a
 8. Go to Settings -> Emails. Add "workbenchdata.com" and verify it. Email customers about Successful payments and Refunds.
 9. Copy everything to production.
 10. Configure staging and production secrets in Kubernetes deployments and redeploy. (Staging secrets are Stripe's "test mode"; Production secrets are its non-test mode.)
-    A. On https://dashboard.stripe.com/test/webhooks (or non-"test" in production), add the endpoint `https://app.workbenchdata.com/stripe/webhook`. Make the description point to this wiki page. For "Events to send", see the docstrings in `cjworkbench/views/stripe.py`.
-    B. Look up the signing secret of the webhook. Let's call it `$STRIPE_WEBHOOK_SIGNING_SECRET`
-    C. At https://dashboard.stripe.com/test/apikeys (or non-"test" in production), copy/paste `$STRIPE_PUBLIC_API_KEY` and `$STRIPE_API_KEY` (the "Publishable key" and "Secret key", respectively)
-    D. `kubectl --context="$KUBECTL_CONTEXT" create secret cjw-stripe-secret --from-literal=STRIPE_PUBLIC_API_KEY="$STRIPE_PUBLIC_API_KEY" --from-literal=STRIPE_API_KEY="$STRIPE_API_KEY" --from-literal=STRIPE_WEBHOOK_SIGNING_SECRET="$STRIPE_WEBHOOK_SIGNING_SECRET"
-    E. Restart the `frontend` pods with the new environment variables (derived from the secret)
+    1. On https://dashboard.stripe.com/test/webhooks (or non-"test" in production), add the endpoint `https://app.workbenchdata.com/stripe/webhook`. Make the description point to this wiki page. For "Events to send", see the docstrings in `cjworkbench/views/stripe.py`.
+    2. Look up the signing secret of the webhook. Let's call it `$STRIPE_WEBHOOK_SIGNING_SECRET`
+    3. At https://dashboard.stripe.com/test/apikeys (or non-"test" in production), copy/paste `$STRIPE_PUBLIC_API_KEY` and `$STRIPE_API_KEY` (the "Publishable key" and "Secret key", respectively)
+    4. `kubectl --context="$KUBECTL_CONTEXT" create secret cjw-stripe-secret --from-literal=STRIPE_PUBLIC_API_KEY="$STRIPE_PUBLIC_API_KEY" --from-literal=STRIPE_API_KEY="$STRIPE_API_KEY" --from-literal=STRIPE_WEBHOOK_SIGNING_SECRET="$STRIPE_WEBHOOK_SIGNING_SECRET"
+    5. Restart the `frontend` pods with the new environment variables (derived from the secret)
 11. `kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe`
