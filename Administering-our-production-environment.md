@@ -105,6 +105,6 @@ Should this appear to happen again, diagnose it with the `maybe_stuck` command a
     1. On https://dashboard.stripe.com/test/webhooks (or non-"test" in production), add the endpoint `https://app.workbenchdata.com/stripe/webhook`. Make the description point to this wiki page. For "Events to send", see the docstrings in `cjworkbench/views/stripe.py`.
     2. Look up the signing secret of the webhook. Let's call it `$STRIPE_WEBHOOK_SIGNING_SECRET`
     3. At https://dashboard.stripe.com/test/apikeys (or non-"test" in production), copy/paste `$STRIPE_PUBLIC_API_KEY` and `$STRIPE_API_KEY` (the "Publishable key" and "Secret key", respectively)
-    4. `kubectl --context="$KUBECTL_CONTEXT" create secret cjw-stripe-secret --from-literal=STRIPE_PUBLIC_API_KEY="$STRIPE_PUBLIC_API_KEY" --from-literal=STRIPE_API_KEY="$STRIPE_API_KEY" --from-literal=STRIPE_WEBHOOK_SIGNING_SECRET="$STRIPE_WEBHOOK_SIGNING_SECRET"`
+    4. `kubectl --context="$KUBECTL_CONTEXT" create secret generic cjw-stripe-secret --from-literal=STRIPE_PUBLIC_API_KEY="$STRIPE_PUBLIC_API_KEY" --from-literal=STRIPE_API_KEY="$STRIPE_API_KEY" --from-literal=STRIPE_WEBHOOK_SIGNING_SECRET="$STRIPE_WEBHOOK_SIGNING_SECRET"`
     5. Restart the `frontend` pods with the new environment variables (derived from the secret)
 11. `kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe`
