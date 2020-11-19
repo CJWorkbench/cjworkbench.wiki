@@ -107,4 +107,4 @@ Should this appear to happen again, diagnose it with the `maybe_stuck` command a
     3. At https://dashboard.stripe.com/test/apikeys (or non-"test" in production), copy/paste `$STRIPE_PUBLIC_API_KEY` and `$STRIPE_API_KEY` (the "Publishable key" and "Secret key", respectively)
     4. `kubectl --context="$KUBECTL_CONTEXT" create secret generic cjw-stripe-secret --from-literal=STRIPE_PUBLIC_API_KEY="$STRIPE_PUBLIC_API_KEY" --from-literal=STRIPE_API_KEY="$STRIPE_API_KEY" --from-literal=STRIPE_WEBHOOK_SIGNING_SECRET="$STRIPE_WEBHOOK_SIGNING_SECRET"`
     5. Restart the `frontend` pods with the new environment variables (derived from the secret)
-11. `kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe`
+11. Synchronize: `kubectl exec -it SOME_FRONTEND frontend python ./manage.py import-plans-from-stripe`
