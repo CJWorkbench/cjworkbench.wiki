@@ -14,6 +14,8 @@ Its outputs are:
 
 Outputs are cached so that users can view them on the Workbench website.
 
+# Anatomy of a render
+
 Ignoring optimizations, here's what happens during a render:
 
 1. Workbench loads `params`, `secrets` and `settings` using the database.
@@ -30,8 +32,20 @@ Ignoring optimizations, here's what happens during a render:
 
 ... and then Workbench moves on to the next Step.
 
-Optimizations:
+## Optimizations
 
 * Workbench renders a workflow at a time. When it finishes a Step but still needs its output, it re-uses the Arrow file instead of reading the Parquet file it just wrote to the render cache.
 * Workbench skips the module code entirely if it runs into an error while massaging `params` (for instance, if a user chose a "Timestamp" column for timestamp math, but it's now a "Text" column come render time).
-* Module-process spawning is cached. Read our [3-part series on sandboxing](https://medium.com/@adamhooper/sandboxing-data-crunches-chapter-1-use-a-subprocess-174a8554aa15) for details.
+* Module-process spawning is cached.
+
+## Security constraints
+
+* Each module process is sandboxed during creation. Read our [3-part series on sandboxing](https://medium.com/@adamhooper/sandboxing-data-crunches-chapter-1-use-a-subprocess-174a8554aa15) for details. Briefly:
+    * The process can't access our internal network.
+    * The process runs as non-root, and it can't gain privileges.
+    * The process's can't read Workbench's environment variables.
+    * The process has a greatly-constrained filesystem: it can read only the files we provide (such as approved Python modules and input files), and it can only write output files and temporary files -- and that, only to a constrained filesystem size. All files the process writes are destroyed before another process is spawned.
+    * The process's RAM and CPU are bounded by cgroups.
+    * The process's child processes all die when the process exits.
+    * The process is killed if it exceeds a timeout.
+    * The process gets no file handles but `stdin`, `stdout` and `stderr`. Its `stderr` and `stdout` are truncated to a fixed buffer size, and its `stdout` is validated using Thrift.
