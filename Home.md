@@ -18,3 +18,4 @@ Welcome to the Workbench wiki!
     - [Storing files](Storing-Files)
     - [Optimistic updates](Uptimistic-Updates)
     - [Glossary](Glossary)
+    - [[How we render a step]]
