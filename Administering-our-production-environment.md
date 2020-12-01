@@ -49,6 +49,10 @@ Or to view at the console, `kubectl logs -f [pod id] [container name]`
 
 To view many containers that run in the same pod, e.g. all web servers, `kubectl logs -f -lapp=frontend-app frontend`
 
+## Get a database shell
+
+`kubectl exec -it frontend-deployment-[tab-complete] -- python ./manage.py dbshell`
+
 ## Change environment variables
 
 Environment variables are set per-pod in individual yaml files, e.g. [frontend-deployment.yaml](https://github.com/CJWorkbench/cjworkbench/blob/master/deploy/kubernetes/frontend-deployment.yaml)
