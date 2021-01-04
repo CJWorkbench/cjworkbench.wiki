@@ -4,6 +4,8 @@ Welcome to the Workbench wiki!
 - [[Contributing]]
 - [Administering our production environment](Administering-our-production-environment)
 - Developer intros
+    - API
+        - [[File-Upload API]]
     - Modules
         - [Creating a custom module](Creating-A-Module)
         - [Translating a module (i18n -- internationalization)](Translating-a-Module-(i18n----internationalization))
