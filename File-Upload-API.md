@@ -55,6 +55,7 @@ If you don't need to support resume, you can simulate the TUS client with a sing
 ```
 requests.patch(
     upload_url,
+    data=FileToUpload.open(),
     headers={
         "Content-Type": "application/offset+octet-stream",
         "Tus-Resumable": "1.0.0",
