@@ -64,7 +64,7 @@ requests.patch(
 )
 ```
 
-And with cURL:
+Or with cURL:
 
 ```
 curl -XPATCH \
