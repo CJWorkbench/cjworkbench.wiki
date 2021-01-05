@@ -50,8 +50,7 @@ curl \
 
 The URL Workbench provides adheres to the [TUS Core Protocol](https://tus.io/protocols/resumable-upload.html), for resumable uploads. To support resume, use a TUS client. (Be sure to set its `url` to `tusUploadUrl`.)
 
-If you don't need to support resume, you can skip that feature. Send a `PATCH` request,
-with HTTP headers `Upload-Offset: 0` and `Tus-Resumable: 1.0.0`. For example, in Python:
+If you don't need to support resume, you can simulate the TUS client with a single HTTP request. Send a `PATCH` request, with HTTP headers `Content-Type`, `Tus-Resumable` and `Upload-Offset` hard-coded as follows. In Python:
 
 ```
 requests.patch(
