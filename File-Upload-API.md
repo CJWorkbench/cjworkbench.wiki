@@ -28,6 +28,22 @@ creation_response = requests.post(
 upload_url = creation_response.json()["tusUploadUrl"]
 ```
 
+Or with `cURL`:
+
+```
+FILENAME="file.csv"
+CREATE_FILE_URL="https://app.workbenchdata.com/api/v1/workflows/123/steps/step-234/files"
+API_TOKEN="some-api-token"
+curl \
+    -XPOST \
+    -d '{"filename": "'$FILENAME'", "size": "'$(stat --format=%s $FILENAME)'"}' \
+    -H 'Content-Type: application/json' \
+    -H 'Accept: application/json' \
+    -H 'Authorization: Bearer '$API_TOKEN \
+    $CREATE_FILE_URL
+# ... and read `"tusUploadUrl"`
+```
+
 **Keep `upload_url` secret!** It holds powers similar to `ApiToken`.
 
 ## 2. PATCH to `tusUploadUrl`
@@ -38,7 +54,25 @@ If you don't need to support resume, you can skip that feature. Send a `PATCH` r
 with HTTP headers `Upload-Offset: 0` and `Tus-Resumable: 1.0.0`. For example, in Python:
 
 ```
-requests.patch(upload_url, headers={"Upload-Offset": "0", "Tus-Resumable": "1.0.0"})
+requests.patch(
+    upload_url,
+    headers={
+        "Content-Type": "application/offset+octet-stream",
+        "Tus-Resumable": "1.0.0",
+        "Upload-Offset": "0",
+    },
+)
+```
+
+And with cURL:
+
+```
+curl -XPATCH \
+    --data-binary @$FILENAME \
+    -H 'Content-Type: application/offset+octet-stream' \
+    -H 'Tus-Resumable: 1.0.0' \
+    -H 'Upload-Offset: 0' \
+    $TUS_UPLOAD_URL
 ```
 
 ## 3. Watch the Step in Workbench
