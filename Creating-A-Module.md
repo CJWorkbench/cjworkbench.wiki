@@ -206,19 +206,16 @@ Tips:
 * Fetch happens _when the user requests it_. The user may set up a timer to fetch periodically.
 * Workbench keeps previous fetch results, as long as they fit the user's storage quota.
 * You may return `None` to tell Workbench not to store any result.
-* Since fetch is usually waiting for input, Workbench lets you make it async: `async def fetch(params)`.
-* You may accept some keyword arguments: for instance, `async def fetch(params, *, workflow_id)`. The full listing:
+* You may accept some keyword arguments: for instance, `def fetch(params, *, workflow_id)`. The full listing:
     * `workflow_id`: the workflow ID
-    * `get_input_dataframe`: async callback that returns the output of the previous module, or `None` if the previous module isn't rendered or if we're the first module. (Example usage: `input_dataframe = await get_input_dataframe()` in an `async def fetch(params, *, get_input_dataframe)`
-    * `get_stored_dataframe`: async callback that returns the previously-fetched DataFrame, or `None`. (Example usage: `stored_dataframe = await get_stored_dataframe()` in an `async def fetch(params, *, get_stored_dataframe)`)
+    * `get_input_dataframe`: async callback that returns the output of the previous module, or `None` if the previous module isn't rendered or if we're the first module. (Example usage: `input_dataframe = asyncio.run(get_input_dataframe())`)
+    * `get_stored_dataframe`: async callback that returns the previously-fetched DataFrame, or `None`. (Example usage: `stored_dataframe = asyncio.run(get_stored_dataframe())`)
 
 ### migrate_params()
 
 Congratulations, people are using your module! Now you want to add a feature or fix a bug. The parameters you chose for version 1 of the plugin won't work any more. How do you deploy version 2 of your plugin, with version-2 parameters? You'll need a way to "migrate" the version-1 parameters that are out in the wild. Enter `migrate_params()`.
 
-The first thing to know about `migrate_params()` is that you may be able to skip it. Workbench's _default_ `migrate_params()` supports adding a parameter and changing a parameter's type. (If a version-1 module instance has missing or incompatible values, they'll be replaced with `default`s.)
-
-If the default conversion won't do, then write `migrate_params(params)`: it takes a `dict` argument and returns a `dict`. Think long-term: you'll probably want something like:
+This is a function you must create the first time you change, add or delete a parameter. it accepts a `dict` argument (the params as they are in the wild -- created by any previously-deployed version of your module) and it returns a `dict` (the params your module JSON/YAML specifies). Think long-term -- the params in the wild could be out there for years to come. We like this pattern because it makes code append-only:
 
 ```
 def migrate_params(params):
@@ -244,11 +241,11 @@ def _migrate_params_v1_to_v2(params):
     return ret
 ```
 
-This param-migration code must last forever; and it must handle _all_ sets of parameters that may ever have been produced by users. Code your helpers such that you won't need to modify them later; unit-test them so you won't feel scared when you add _another_ migration later. And most of all, add _comments_ in each migration describing the old format and the new format.
+This param-migration code must last forever; and it must handle _all_ sets of parameters that may ever have been produced by users. Code your helpers such that you won't need to modify them later; unit-test all old incarnations of params so you won't feel scared when you add _another_ migration later. And most of all, add _comments_ in each migration describing the old format and the new format.
 
 Better yet: choose ideal parameters in the first place to avoid needing migrations.
 
-`migrate_params()` is run whenever the user views a module. If it raises an exception or returns a `dict` that doesn't match `parameters` in your JSON module description, the `render()` method will never be called; the user will see a Python-esque error message (`"ValueError: ..."`) and the user's parameters form will only contain default values.
+`migrate_params()` is run whenever the user views a module. If it raises an exception or returns a `dict` that doesn't match `parameters` in your JSON module description, the `render()` method will never be called; the user will see a Python-esque error message (`"ValueError: ..."`) and the user will need to intervene to submit all-new params derived from defaults.
 
 ## The Module HTML file
 
