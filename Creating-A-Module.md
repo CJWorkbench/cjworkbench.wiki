@@ -179,7 +179,7 @@ This is useful if you want to do some parameter-dependent parsing on fetch resul
 
 ### Writing a module that imports data
 
-Don't query remote APIs in your `render` method. Instead, do it in a `fetch`. The user controls when fetches happen; Workbench can email the user when fetch results change and it stores old versions so the user can revisit them.
+Don't query remote APIs in your `render` method. Instead, do it in a `fetch`. The user controls when fetches happen. Workbench stores old versions so the user can revisit them.
 
 For instance:
 
@@ -190,6 +190,8 @@ import datetime
 def fetch(params):
     return pd.DataFrame({'time': [datetime.datetime.now()]}, dtype='datetime64[ns]')
 ```
+
+If this Fetch module can be the first module in a Tab, add `loads_data: true` to its JSON/YAML file.
 
 You will also need to add a version selection parameter to your JSON/YAML file, like this:
 
