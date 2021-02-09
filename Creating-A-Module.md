@@ -81,7 +81,8 @@ The following keys are optional but recommended:
 
 - `description` - An optional one-line description used to help users search for modules
 - `help_url` - An optional link to a help page describing how to use the module
-- `icon` - Must be one of a set of internal icons; see other module JSON files for options.
+- `icon` - Must be one of a set of internal icons; see other module JSON files for options
+- `loads_data` - when true (default is false), this module may appear as the first step in a Tab (and its `render()` function must handle `None` as an input)
 
 ### Parameters
 
