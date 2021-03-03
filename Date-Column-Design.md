@@ -55,7 +55,7 @@ It should be difficult to convert from "week-sunday" to "week-monday" or from "w
 
 The most obvious use case is helping users chart with aggregation.
 
-As of 2021-03-02, the "group by" module lets users group timestamps into "rounded timestamps". That was a mistake that led to data loss: those timestamps have no timezone.
+As of 2021-03-02, the "group by" module lets users group timestamps into "rounded timestamps". That was a mistake that led to wrong output: those timestamps have no timezone.
 
 Ideally, "group by" users will _all_ migrate away from that icky way of doing things to this new one. TODO determine whether to retrofit the "group by" date-math section (there may be huge backwards-compatibility problems) or to nudge the user towards "round timestamp to date".
 
