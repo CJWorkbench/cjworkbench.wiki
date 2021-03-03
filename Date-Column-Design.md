@@ -36,7 +36,7 @@ Rationale: generic Arrow/Parquet tools don't understand "resolution". Our export
 
 # Prior art
 
-* Arrow has `date32` but it's only for days.
+* Arrow has `date32` but no notion of "resolution": only days are allowed.
 * Pandas has `Period`. It's very flexible: e.g., it allows "3-hour intervals starting from 2021-03-03T13:48:12.142Z", and it supports int64. There's also "business day" and "business hour" functionality. All this flexibility makes for ValueErrors and edge cases when alternating between Timestamp and Period.
 
 ## How we deviate
