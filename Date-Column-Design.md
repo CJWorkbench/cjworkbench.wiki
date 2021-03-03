@@ -8,11 +8,11 @@ You should be allowed to format a "timestamp" in any timezone. That makes no sen
 
 # Data-model change
 
-A new "date" format will store an int32 number of days since 1970-01-01.
+A new "date" format will store an int32 number of years/months/weeks/days since 1970-01-01.
 
-The allowed values range from `0000-01-01` to `9999-12-31`. (Why? That's pyarrow's `date32` range.)
+The allowed values range from `0001-01-01` to `9999-12-31`. (Why? Because those dates are compatible with pyarrow `date32` and Python `date`.)
 
-## Resolution (year / week / quarter / day)
+## Resolution (year / half / quarter / month / week / day)
 
 A "date" column has a "resolution": "year", "month", "day", "week-monday", "week-sunday", "quarter", "half".
 
@@ -20,9 +20,24 @@ A "date" column has a "resolution": "year", "month", "day", "week-monday", "week
 
 Let's defer deciding upon a "format" akin to the Number type's "format". We can create one "auto" format per resolution.
 
+# Prior art
+
+* Arrow has `date32` but it's only for days.
+* Pandas has `Period`. It's very flexible: e.g., it allows "3-hour intervals starting from 2021-03-03T13:48:12.142Z", and it supports int64. There's also "business day" and "business hour" functionality. All this flexibility makes for ValueErrors and edge cases when alternating between Timestamp and Period.
+
+## How we deviate
+
+* We don't use Arrow `date32` for years/months/weeks, because that makes easy math tricky. (For instance, what is "2012 + 1 year"? In years, it's 2013. In days, you need to know 2012 is a leap year so it's [whatever 2012 was] + 366.)
+* We use the name "Date", not Pandas' "Period", because "Period" has annoying nuance. "Period" represents a range of Timestamps: it has an origin and our users would need to know its timezone. "Date" omits the concept of timezone, because _most users don't know or care about timezones_ and they want their output to be accurate to the nearest date. (We assume many users want to convert Timestamps to Dates, but _few_ users want to convert Dates to Timestamps.)
+
+## Potential problems
+
+* What are **period origins**? ISO "Week" starts Monday, but in USA culture Sunday is common. There are 12 typical financial quarters (Q1=Jan-Mar, Q1=Feb-Apr, Q1=Mar-May, etc.). We can address this later. Our internal API should set "origin = 1970-01-01" for everything except "week-sunday" and "week-monday", which round down.
+* Are we locking ourselves away from "Hours" and "Minutes"? (These would involve timezones.)
+
 # User-facing features
 
-## Seeing the resolution
+## Seeing resolution
 
 The column header should show the column type as "Date (week starting Monday)" or "Date (Year)".
 
