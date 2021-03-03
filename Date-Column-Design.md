@@ -12,9 +12,9 @@ A new "date" format will store an int32 number of years/months/weeks/days since 
 
 The allowed values range from `0001-01-01` to `9999-12-31`. (Why? Because those dates are compatible with pyarrow `date32` and Python `date`.)
 
-## Resolution (year / half / quarter / month / week / day)
+## Resolution (year / quarter / month / week / day)
 
-A "date" column has a "resolution": "year", "month", "day", "week-monday", "week-sunday", "quarter", "half".
+A "date" column has a "resolution": "year", "month", "day", "week-monday", "week-sunday", "quarter".
 
 ## Format
 
@@ -23,7 +23,6 @@ Let's defer deciding upon a "format" akin to the Number type's "format". For now
 * Year: `2021`
 * Month: `2021-03`
 * Quarter: `2021-Q1`
-* Half: `2021-H1`
 * Week: `2021-03-01`
 * Day: `2021-03-03`
 
