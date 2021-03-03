@@ -18,7 +18,18 @@ A "date" column has a "resolution": "year", "month", "day", "week-monday", "week
 
 ## Format
 
-Let's defer deciding upon a "format" akin to the Number type's "format". We can create one "auto" format per resolution.
+Let's defer deciding upon a "format" akin to the Number type's "format". For now, format one "auto" format per resolution:
+
+* Year: `2021`
+* Month: `2021-03`
+* Quarter: `2021-Q1`
+* Half: `2021-H1`
+* Week: `2021-03-01`
+* Day: `2021-03-03`
+
+## Export format
+
+The export format is the same as the user-visible format.
 
 # Prior art
 
@@ -34,6 +45,7 @@ Let's defer deciding upon a "format" akin to the Number type's "format". We can 
 
 * What are **period origins**? ISO "Week" starts Monday, but in USA culture Sunday is common. There are 12 typical financial quarters (Q1=Jan-Mar, Q1=Feb-Apr, Q1=Mar-May, etc.). We can address this later. Our internal API should set "origin = 1970-01-01" for everything except "week-sunday" and "week-monday", which round down.
 * Are we locking ourselves away from "Hours" and "Minutes"? (These would involve timezones.)
+* Should we be formatting and understanding **ISO week** (e.g., `2021-W13`)? We can add it later, if users ask; but we may end up with an awkward distinction between "ISO Week" and "Week starting Monday": they'd be the same data with different formatting.
 
 # User-facing features
 
