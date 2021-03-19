@@ -93,9 +93,9 @@ This feature is mainly for the workflow editor. As of 2021-03-19, the embed HTML
 
 # Variable-height charts in the workflow editor
 
-By default, a chart in the workflow editor is full-height. And it has constant height in reports and embeds.
+By default, a chart in the workflow editor is full-height. And charts in reports and embeds always have a fixed height.
 
-The `pythoncode` module uses an experimental system for setting the height -- only within the workflow editor. It uses the same `origin` query parameter as the `dataUrl`-subscription system:
+There's an exception: `pythoncode` uses an experimental system for setting the height of the chart, only within the workflow editor. It uses the same `origin` query parameter as the `dataUrl`-subscription system:
 
 ```
 function notifySize () {
