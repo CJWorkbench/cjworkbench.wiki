@@ -64,7 +64,7 @@ Workbench will respond at `dataUrl` with:
 
 When users fiddle with chart parameters in the workflow editor, the chart's `dataUrl` changes often. Normally, this would cause the whole iframe to reload with every change, since a new `dataUrl` implies a new `src`.
 
-Workbench has an opt-in [`window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)-based system to supply a new `dataUrl` without setting a new `src`. To use it:
+Workbench has an opt-in [`window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)-based system to supply a new `dataUrl` without setting a new `src`. To use it, check whether Workbench supplies the `origin` query-string parameter:
 
 ```
 let dataUrl = new URL(window.location).searchParams.get('dataUrl')
