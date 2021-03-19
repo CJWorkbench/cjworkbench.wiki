@@ -8,6 +8,7 @@ Welcome to the Workbench wiki!
         - [[File-Upload API]]
     - Modules
         - [Creating a custom module](Creating-A-Module)
+        - [Building chart modules](Building-Chart-Modules)
         - [Translating a module (i18n -- internationalization)](Translating-a-Module-(i18n----internationalization))
     - [Adding a parameter type](Adding-a-Parameter-Type)
     - [[Parameter forms]]
