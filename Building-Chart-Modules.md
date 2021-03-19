@@ -91,7 +91,7 @@ if (messageOrigin) {
 
 This feature is mainly for the workflow editor. As of 2021-03-19, the embed HTML doesn't open a Websockets connection to Workbench; so embedded charts won't refresh until the people viewing them click "Refresh". When subscription is disabled, Workbench won't supply an `origin` query-string parameter.
 
-# Variable-height charts
+# Variable-height charts in the workflow editor
 
 By default, a chart in the workflow editor is full-height. And it has constant height in reports and embeds.
 
