@@ -1,9 +1,6 @@
 User-facing terms:
 
 * **Workflow**: A sort of document/project: contains all steps and renders as a whole.
-    * How they behave:
-        * **Anonymous workflow**: an editable, transient copy of someone else's workflow. The URL points to the original workflow, and the user (logged in or not) may edit; but all edits happen on the anonymous workflow and nobody else sees them. This lets not-logged-in users tinker with Workbench.
-        * **Example workflow**: a workflow that only the owner can edit; non-owners who open this workflow will interact with an anonymous workflow instead.
     * How users share them:
         * **Private workflow**: a workflow with an easy-to-guess URL that only collaborators can access.
         * **Secret workflow**: a workflow with a hard-to-guess URL that anybody (logged in or not) can read.
@@ -16,6 +13,10 @@ User-facing terms:
     * How users find them:
         * **Community workflow**: a workflow that Workbench staff flagged to appear in every user's "Community workflows" list. Should be public.
         * **Collaborator**: a workflow owner gave this user permission; this user can now see the workflow in the "Shared with me" page.
+    * How they behave:
+        * **Normal workflow**: editors and owners can edit the workflow (at the same time); viewers see the changes in real time.
+        * **Anonymous workflow**: an editable, transient copy of someone else's workflow. The URL points to the original workflow, and the user (logged in or not) may edit; but all edits happen on the anonymous workflow and nobody else sees them. This lets not-logged-in users tinker with Workbench.
+        * **Example workflow**: a workflow that only the owner can edit; non-owners who open this workflow will interact with an anonymous workflow instead.
 * **Step**: Unit of computation. Its input is a Table and its output is a Table. It holds a module, parameters and secrets.
 * **Module**: Function used in a Step. (It's a big block of Python code.) Each module accepts a certain set of parameters.
 * **Params**: Parameters to a module, stored on a Step. (We store them as JSON.)
