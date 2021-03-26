@@ -16,7 +16,7 @@ User-facing terms:
     * How they behave:
         * **Normal workflow**: editors and owners can edit the workflow (at the same time); viewers see the changes in real time.
         * **Example workflow**: a workflow that only the owner can edit; non-owners who open this workflow will interact with an anonymous workflow instead.
-        * **Anonymous workflow**: an editable, transient copy of someone else's workflow. The URL points to the original workflow, and the user (logged in or not) may edit; but all edits happen on the anonymous workflow and nobody else sees them. This lets not-logged-in users tinker with Workbench.
+        * **Anonymous workflow**: an editable, transient copy of someone else's workflow. The URL points to the original workflow, and the user (logged in or not) may edit; but all edits happen on the anonymous workflow and nobody else sees them. The workflow is tied to the browser session, _not_ the logged-in user (if there is one). This reduces the number of clicks it takes to let people play with a workflow; and it lets non-users try Workflow before signing up.
 * **Step**: Unit of computation. Its input is a Table and its output is a Table. It holds a module, parameters and secrets.
 * **Module**: Function used in a Step. (It's a big block of Python code.) Each module accepts a certain set of parameters.
 * **Params**: Parameters to a module, stored on a Step. (We store them as JSON.)
