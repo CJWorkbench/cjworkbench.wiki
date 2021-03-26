@@ -15,8 +15,7 @@ User-facing terms:
         * **Collaborator**: a workflow owner gave this user permission; this user can now see the workflow in the "Shared with me" page. (A Report Viewer is a collaborator who can't access most workflow data.)
     * How they behave:
         * **Normal workflow**: editors and owners can edit the workflow (at the same time); viewers see the changes in real time.
-        * **Example workflow**: a workflow that only the owner can edit; non-owners who open this workflow will interact with an anonymous workflow instead.
-        * **Anonymous workflow**: an editable, transient copy of someone else's workflow. The URL points to the original workflow, and the user (logged in or not) may edit; but all edits happen on the anonymous workflow and nobody else sees them. The workflow is tied to the browser session, _not_ the logged-in user (if there is one). This saves users a click on "Duplicate"; and it lets non-users play with Workbench before signing up.
+        * **Lesson workflow**: the first access to a lesson URL creates a session-linked (or if the user is logged in, user-linked) _temporary_ workflow. The workflow has an ID (for network requests), but that ID isn't reflected in the UX. If the user isn't logged in, the workflow will disappear when the session expires or is deleted. The user can't share the workflow. The user can duplicate a lesson workflow to create a normal workflow.
 * **Step**: Unit of computation. Its input is a Table and its output is a Table. It holds a module, parameters and secrets.
 * **Module**: Function used in a Step. (It's a big block of Python code.) Each module accepts a certain set of parameters.
 * **Params**: Parameters to a module, stored on a Step. (We store them as JSON.)
