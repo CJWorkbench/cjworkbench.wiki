@@ -299,7 +299,7 @@ In Pandas, we use the `datetime64[ns]` numpy type. See [Pandas timeseries docs](
 
 ```python
 def is_datetime(series):
-    return hasattr(series, 'dt')
+    return pandas.api.types.is_datetime64_dtype(series.dtype)
 ```
 
 #### generate test datetime series
@@ -336,4 +336,75 @@ series2 - series1  # subtraction gives timedelta64 values (not Workbench-compati
 
 ```python
 iso8601_series = series.dt.strftime('%Y-%m-%dT%H:%M:%SZ')
+```
+
+
+## Date type
+
+This "date" type is a 32-bit number (or `null`) representing days since the UNIX Epoch (`1970-01-01`). It does not store timezone.
+
+The minimum date is `0001-01-01`; the maximum date is `9999-12-31`. (Why? Because those dates are compatible with pyarrow date32 and Python date.)
+
+A Date column has a "unit": "year", "month", "day", "week", "quarter". The "unit" declares which dates are valid and how dates should be formatted. "Day" is the default.
+
+### Date in Arrow
+
+In Arrow, we use a Date32Array ([C++ docs](https://arrow.apache.org/docs/cpp/api/datatype.html#classarrow_1_1_date32_type), [Python docs](https://arrow.apache.org/docs/python/generated/pyarrow.Date32Array.html#pyarrow.Date32Array)).
+
+The following are equivalent
+
+```python
+import datetime
+import pyarrow as pa
+by_pyobject = pa.array([datetime.date(2021, 4, 5), None])
+by_pyobject = pa.array([18722, None], pa.date32())
+```
+
+### Date in Parquet
+
+In Parquet, we use the [DATE](https://github.com/apache/parquet-format/blob/master/LogicalTypes.md#date) logical type to store an `int32` (or `null`).
+
+### Date in Pandas
+
+In Pandas, we use the `period[D]` Pandas type. See [Pandas timeseries docs](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html). `null` becomes `pd.NaT`.
+
+Beware mixed metaphors. A Pandas Period is a timespan (with a duration and timezone); a Workbench Date is a calendar date. 
+
+#### is series date?
+
+```python
+def is_date(series):
+    return pd.PeriodDtype('D') == series.dtype
+```
+
+#### generate test datetime series
+
+```python
+series = pd.Series([pd.Period('2021-04-05', 'D')])
+```
+
+#### convert text => date
+
+If the input series is ISO8601-formatted (`YYYY-MM-DD`), all is well. Otherwise, Pandas will silently convert to text.
+
+```python
+date_series = pandas.Series(text_series, dtype=pd.PeriodDtype('D'))
+if pandas.PeriodDtype('D') != date_series.dtype:
+    raise ValueError("At least one date was badly formatted")  # throws ValueError
+```
+
+#### manipulate date data
+
+[Pandas docs](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
+
+Cool ideas:
+
+```python
+series.dt.asfreq('M').dt.asfreq('D')  # round down to month
+```
+
+#### date to text
+
+```python
+iso8601_series = series.dt.strftime('%Y-%m-%d')
 ```
