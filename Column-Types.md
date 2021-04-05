@@ -357,7 +357,7 @@ The following are equivalent
 import datetime
 import pyarrow as pa
 by_pyobject = pa.array([datetime.date(2021, 4, 5), None])
-by_pyobject = pa.array([18722, None], pa.date32())
+by_int32 = pa.array([18722, None], pa.date32())
 ```
 
 ### Date in Parquet
