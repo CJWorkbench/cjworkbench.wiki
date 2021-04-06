@@ -343,7 +343,9 @@ iso8601_series = series.dt.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 This "date" type is a 32-bit number (or `null`) representing days since the UNIX Epoch (`1970-01-01`). It does not store timezone.
 
-The minimum date is `0001-01-01`; the maximum date is `9999-12-31`. (Why? Because those dates are compatible with pyarrow date32 and Python date.)
+The minimum date is `-5877641-06-23`; the maximum is `5881580-07-11`.
+
+Beware, Pythonistas: Python's native `datetime.date` raises errors for years under `0001` or over `9999`. Do not use Python `datetime.date` for Workbench date math. What's more, `pyarrow` and `pandas` tend to convert to Python `datetime.date` for some operations (in particular, `repr()`): you must avoid this.
 
 A Date column has a "unit": "year", "month", "day", "week", "quarter". The "unit" declares which dates are valid and how dates should be formatted. "Day" is the default.
 
@@ -368,7 +370,7 @@ In Parquet, we use the [DATE](https://github.com/apache/parquet-format/blob/mast
 
 In Pandas, we use the `period[D]` Pandas type. See [Pandas timeseries docs](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html). `null` becomes `pd.NaT`.
 
-Beware mixed metaphors. A Pandas Period is a timespan (with a duration and timezone); a Workbench Date is a calendar date. 
+Beware mixed metaphors. A Pandas Period is a timespan (with a duration and timezone); a Workbench Date is a calendar date. So while the physical storage is correct, you'll want to steer clear of Pandas' tendency to convert anything to timestamp. Workbench draws a clear line between timestamp (with timezone) and date (without timezone); your module should, too.
 
 #### is series date?
 
