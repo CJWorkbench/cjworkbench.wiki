@@ -46,6 +46,7 @@ The advantages to writing code at this level:
 The disadvantages to writing code at this level:
 
 * _Pandas is buggy_. As of 2021-04-06, Pandas has 3,563 bugs. Most of these bugs will never be fixed. Some lead to extreme workarounds. The `group` and `reshape` modules have been horrendous time sinks. We've spent days debugging bizarre edge cases, filing bug reports with Pandas, and then implementing costly workarounds because the Pandas bugs won't be fixed.
+    * _Pandas APIs promise impossible feats_. There is no way to parse dates automatically. There's no way to parse numbers without locale settings. There is no way to turn HTML into a table without additional options. There is no way to parse a CSV without options. When using Pandas, ask yourself: are computers ever, in a million years, going to be able to achieve the task you're setting out to achieve?
 * _Those guides online are also buggy_. Workbench modules must handle edge cases -- for instance, what happens when every value is null? What happens when dividing by zero? And so on. Those guides online will often suggest solutions that work in the author's case and break in the real world.
 * _Pandas is monstrously inefficient_. A 1M-row text column costs ~60MB of overhead, even if there's only one byte per cell. That same column in Arrow costs ~9MB.
 * _Pandas makes you make mistakes_. For example, it's far too easy to create a DataFrame that has two columns with the same name. Or an integer-named column. Or an `int` in an `object` column. And so on.
