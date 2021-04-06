@@ -206,10 +206,10 @@ Tips:
 * Fetch happens _when the user requests it_. The user may set up a timer to fetch periodically.
 * Workbench keeps previous fetch results, as long as they fit the user's storage quota.
 * You may return `None` to tell Workbench not to store any result.
-* You may accept some keyword arguments: for instance, `def fetch(params, *, workflow_id)`. The full listing:
-    * `workflow_id`: the workflow ID
+* You may accept some keyword arguments: for instance, `def fetch(params, *, secrets, get_input_dataframe)`. The full listing:
+    * `secrets`: dict of secrets
+    * `settings`: namespace with maximum column lengths and such
     * `get_input_dataframe`: async callback that returns the output of the previous module, or `None` if the previous module isn't rendered or if we're the first module. (Example usage: `input_dataframe = asyncio.run(get_input_dataframe())`)
-    * `get_stored_dataframe`: async callback that returns the previously-fetched DataFrame, or `None`. (Example usage: `stored_dataframe = asyncio.run(get_stored_dataframe())`)
 
 ### migrate_params()
 
