@@ -10,8 +10,6 @@ You should be allowed to format a "timestamp" in any timezone. That makes no sen
 
 A new "date" format will store an int32 number of days since 1970-01-01. (Why not integer number of periods, like Pandas? Because Parquet/Arrow tools wouldn't format the integers correctly.)
 
-The allowed values range from `0001-01-01` to `9999-12-31`. (Why? Because those dates are compatible with pyarrow `date32` and Python `date`.)
-
 ## Unit (year / quarter / month / week / day)
 
 A "date" column has a "unit": "year", "month", "day", "week", "quarter".
