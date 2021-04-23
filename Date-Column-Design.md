@@ -101,20 +101,19 @@ TODO put these on Pivotal:
 * convert-date (??? What to do with this one???)
 * converttotext
 * countbydate (??? what to do with this one???)
-* filter (condition)
-* formula (need to convert from int32 to Excel int date)
+* ✓ filter (condition)
+* ✓ formula (need to convert from int32 to Excel int date)
 * groupby (??? what to do with this one???)
-* linechart
-* reshape
+* ✓ linechart
+* ✓ reshape
 * selectsql (maybe)
+* splittimestamp (output dates, not text)
 * timestampmath
-* transpose
-* valuefilter (consider allowing dates)
+* ✓ transpose
 
 ## List of new modules
 
-* converttimestamptodate (requires timezone)
-* converttexttodate (no timezone)
+* ✓ converttimestamptodate (requires timezone)
+* converttexttodate (no timezone? We could warn when data has timestamps)
 * convertdatetotimestamp?
-* splittimestamp (output dates, not text)
 * datemath
