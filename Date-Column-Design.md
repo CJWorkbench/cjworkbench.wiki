@@ -89,10 +89,10 @@ Line charts will also have an "auto" format per unit. This should look good enou
 
 TODO put these on Pivotal:
 
-* Make `cjwpandasmodule` create and support `pandas.PeriodArray`. (Nix most of `cjwkernel.pandas.types` to get there.)
-* Make a `DateCellFormatter`.
-* Write a first module that converts to Date.
-* Write more modules that use Date.
+* ✓ Make `cjwpandasmodule` create and support `pandas.PeriodArray`. (Nix most of `cjwkernel.pandas.types` to get there.)
+* ✓ Make a `DateCellFormatter`.
+* ✓ Write a first module that converts to Date.
+* ✓ Write more modules that use Date.
 * Prototype a Group By that groups by Date.
 * Help users migrate to Group By Date.
 
