@@ -99,7 +99,7 @@ TODO put these on Pivotal:
 ## List of modules that need tests/changes
 
 * convert-date (??? What to do with this one???)
-* converttotext
+* ✓ converttotext
 * countbydate (??? what to do with this one???)
 * ✓ filter (condition)
 * ✓ formula (need to convert from int32 to Excel int date)
