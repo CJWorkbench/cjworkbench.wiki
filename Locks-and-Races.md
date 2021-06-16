@@ -16,7 +16,7 @@ Many workflow updates (such as "add step") happen via "commands", logged in the 
 
 User updates are also atomic.
 
-## Updates to user's usage
+## Updates to user's usage/limits
 
 Some operations, like "change step's auto-update frequency", modify the user's usage: a property that crosses _all_ workflows. A change like this must be atomic, too: if two workflow updates are concurrent, any observer must only be allowed to see 1) the first update; followed by 2) the second update.
 
@@ -26,6 +26,7 @@ Operations that affect usage:
 * Delete workflow
 * Delete tab (undoing won't schedule any new fetches)
 * Delete step (undoing won't schedule any new fetches)
+* Subscribe/unsubscribe
 
 (This list is short by design: Workbench makes it hard for users to increase their usage accidentally.)
 
