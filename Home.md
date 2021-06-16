@@ -21,6 +21,7 @@ Welcome to the Workbench wiki!
     - [Column types](Column-Types)
     - [Storing files](Storing-Files)
     - [Optimistic updates](Uptimistic-Updates)
+    - [Locks and races](Locks-Races)
     - [Glossary](Glossary)
     - [[How we render a step]]
     - RFPs
