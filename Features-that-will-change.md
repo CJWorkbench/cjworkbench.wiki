@@ -81,7 +81,7 @@ There will be a transition period in which the old URLs continue to work as they
 
 **What if I'm a paid user?** When we introduce the new API feature, we'll contact you personally to make sure we keep you happy.
 
-# Re-imagining "Versions"
+# Storing one "Version" per update
 
 **The feature**: Workbench stores old "versions" of data, so you can revisit them. The version list omits "no-change" versions.
 
