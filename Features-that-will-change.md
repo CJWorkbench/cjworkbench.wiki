@@ -85,7 +85,7 @@ There will be a transition period in which the old URLs continue to work as they
 
 **The feature**: Workbench stores old "versions" of data, so you can revisit them. The version list omits "no-change" versions.
 
-**What will change**: Workbench will no longer omit "no-change" versions. Every update will be listed.
+**What will change**: Workbench will no longer omit "no-change" versions. Every update will produce a version.
 
 (When you're out of space, Workbench deletes old versions to make way for new ones. With Workbench storing a new version with every update, old versions will be deleted sooner in many workflows.)
 
