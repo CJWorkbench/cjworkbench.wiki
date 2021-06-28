@@ -4,7 +4,7 @@ We also learn as we go. We make mistakes. And when we do, we find that the only 
 
 Here is our comprehensive list: all Workbench's current features that we're likely to change.
 
-**There are no dates on this list!** This isn't our roadmap. Our goal is to make you confident that the things _not_ on this list _won't_ change :).
+**There are no dates on this list!** This isn't our roadmap. We only want you to feel confident that when you use a feature _not_ on this list, you don't need to worry that it will change :).
 
 # Reducing automatic update rates for unpaid users
 
