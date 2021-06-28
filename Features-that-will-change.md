@@ -20,7 +20,7 @@ Now, suppose that someone else -- let's call her Amy -- builds a workflow and sc
 
 Who do you expect will cost us more to serve: Amy, or you? Surprisingly, it's Amy. Automated updates happen at the beginning of a workflow, so Amy's updates are more expensive than yours.
 
-**What if I'm a paid user?** When you subscribe to Workbench, we commit to providing you with the number of updates you pay for. You can keep your plan, even if we someday create other plans for future users who are not you.
+**What if I'm a paid user?** When you subscribe to Workbench, we commit to providing you with the number of updates you pay for. We won't constrain your update count.
 
 # Limiting how long a workflow can process
 
