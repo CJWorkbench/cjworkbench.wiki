@@ -80,3 +80,21 @@ All told, here's what you can expect:
 There will be a transition period in which the old URLs continue to work as they do today.
 
 **What if I'm a paid user?** When we introduce the new API feature, we'll contact you personally to make sure we keep you happy.
+
+# Re-imagining "Versions"
+
+**The feature**: Workbench stores old "versions" of data, so you can revisit them. The version list omits "no-change" versions.
+
+**What will change**: Workbench will no longer omit "no-change" versions. Every update will be listed.
+
+(When you're out of space, Workbench deletes old versions to make way for new ones. With Workbench storing a new version with every update, old versions will be deleted sooner in many workflows.)
+
+**Why**: We never defined "version". On the Web, every request tends to produce slightly different data. Workbench fibs when it declares an update to be "no-change".
+
+For instance: if a Twitter search produces the same tweets but with different retweet counts, should Workbench consider the new table to be "no-change"? If a second request to the same HTTP URL produces the exact same data with a more up-to-date timestamp, should Workbench consider the new timestamp a "change"? Answers to these questions will satisfy some users and frustrate others.
+
+Workbench already has a feature that satisfies all users and frustrates none: workflows! Turn on alerts to find out when data changes. If you don't care about retweet counts, delete that column.
+
+We think Workbench will feel simpler and more transparent with this change. And we haven't spoken to anybody who seems to mind.
+
+**What if I'm a paid user**? We're pretty sure you won't mind this change. Please contact us if you're worried.
