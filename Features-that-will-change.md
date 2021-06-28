@@ -1,10 +1,10 @@
 At Workbench, we do our utmost to preserve your data, your settings and your sanity.
 
-We also learn as we go. We make mistakes. They all follow a similar pattern: we build a feature; people use it; people ask for an enhancement; and we learn there's no way to add that enhancement without sacrifice.
+We also learn as we go. We make mistakes. And when we do, we find that the only paths forward are all painful.
 
 Here is our comprehensive list: all Workbench's current features that we're likely to change.
 
-**There are no dates on this list!** We maintain this list so our users can feel comfortable using any feature _not_ listed here.
+**There are no dates on this list!** This isn't our roadmap. Our goal is to make you confident that the things _not_ on this list _won't_ change :).
 
 # Reducing automatic update rates for unpaid users
 
