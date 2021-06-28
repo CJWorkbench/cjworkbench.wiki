@@ -4,13 +4,15 @@ We also learn as we go. We make mistakes. They all follow a similar pattern: we 
 
 Here is our comprehensive list: all Workbench's current features that we're likely to change.
 
+**There are no dates on this list!** We maintain this list so our users can feel comfortable using any feature _not_ listed here.
+
 # Reducing automatic update rates for unpaid users
 
-*The feature*: You tell Workbench to update your workflow periodically when something external (Twitter; an API; a Google Doc) changes.
+**The feature**: You tell Workbench to update your workflow periodically when something external (Twitter; an API; a Google Doc) changes.
 
-*What will change*: We'll reduce the number of automated updates you're allowed, if you're unpaid.
+**What will change**: We'll reduce the number of automated updates you're allowed, if you're unpaid.
 
-*Why*: This feature is expensive! It's really, really expensive. Here's why.
+**Why**: This feature is expensive! It's really, really expensive. Here's why.
 
 Suppose you log in to Workbench every day and edit your workflow 50 times. We consider you a "power user". You're using Workbench far more than most active users.
 
@@ -18,18 +20,63 @@ Now, suppose that someone else -- let's call her Amy -- builds a workflow and sc
 
 Who do you expect will cost us more to serve: Amy, or you? Surprisingly, it's Amy. Automated updates happen at the beginning of a workflow, so Amy's updates are more expensive than yours.
 
-*What if I'm a paid user*? When you subscribe to Workbench, we commit to providing you with the number of updates you pay for. You can keep your plan, even if we someday create other plans for future users who are not you.
+**What if I'm a paid user?** When you subscribe to Workbench, we commit to providing you with the number of updates you pay for. You can keep your plan, even if we someday create other plans for future users who are not you.
 
 # Limiting how long a workflow can process
 
-*The feature*: You give Workbench huge tables and lots of joins, and it takes two minutes to process every step. Your workflow runs for 30 minutes.
+**The feature**: You give Workbench huge tables and lots of joins, and it takes two minutes to process every step. Your workflow runs for 30 minutes.
 
-*What will change*: We'll reduce the allowed processing time -- especially if you're unpaid.
+**What will change**: We'll reduce the allowed processing time -- especially if you're unpaid.
 
-*Why*: We want Workbench to handle lots of workflows for lots of people.
+**Why**: We want Workbench to handle lots of workflows for lots of people.
 
 Right now, Workbench's design has a small loophole: if a user updates a workflow every 15 minutes, and Workbench takes 20 minutes to _process_ that workflow, then Workbench will end up processing that workflow forever.
 
 As of June 2021 Workbench hasn't had this problem yet. But it will; and when it does, we'll close the loophole by stopping workflows that run too long.
 
-*What if I'm a paid user*? When we add this restriction, we'll scan our logs to determine whether you'll be affected. If so, we'll contact you well ahead of time.
+**What if I'm a paid user?** When we add this restriction, we'll scan our logs to determine whether you'll be affected. If so, we'll contact you well ahead of time.
+
+# Replacing the "formula" module
+
+**The feature**: When Workbench doesn't have the perfect step for you, you can fall back to the "Formula" step. It lets you write Excel formulas like `A1 + C1`.
+
+**What will change**: We're going to build a new step that isn't exactly like Excel.
+
+**Why**: Because heck, the _existing_ interface isn't exactly like Excel; and it's not as pleasant as we want.
+
+Workbench's model isn't the same as Excel's. Excel stores dates and timestamps as numbers; Excel allows "error" values; Excel lets you highlight arbitrary cells.
+
+Plus, writing columns in Excel format ("`A1`", etc.) has pain points. Excel itself auto-rewrites formulas when you reorder columns. Workbench never auto-rewrites anything. In Workbench, it's painful to edit data before an Excel function.
+
+All told, we aren't proud of the "formula" step. We'll do better.
+
+**What if I'm a paid user?** Don't worry -- whether you're paid or not. We're going to be extra-considerate with _all_ our users when we release this enhancement.
+
+# Revamping the API
+
+**The feature**: Workbench lets you expose any step's output as an "API", with CSV and JSON formats.
+
+**What will change**: Everything: authentication; URLs; pricing; and which steps can be exported.
+
+**Why**: We never built an "on" switch! Without that, we conflict with Workbench's model.
+
+Workbench's model is: "source data" + "steps". Given the same source data and steps, Workbench produces the same tables.
+
+This lends itself to a very common data structure: a "cache". We "cache" each step's table, to serve you more quickly. Those cached tables are _temporary_. We delete them whenever source data changes. And we delete _every_ cached table occasionally, during some Workbench upgrades. Deletion shouldn't impact you because the whole point of Workbench is that "source data" + "steps" gives the same result every time.
+
+Unfortunately, today's "API" feature is, well, a hack. It simply serves the cached table. If we deleted the cached table, Workbench produces an error message (and strives to cache a table sometime in the near future). These API errors are common, and they affect most users. We need to fix this oversight. Our solution is to stop serving from the cache.
+
+And we can't _fix_ today's feature because there's no "on" switch. We want to store API-ready tables for our users ... and we don't know which tables users are using!
+
+We're going to build a user interface that lets you "turn on" APIs. This new API will cost us more, and so it'll be paid. We're not sure about the pricing yet or what we'll offer our free tier.
+
+All told, here's what you can expect:
+
+* You will be able to build an API from any workflow and maintain which tables that API gives.
+* Your new APIs will come with a new URL scheme ... and we will phase out the old URLs.
+* If you're a paid user, you can use the "secret link" feature as a (weak) authentication scheme.
+* Some API features will require payment.
+
+There will be a transition period in which the old URLs continue to work as they do today.
+
+**What if I'm a paid user?** When we introduce the new API feature, we'll contact you personally to make sure we keep you happy.
