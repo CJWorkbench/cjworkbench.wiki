@@ -32,7 +32,7 @@ Who do you expect will cost us more to serve: Amy, or you? Surprisingly, it's Am
 
 Right now, Workbench's design has a small loophole: if a user updates a workflow every 15 minutes, and Workbench takes 20 minutes to _process_ that workflow, then Workbench will end up processing that workflow forever.
 
-As of June 2021 Workbench hasn't had this problem yet. But it will; and when it does, we'll close the loophole by stopping workflows that run too long.
+As of June 2021 Workbench hasn't had this problem yet. When it does, we'll close the loophole by stopping workflows that run too long.
 
 **What if I'm a paid user?** When we add this restriction, we'll scan our logs to determine whether you'll be affected. If so, we'll contact you well ahead of time.
 
