@@ -99,7 +99,7 @@ We think Workbench will feel simpler and more transparent with this change. And 
 
 **What if I'm a paid user**? We're pretty sure you won't mind this change. Please contact us if you're worried.
 
-# Changes to the "Python" step
+# Continuous breaking changes to the "Python" step
 
 **The feature**: Workbench lets you write arbitrary code in a "Python" step (with Pandas and Numpy support).
 
