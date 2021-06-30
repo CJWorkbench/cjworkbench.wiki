@@ -109,7 +109,7 @@ We think Workbench will feel simpler and more transparent with this change. And 
 
 It's hard to support Python. Whenever we deliver a new feature, we may break Python code. For example, we want to upgrade to Pandas 1 to help users take advantage of its nullable integer columns; but as of June 2021, Workbench is still stuck on 2-year-old Pandas 0.25 because an upgrade will certainly break some users' Python steps. We're someday going to drop networking support from the Python module entirely, to strengthen Workbench's model of "source data" + "steps"; again, this will certainly break some users' Python steps. (Python modules that access the Internet behave differently every time they run.)
 
-Remember Workbench's mission: we make data easy to understand and share. For most people, Python code doesn't fit that definition.
+Remember Workbench's mission: we make data easy to understand and share. For most people, Python code doesn't fit that definition. Workbench's big bet is that you can do all the analysis you need _without_ Python. So as a company, we're not going to invest oodles of effort in supporting our competition :).
 
 We consider Python steps _temporary_. Python gives great value, even if your code may break in the future. Python lets users write code where a Workbench step doesn't exist yet; Python lets educators teach Pandas 101, for a class-wide "a-ha" moment; Python lets coders find a quick-and-dirty answer to see whether it's worth fleshing out a workflow that can be understood and shared.
 
