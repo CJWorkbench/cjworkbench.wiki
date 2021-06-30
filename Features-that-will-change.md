@@ -113,6 +113,8 @@ Remember Workbench's mission: we make data easy to understand and share. For mos
 
 We consider Python steps _temporary_. Python gives great value, even if your code may break in the future. Python lets users write code where a Workbench step doesn't exist yet; Python lets educators teach Pandas 101, for a class-wide "a-ha" moment; Python lets coders find a quick-and-dirty answer to see whether it's worth fleshing out a workflow that can be understood and shared.
 
-You're free to use Python. But be aware: a Python step that works today may break tomorrow. That may mean an error message; it may also mean a different result. Consider your Python code -- and any workflow with a Python step -- _temporary_. You'll need to edit it every time Workbench changes.
+You're free to use Python. It will be around forever. But be aware: every Python step that works today may break tomorrow. That may mean an error message; it could also mean a different result. Consider your Python code -- and any workflow with a Python step -- _temporary_. You'll need to edit it every time Workbench changes.
+
+We won't notify you of these changes, because that would slow us down too much. Workbench changes hundreds of times each year.
 
 **What if I'm a paid user**? If you're using Python and you want your workflow to last forever, please tell us what Python is doing for you. We build solutions that last. We'd love to tackle your problem.
