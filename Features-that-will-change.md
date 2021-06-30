@@ -98,3 +98,21 @@ Workbench already has a feature that satisfies all users and frustrates none: wo
 We think Workbench will feel simpler and more transparent with this change. And we haven't spoken to anybody who seems to mind.
 
 **What if I'm a paid user**? We're pretty sure you won't mind this change. Please contact us if you're worried.
+
+# Changes to the "Python" step
+
+**The feature**: Workbench lets you write arbitrary code in a "Python" step (with Pandas and Numpy support).
+
+**What will change**: We don't support Python code. Any day, any Python step may change results. Steps that use the Internet are most at-risk.
+
+**Why**: Two reasons: A) Python is hard to support; and B) Workbench is designed to _replace_ Python.
+
+It's hard to support Python. Whenever we deliver a new feature, we may break Python code. For example, we want to upgrade to Pandas 1 to help users take advantage of its nullable integer columns; but as of June 2021, Workbench is still stuck on 2-year-old Pandas 0.25 because an upgrade will certainly break some users' Python steps. We're someday going to drop networking support from the Python module entirely, to strengthen Workbench's model of "source data" + "steps"; again, this will certainly break some users' Python steps. (Python modules that access the Internet behave differently every time they run.)
+
+Remember Workbench's mission: we make data easy to understand and share. For most people, Python code doesn't fit that definition.
+
+We consider Python steps _temporary_. Python gives great value, even if your code may break in the future. Python lets users write code where a Workbench step doesn't exist yet; Python lets educators teach Pandas 101, for a classi-wide "a-ha" moment; Python lets coders find a quick-and-dirty answer to see whether it's worth fleshing out a workflow that can be understood and shared.
+
+You're free to use Python. But be aware: a Python step that works today may break tomorrow. That may mean an error message; it may also mean a different result. Consider your Python code -- and any workflow with a Python step -- _temporary_.
+
+**What if I'm a paid user**? If you're using Python and you want your workflow to last forever, please tell us what Python is doing for you. We build solutions that last. We'd love to tackle your problem.
