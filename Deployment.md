@@ -1,62 +1,46 @@
-To deploy to cjworkbench.org, you will need to get comfortable with the wonderful world of Docker!
+To deploy and maintain Workbench, get comfortable with the wonderful world of containers.
 
-## Creating Docker images
-We build our images on Docker Hub, triggered by commits to the main repo. The Dockerfile which defines the image is [here](https://github.com/cjworkbench/cjworkbench/tree/master/Dockerfile).
+# Creating Docker images
 
-To check the status of the Dockerhub build, go [here](https://hub.docker.com/r/workbenchdata/workbenchdata/builds/).
+Our Google Cloud Build builder publishes images to `gcr.io/workbenchdata-ci/IMAGE:SHA1`, where `IMAGE` is:
 
-## Deploying to server
-We use Docker Compose to tie together the `workbenchdata` container with a postgres container and configure a few things. The [workbench-docker](https://github.com/CJWorkbench/workbench-docker) repository gets cloned to the server, and contains the `docker-compose.yml` file that specifies how everything is stitched together. It also defines the Docker volumes that save the files from three places: the database, the `media` directory where uploaded files and saved data versions are stored, and the `importedmodules` directory where module files copied from Github are stored. All other file are erased when the docker image is updated.
+* `frontend` -- serves Web requests
+* `fetcher` -- runs "fetch" steps (the first steps of tabs, which request data from elsewhere)
+* `renderer` -- renders all steps (producing tables)
+* `tusd-hooks` -- helps with file uploads
+* `cron` -- schedules runs automated updates
+* The `cron` image also powers `cron-expired-session-deleter` -- deletes old workflows that weren't created by logged-in users
+* The `cron` image also powers `cron-lesson-workflow-deleter` -- deletes old workflows that were created for lessons (since changes to the underlying lessons can make a bad user experience)
+* The `cron` image also powers `cron-delta-deleter` -- deletes old Undo operations (limits database cruft and empowers us to gradually revamp Workbench's innards)
 
-To set up a server, first install Docker Compose. Then clone `workbench-docker`:
+`SHA1` is the revision of the Git commit.
 
-    git clone https://github.com/cjworkbench/workbench-docker
+# Deploy process
 
-To bring up the server, first you will need an `.env` file in your home directory. This contains settings for all sorts of environment variables, including secret keys of various types. It must never be committed to a repo. Then, to start the server, change to the `workbench-docker` directory and run
+Deploy with [Kubernetes](https://kubernetes.io/).
 
-    ./update
+See [cjworkbench-deploy](https://github.com/CJWorkbench/cjworkbench-deploy) for deployment scripts.
 
-This pulls all necessary containers (including the database) and starts the server processes. This same command van be used to update to the latest container versions. In that case, it will stop the server and restart it after downloading new images (takes 30 seconds or so).
+# Keeping modules up-to-date
 
-You can see the running containers with `docker ps`. The server is started inside the `workbench-web` container, via the `start-prod.sh` [script](https://github.com/cjworkbench/cjworkbench/blob/master/start-prod.sh) and runs on port 8000 by default.
+Every workbench "Step" is built on a "Module". For instance, "Filter for column A value is null" is a "Step", and "filter" is the "Module".
 
-## Logging into staging and production servers
+To refresh the generic list of modules, run `cjworkbench-deploy/refresh-suggested-modules ENVIRONMENT`.
 
-If you are on the Workbench team, you will need the `cjworkbench` private ssh key. Once this is copied to your `~/.ssh` directory, you can log into staging and update to the latest version like this
+# Debugging
 
-    ssh -i ~/.ssh/cjworkbench cjworkbench@staging.workbenchdata.com
-    cd workbench-docker
-    ./update-staging
+Most debugging sessions start like this. It's a good introduction to every facet of our environment:
 
-and production like this 
+`kubectl exec -it frontend-deployment-xxxxxxxx-xxxxx app -- /opt/venv/django/bin/python ./manage.py shell`
 
-    ssh -i ~/.ssh/cjworkbench cjworkbench@app.workbenchdata.com
-    cd workbench-docker
-    ./update-production
+* `kubectl exec -it`: we use Kubernetes
+* `frontend-deployment-xxxxxxxx-xxxxx`: when `IMAGE=frontend`, the Kubernetes deployment is called `frontend-deployment`.
+* `app`: all our pods have a "main" container called `app`.
+* `/opt/venv/django`: our Django images all have an `/opt/venv/django` [Python virtualenv](https://docs.python.org/3/tutorial/venv.html). Images that also invoke module code (`renderer`, `fetcher` and -- for now -- `frontend` and `tusd-hooks`) have another virtualenv, `/opt/venv/cjwkernel`, which powers module code.
+* `bin/python`: Our Django images all use Python 3.
+* `./manage.py`: Django's startup script. Each image has a slightly different `settings.py`
+* `shell`: Django command for a Python prompt. `dbshell` is another handy command, for a PostgreSQL prompt.
 
-## Updating modules
-All internal modules are automatically updated when the server is updated. All external modules (imported from github) can be updated by running the following command in the `workbench-docker` directory:
+# Viewing server logs
 
-    ./reimport-all-modules
-
-you can add a `--force` flag to the end of the command in `reimport-all-modules` to force reload even if the version is the same.
-
-## Managing the server Docker container
-
-### Django manage 
-You can run Django manage commands inside the container. The first time you run, you will need to manually create an admin user. 
-
-    docker exec -i -t workbench-web python manage.py createsuperuser
-
-You can also run arbitrary Python code from within the context of the server process by doing something like 
-
-    docker exec -i -t workbench-web python manage.py shell -c "from django.contrib.auth.models import User; User.objects.get(email='jonathanstray@gmail.com').delete()"
-
-### Shelling into the server process
-You can get a shell on the server container by the `servershell` script in the `workbench-docker` directory. 
-
-This is the easiest way to debug on the server. From here you can edit source files, restart the Django server, etc. Note that the container does not come with an editor by default. You can install one by doing `sudo apt-get install nano`. Any changes you make to files inside this container -- like installing that editor, or editing Python files to fix a bug -- will disappear when you `update` the server. So you may want to `git commit` any changes you need permanent. 
-
-### Viewing server logs
-You can view the server logs continuously with the `taillogs` script in the `cjworkbench-docker` directory.. 
-
+`kubectl logs frontend-deployment-xxxxxxxx-xxxxx --follow` ... or use your cloud environment's tools.
