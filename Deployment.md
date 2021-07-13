@@ -15,6 +15,8 @@ Our Google Cloud Build builder publishes images to `gcr.io/workbenchdata-ci/IMAG
 
 `SHA1` is the revision of the Git commit.
 
+You can build your own images: `PROJECT_ID=workbenchdata-ci TAG=dev docker buildx bake -f docker-bake.hcl`
+
 # Deploy process
 
 Deploy with [Kubernetes](https://kubernetes.io/).
