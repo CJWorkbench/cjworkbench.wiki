@@ -1,5 +1,7 @@
 Workbench deals in tables. When you download a table from Workbench, it can be in one of these formats:
 
+Refer to [[Column Types]] for Workbench's internal specifications.
+
 # Parquet
 
 [Parquet](https://parquet.apache.org/) is how Workbench stores tables. It stores data by-column, not by-row: this makes math remarkably efficient.
@@ -19,8 +21,6 @@ Here are the only logical types you should expect -- and the only metadata Workb
     * Each column may be dictionary-encoded. Don't expect Workbench to always or never dictionary-encode a column: its decision-making process is complex and subject to change.
 
 Beware: *all columns allow nulls*. Each column can be stored as two arrays: an array of values, and an array of "is-null" markers. This can be awkward in some tools, such as Numpy.
-
-Refer to [[Column Types]] for Workbench's internal specifications.
 
 # JSON
 
