@@ -41,7 +41,7 @@ Any value may be `null`.
 
 # CSV
 
-Comma-Separated Values (CSV, [RFC4180](https://datatracker.ietf.org/doc/html/rfc4180)) is a ubiquitous -- if lossy -- means of transmitting rows of text values.
+Comma-Separated Values (CSV, [RFC4180](https://datatracker.ietf.org/doc/html/rfc4180)) is a ubiquitous -- but lossy -- means of transmitting rows of text values.
 
 CSV only transmits text; here's how Workbench maps its values to text:
 
