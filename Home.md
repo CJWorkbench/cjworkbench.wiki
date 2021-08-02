@@ -6,6 +6,7 @@ Welcome to the Workbench wiki!
 - Developer intros
     - API
         - [[File-Upload API]]
+        - [[Exported tables and their columns]]
     - Modules
         - [Creating a custom module](Creating-A-Module)
         - [Building chart modules](Building-Chart-Modules)
