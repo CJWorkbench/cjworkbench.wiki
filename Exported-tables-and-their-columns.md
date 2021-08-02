@@ -43,9 +43,9 @@ Any value may be `null`.
 
 Comma-Separated Values (CSV, [RFC4180](https://datatracker.ietf.org/doc/html/rfc4180)) is a ubiquitous -- but lossy -- means of transmitting rows of text values.
 
-CSV only transmits text; here's how Workbench maps its values to text:
+CSV only stores text. Here's how Workbench maps its columns to text:
 
-* Numbers: int64 or double-precision.
+* Numbers: in decimal format.
     * Large floating-point numbers can use decimal exponents: for instance, `2.3e52`. This notation is compatible with JavaScript's `Number()` or C's `atof()`.
     * Unlike Parquet, there is no `format` metadata.
 * Dates: `YYYY-MM-DD` Strings.
