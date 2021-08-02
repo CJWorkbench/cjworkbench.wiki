@@ -24,7 +24,7 @@ Beware: *all columns allow nulls*. Each column can be stored as two arrays: an a
 
 # JSON
 
-[JSON](https://www.json.org/) is an inefficient but convenient means of transmitting arbitrary data. Workbench returns an Array of row Objects, keyed by column name.
+[JSON](https://www.json.org/) is a convenient means of sharing structured data. Workbench returns an Array of row Objects, keyed by column name.
 
 Here are the only logical types you should expect:
 
